@@ -2975,3 +2975,50 @@ h2,.prose h2,.reco h2,.home-h,.arc-h,.tcat-h h2,.tcat-h h3,.drawer-name{font-siz
 .hero-play .hero-draw{margin:0}
 .hero-play .hero-draw .btn{width:100%;min-height:48px;justify-content:center}
 @media(min-width:880px){.hero-play{align-items:center}}
+
+/* ============================================================
+   P2-85 툴 상자 공통 배치 규칙 (입력 → 주 버튼 → 결과) — 모든 툴이 같은 자리·같은 크기
+   R1 두 칸 격자는 행 위쪽 맞춤, 칸 안 라벨·입력칸도 위에서부터 (힌트 줄이 옆 칸을 밀지 않음)
+   R2 입력칸(글자·숫자·날짜)과 선택칸은 높이 52px 하나
+   R3 힌트 줄은 입력칸 아래에만 붙고 옆 칸 정렬을 깨지 않음(R1로 보장)
+   R4 주 버튼은 .btn.big, 모든 폭에서 상자 가로 꽉 차게(파일 툴과 같음)
+   R5 보조 버튼(복사·예시·지우기·처음 값)은 .tk-acts 한 줄: 주 버튼 바로 아래(주 버튼 없는 툴은 입력 끝), 같은 너비로 나눔
+   R6 칩 줄의 이름(「빠르게」 등)은 칩 위 한 줄, 칩은 같은 너비 격자로 줄바꿈
+   R7 휴대폰 폭(620px 이하)에서 누르는 것은 높이 44px 이상
+   ============================================================ */
+.tool-box .row2,.tool-box .life-row,.tool-box .sj-time,.tool-box .emj-deco{align-items:start}
+.tool-box .row2>label,.tool-box .life-row>label{align-content:start}
+.tool-box :is(input[type=text],input[type=number],input[type=date],input[type=time],input[type=tel],input[type=url],input[type=email],input[type=search],input[type=password],input:not([type]),select):not(.tm-inputs input):not([data-tool=aptmap] *){height:52px;min-height:52px;padding-top:0;padding-bottom:0;line-height:normal}
+[data-tool=aptmap] :is(.am-sels,.am-list-head) select{height:40px;padding-top:0;padding-bottom:0}
+.tool-box .row2>.check{align-self:start;min-height:52px;margin-top:calc(1.7em + 6px)}
+.tk-acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.dd-form>.tk-acts,.tm-form>.tk-acts{margin:0}
+.tool-box .tk-acts>.btn{flex:1 1 0;min-width:8.5em;min-height:48px;margin:0}
+.tool-box .tk-acts>.btn.big{flex:1 1 100%;width:100%;order:-1}
+.tool-box .tk-quick{display:grid;gap:6px}
+.tool-box .tk-quick>.hint{margin:0;line-height:1.4}
+.tool-box .tk-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:8px}
+.tool-box .tk-chips>.chip{display:flex;align-items:center;justify-content:center;padding-left:4px;padding-right:4px;min-width:0;text-align:center}
+.tool-box .tk-chips>[hidden]{display:none}
+.py-form .tk-chips{grid-template-columns:repeat(4,1fr)}
+@media(min-width:621px){.tool-box .tk-chips{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}.py-form .tk-chips{grid-template-columns:repeat(8,1fr)}}
+.tool-box label.check{align-items:center;justify-content:start;grid-auto-flow:column;grid-template-columns:auto 1fr;gap:8px}
+.tool-box .row2>label.check{display:flex;padding-bottom:0}
+.life-start-btns.tk-acts .btn{margin:0}
+.dr-btns .btn.big{flex:1 1 100%}
+.dr-btns>.hint{flex-basis:100%;margin:0}
+.dr-presets>.hint{flex-basis:100%;margin:0;line-height:1.4}
+.dr-presets>.chip{flex:1 1 0;min-width:4.5em;padding-left:4px;padding-right:4px;text-align:center;justify-content:center}
+.tool-box .tm-quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.tool-box .tm-qlab{grid-column:1/-1;margin:0;line-height:1.4}
+.tool-box .tm-quick>.chip{display:flex;align-items:center;justify-content:center;padding-left:4px;padding-right:4px}
+.tool-box .tm-btns>.btn:not(.big){flex:1 1 0;min-width:6em}
+.tk.vfs .tm-btns>.btn:not(.big){flex:0 1 auto;min-width:0}
+@media(max-width:620px){
+  .tool-box :is(.chip,.btn,.seg span,label.check,.tm-step){min-height:44px}
+  .tool-box :is(.chip,.seg span){display:inline-flex;align-items:center;justify-content:center;gap:.3em}
+  [data-tool=aptmap] :is(.am-sels,.am-list-head) select{height:44px}
+  .tool-box :is(div,p,fieldset):has(>.chip)>.chip{flex:1 1 auto}
+  .tool-box details>summary{padding-top:10px;padding-bottom:10px}
+  .emj-b,.avg-del,.hl-btn,.am-chip,.am-info-btn,.fav-title,.sm-ib,.hl-ib,.rank-tabs button,.mn-zoom button,.mn-reset,.mn-mode,.rpg-snd{min-height:44px;min-width:44px}
+}

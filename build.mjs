@@ -994,7 +994,7 @@ ZODIAC_KEYS.forEach((k, i) => {
   </div>
   <section class="dr-panel" id="dr-ladder" role="tabpanel" aria-labelledby="dr-tab-ladder">
     <div class="dr-scroll"><div class="dr-ladder"><div class="dr-names"></div><canvas id="dr-ladder-cv" aria-label="사다리 그림" role="img"></canvas><div class="dr-ends"></div></div></div>
-    <div class="dr-btns"><button type="button" class="btn" data-dr="all">전체 공개</button><span class="hint">이름을 누르면 한 명씩 열려요.</span></div>
+    <div class="dr-btns"><button type="button" class="btn big" data-dr="all">전체 공개</button><span class="hint">이름을 누르면 한 명씩 열려요.</span></div>
   </section>
   <section class="dr-panel" id="dr-wheel" role="tabpanel" aria-labelledby="dr-tab-wheel" hidden>
     <fieldset class="seg dr-wsrc"><legend>돌림판 칸</legend><label><input type="radio" name="dr-w" value="r"><span>결과 항목</span></label><label><input type="radio" name="dr-w" value="p"><span>참가자 이름</span></label></fieldset>
@@ -1004,10 +1004,10 @@ ZODIAC_KEYS.forEach((k, i) => {
   </section>
   <section class="dr-panel" id="dr-cards" role="tabpanel" aria-labelledby="dr-tab-cards" hidden>
     <div class="dr-cards"></div>
-    <div class="dr-btns"><button type="button" class="btn" data-dr="flipall">모두 뒤집기</button><span class="hint">카드를 누르면 한 장씩 뒤집혀요.</span></div>
+    <div class="dr-btns"><button type="button" class="btn big" data-dr="flipall">모두 뒤집기</button><span class="hint">카드를 누르면 한 장씩 뒤집혀요.</span></div>
   </section>
   <div class="dr-result" id="dr-result" aria-live="polite"></div>
-  <div class="dr-btns dr-share"><button type="button" class="btn" data-dr="link">공정성 링크 복사</button><button type="button" class="btn ghost" data-dr="image">결과 이미지 저장</button></div>
+  <div class="tk-acts dr-share"><button type="button" class="btn ghost" data-dr="link">공정성 링크 복사</button><button type="button" class="btn ghost" data-dr="image">결과 이미지 저장</button></div>
   <p class="hint" id="dr-link-note" aria-live="polite"></p>
   <p class="safe">입력한 이름과 항목은 저장하거나 서버로 보내지 않아요. 공정성 링크에는 이름과 항목이 들어가니, 실명 대신 별명을 써도 돼요.</p>
 </div>`;
@@ -1195,7 +1195,7 @@ function checkLife() {
         <label>이름 (선택)<input name="name" maxlength="8" placeholder="비워 둬도 돼요"></label>
       </div>
       <p class="hint">성별은 그림 속 옷차림에만 써요. 이름은 결과 화면에만 나오고, 결과 이미지나 공유 문구에는 들어가지 않아요. 이름도 고른 길도 저장하거나 보내지 않아요.</p>
-      <div class="life-start-btns"><button type="button" class="btn ghost" data-act="random">랜덤 탄생</button><button class="btn big" type="submit">태어나기</button></div>
+      <div class="life-start-btns tk-acts"><button type="button" class="btn ghost" data-act="random">랜덤 탄생</button><button class="btn big" type="submit">태어나기</button></div>
       <p class="hint life-done" id="life-done" hidden></p>
     </form>
   </div>
@@ -1563,7 +1563,7 @@ ${tkTail("")}
     <label><input type="radio" name="rb-bg" value="none" checked><span>투명</span></label><label><input type="radio" name="rb-bg" value="#ffffff"><span>흰색</span></label><label><input type="radio" name="rb-bg" value="#000000"><span>검정</span></label><label class="rb-custom"><input type="radio" name="rb-bg" value="custom"><span>직접 고르기</span><input type="color" name="rb-color" value="#ffc21a" aria-label="배경색 고르기"></label>
   </fieldset>
   ${fnameField("rb-fname", "배경지운사진-nobg", "png")}
-  <div class="rb-actions"><button type="button" class="btn big" data-save data-dl-for="rb-fname">PNG 내려받기</button><button type="button" class="btn ghost" data-undo disabled>되돌리기</button><button type="button" class="btn ghost" data-again>처음 결과로</button><button type="button" class="btn ghost" data-new>다른 사진</button></div>
+  <div class="rb-actions tk-acts"><button type="button" class="btn big" data-save data-dl-for="rb-fname">PNG 내려받기</button><button type="button" class="btn ghost" data-undo disabled>되돌리기</button><button type="button" class="btn ghost" data-again>처음 결과로</button><button type="button" class="btn ghost" data-new>다른 사진</button></div>
   <p class="rb-stat hint"></p>
 </div>`, { scripts: ["t-removebg.js"] });
 
@@ -1602,7 +1602,7 @@ ${tkTail("")}
   <p class="im-info hint" aria-live="polite"></p>
   <p class="tk-msg note im-note" hidden></p>
   ${fnameField("im-fname", "사진이어붙이기", "jpg")}
-  <div class="im-actions"><button type="button" class="btn big" data-save data-dl-for="im-fname">이미지 저장</button><button type="button" class="btn ghost" data-clear>모두 지우기</button></div>
+  <div class="im-actions tk-acts"><button type="button" class="btn big" data-save data-dl-for="im-fname">이미지 저장</button><button type="button" class="btn ghost" data-clear>모두 지우기</button></div>
 </div>`, { scripts: ["t-imgmerge.js"] });
 
 // P2-73 이미지 분할 인쇄(포스터 분할): 그림 넣기 → 용지·방향·배열(장 수|완성 크기|총 매수)·맞춤/채움·여백·겹침·표시 → 격자 미리보기 → PDF 내려받기·바로 인쇄
@@ -1785,7 +1785,7 @@ ${tkTail("")}
     </div>
     <label class="check"><input type="checkbox" name="guide"> 조립도를 PDF 첫 쪽에 넣기</label>
     ${fnameField("sp-fname", "이미지-분할-A4-2x2", "pdf")}
-    <div class="sp-actions"><button type="button" class="btn big" data-save data-dl-for="sp-fname">PDF 내려받기</button><button type="button" class="btn ghost" data-print>바로 인쇄</button></div>
+    <div class="sp-actions tk-acts"><button type="button" class="btn big" data-save data-dl-for="sp-fname">PDF 내려받기</button><button type="button" class="btn ghost" data-print>바로 인쇄</button></div>
     <details class="sp-tiles">
       <summary>나눈 조각을 이미지 파일로 받기 (PNG·JPG, zip)</summary>
       <div class="sp-tiles-in">
@@ -1920,7 +1920,7 @@ utilPage(utilById.stockquiz, `<div class="sq">
     <label><span>현재가 (살 가격) <i data-u></i></span><input name="rcur" type="text" inputmode="decimal" autocomplete="off" data-ph="55,000|30.00"></label>
   </div>
   <label class="avg-cur-label"><span>현재가 <i data-u></i> <small class="hint">(선택) 넣으면 평가손익·수익률까지</small></span><input name="cur" type="text" inputmode="decimal" autocomplete="off" data-ph="55,000|35.00"></label>
-  <div class="dd-opts pay-acts"><button type="submit" class="btn">계산하기</button><button type="button" class="btn ghost" data-copy>결과 한 줄 복사</button><button type="button" class="chip" data-example>예시 넣기</button><button type="button" class="chip" data-reset>모두 지우기</button></div>
+  <div class="tk-acts pay-acts"><button type="submit" class="btn big">계산하기</button><button type="button" class="btn ghost" data-copy>결과 한 줄 복사</button><button type="button" class="btn ghost" data-example>예시 넣기</button><button type="button" class="btn ghost" data-reset>모두 지우기</button></div>
 </form>
 <div class="dd-result pay-result avg-result" aria-live="polite"></div>
 <div class="avg-chart" hidden><svg class="avg-svg" role="img" aria-label="가격 비교" xmlns="http://www.w3.org/2000/svg"></svg></div>
@@ -1996,7 +1996,7 @@ utilPage(utilById.stockquiz, `<div class="sq">
   </div>
   <p class="hint dca-fxnote" data-krw>원으로 넣으면 이 환율 하나로 달러로 바꿔 사고, 결과도 같은 환율로 원으로 보여 줘요(환율 변동 미반영). 기본값 1,400원은 예시예요.</p>
   <label class="check"><input type="checkbox" name="lumpline"> 차트에 거치식(처음에 한 번에)도 그리기</label>
-  <div class="dd-opts pay-acts"><button type="submit" class="btn">계산하기</button><button type="button" class="btn ghost" data-copy>결과 한 줄 복사</button><button type="button" class="chip" data-reset>처음 값으로</button></div>
+  <div class="tk-acts pay-acts"><button type="submit" class="btn big">계산하기</button><button type="button" class="btn ghost" data-copy>결과 한 줄 복사</button><button type="button" class="btn ghost" data-reset>처음 값으로</button></div>
 </form>
 <div class="dd-result pay-result dca-result" aria-live="polite"></div>
 <div class="dca-chart" hidden><div class="sq-chips dca-chips"></div><svg class="dca-svg" role="img" aria-label="적립식 자산 곡선" xmlns="http://www.w3.org/2000/svg"></svg><div class="sq-legend dca-legend" aria-hidden="true"></div></div>
@@ -2099,7 +2099,7 @@ utilPage(utilById.stockquiz, `<div class="sq">
     <label><span>초기 자금 ($)</span><input name="cap" type="text" inputmode="decimal" autocomplete="off"></label>
   </div>
   <p class="hint rsb-assume">가정: 신호는 그 봉 <b>종가로 계산한 RSI</b>, 체결도 <b>그 봉 종가</b>예요. 전액 매수·전량 매도, 보유 중 매수 신호는 무시해요. 손절은 종가가 매수가보다 그 % 이상 떨어진 봉의 종가에 팔아요.</p>
-  <div class="dd-opts pay-acts"><button type="submit" class="btn">계산하기</button><button type="button" class="btn ghost" data-copy>결과 한 줄 복사</button><button type="button" class="chip" data-reset>처음 값으로</button></div>
+  <div class="tk-acts pay-acts"><button type="submit" class="btn big">계산하기</button><button type="button" class="btn ghost" data-copy>결과 한 줄 복사</button><button type="button" class="btn ghost" data-reset>처음 값으로</button></div>
 </form>
 <div class="dd-result pay-result dca-result rsb-result" aria-live="polite"></div>
 <div class="dca-chart rsb-pchart" hidden><div class="sq-chips rsb-pchips"></div><svg class="rsb-psvg" role="img" aria-label="가격 차트와 매수·매도 표시" xmlns="http://www.w3.org/2000/svg"></svg><svg class="sq-rsi rsb-rsvg" role="img" aria-label="RSI" xmlns="http://www.w3.org/2000/svg"></svg><div class="sq-legend rsb-plegend" aria-hidden="true"></div></div>
@@ -2176,7 +2176,7 @@ utilPage(utilById.stockquiz, `<div class="sq">
   <label data-fee="rate" hidden><span>매매 수수료율 (%) <small class="hint">매수·매도 금액에 각각 적용</small></span><input name="feerate" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 0.25"></label>
   <label data-fee="krw" hidden><span>그해 수수료 등 합계 (원)</span><input name="feekrw" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 150,000"></label>
   <label class="check"><input type="checkbox" name="dedused"> 기본공제 250만 원을 이미 받았어요 (같은 해 국내 대주주·비상장 주식 양도 신고 등)</label>
-  <div class="dd-opts pay-acts"><button type="submit" class="btn">계산하기</button><button type="button" class="btn ghost" data-copy>결과 한 줄 복사</button><button type="button" class="chip" data-example>예시 넣기</button><button type="button" class="chip" data-reset>모두 지우기</button></div>
+  <div class="tk-acts pay-acts"><button type="submit" class="btn big">계산하기</button><button type="button" class="btn ghost" data-copy>결과 한 줄 복사</button><button type="button" class="btn ghost" data-example>예시 넣기</button><button type="button" class="btn ghost" data-reset>모두 지우기</button></div>
 </form>
 <div class="dd-result pay-result avg-result ost-result" aria-live="polite"></div>
 <p class="sq-warn" role="note">${esc(OST_WARN)}</p>
@@ -2273,7 +2273,7 @@ utilPage(utilById.stockquiz, `<div class="sq">
   <div class="cmp-segs"><fieldset class="seg"><legend>복리 주기</legend><label><input type="radio" name="freq" value="m" checked><span>월복리</span></label><label><input type="radio" name="freq" value="y"><span>연복리</span></label></fieldset>
   <fieldset class="seg"><legend>적립 시점</legend><label><input type="radio" name="timing" value="end" checked><span>월말</span></label><label><input type="radio" name="timing" value="begin"><span>월초</span></label></fieldset></div>
   <label><span>물가상승률 (%) <small class="hint">(선택) 넣으면 지금 돈 가치로 바꾼 실질 가치까지</small></span><input name="infl" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 2.5"></label>
-  <div class="dd-opts pay-acts"><button type="submit" class="btn">계산하기</button><button type="button" class="btn ghost" data-copy>결과 한 줄 복사</button><button type="button" class="chip" data-example>예시 넣기</button><button type="button" class="chip" data-reset>처음 값으로</button></div>
+  <div class="tk-acts pay-acts"><button type="submit" class="btn big">계산하기</button><button type="button" class="btn ghost" data-copy>결과 한 줄 복사</button><button type="button" class="btn ghost" data-example>예시 넣기</button><button type="button" class="btn ghost" data-reset>처음 값으로</button></div>
 </form>
 <div class="dd-result pay-result cmp-result" ${pane("cmp")} aria-live="polite"></div>
 <form class="dd-form pay-form avg-form div-form" ${pane("div")} hidden autocomplete="off" novalidate>
@@ -2291,7 +2291,7 @@ utilPage(utilById.stockquiz, `<div class="sq">
     <label><span>재투자 기간 (년)</span><input name="ryears" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 10"></label>
     <label><span>매달 추가 투자 (원, 선택)</span><input name="radd" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 500,000"><small class="cmp-kr" data-kr="radd"></small></label>
   </div>
-  <div class="dd-opts pay-acts"><button type="submit" class="btn">계산하기</button><button type="button" class="btn ghost" data-copy>결과 한 줄 복사</button><button type="button" class="chip" data-example>예시 넣기</button><button type="button" class="chip" data-reset>처음 값으로</button></div>
+  <div class="tk-acts pay-acts"><button type="submit" class="btn big">계산하기</button><button type="button" class="btn ghost" data-copy>결과 한 줄 복사</button><button type="button" class="btn ghost" data-example>예시 넣기</button><button type="button" class="btn ghost" data-reset>처음 값으로</button></div>
 </form>
 <div class="dd-result pay-result div-result" ${pane("div")} hidden aria-live="polite"></div>
 <div class="dca-chart cmp-chart" hidden><div class="sq-chips dca-chips cmp-chips"></div><svg class="dca-svg cmp-svg" role="img" aria-label="원금 대비 자산 그래프" xmlns="http://www.w3.org/2000/svg"></svg><div class="sq-legend dca-legend cmp-legend" aria-hidden="true"></div></div>
@@ -2401,7 +2401,7 @@ utilPage(utilById.stockquiz, `<div class="sq">
   <div class="pos-in"><fieldset class="seg pos-mini"><legend>감당할 손실 <i data-risk-u></i></legend><label><input type="radio" name="rmode" value="pct" checked><span>계좌의 %</span></label><label><input type="radio" name="rmode" value="amt"><span>금액</span></label></fieldset><input name="risk" type="text" inputmode="decimal" autocomplete="off" aria-label="감당할 손실"></div>
   <div class="dca-quick" role="group" aria-label="감당할 손실 빠르게 고르기">${[0.5, 1, 2].map((x) => `<button type="button" class="chip" data-rq="${x}">계좌의 ${x}%</button>`).join("")}</div>
   <label><span>수수료 (%) <small class="hint">(선택) 사고 팔 때 각각 드는 비율</small></span><input name="fee" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 0.25"></label>
-  <div class="dd-opts pay-acts"><button type="submit" class="btn">계산하기</button><button type="button" class="btn ghost" data-copy>결과 한 줄 복사</button><button type="button" class="chip" data-example>예시 넣기</button><button type="button" class="chip" data-reset>모두 지우기</button></div>
+  <div class="tk-acts pay-acts"><button type="submit" class="btn big">계산하기</button><button type="button" class="btn ghost" data-copy>결과 한 줄 복사</button><button type="button" class="btn ghost" data-example>예시 넣기</button><button type="button" class="btn ghost" data-reset>모두 지우기</button></div>
 </form>
 <div class="dd-result pay-result avg-result pos-result" aria-live="polite"></div>
 <div class="avg-chart pos-chart" hidden><svg class="avg-svg pos-svg" role="img" aria-label="가격 사다리" xmlns="http://www.w3.org/2000/svg"></svg></div>
@@ -2470,9 +2470,8 @@ utilPage(utilById.qr, `<div class="qr">
       <p class="tk-msg qr-err" role="alert" hidden></p>
       <p class="tk-msg note qr-warn" hidden></p>
       ${fnameField("qr-fname", "qr-링크", ["png", "svg"])}
-      <div class="qr-actions">
-        <label class="qr-size">PNG 크기<select name="pngsize"><option value="256">256px (메신저)</option><option value="512">512px</option><option value="1024" selected>1024px (보통)</option><option value="2048">2048px (인쇄)</option></select></label>
-        <button type="button" class="btn" data-png data-dl-for="qr-fname" disabled>PNG 저장</button><button type="button" class="btn ghost" data-svg disabled>SVG 저장</button><button type="button" class="btn ghost" data-copy disabled>이미지 복사</button>
+      <label class="qr-size">PNG 크기<select name="pngsize"><option value="256">256px (메신저)</option><option value="512">512px</option><option value="1024" selected>1024px (보통)</option><option value="2048">2048px (인쇄)</option></select></label>
+      <div class="qr-actions tk-acts"><button type="button" class="btn big" data-png data-dl-for="qr-fname" disabled>PNG 저장</button><button type="button" class="btn ghost" data-svg disabled>SVG 저장</button><button type="button" class="btn ghost" data-copy disabled>이미지 복사</button>
       </div>
       <p class="hint">저장하기 전에 휴대폰 카메라로 화면의 QR을 한 번 찍어 보세요. SVG는 크기를 키워도 깨지지 않아 인쇄소·디자인 프로그램에 좋아요.</p>
     </div>
@@ -2506,7 +2505,8 @@ utilPage(utilById.charcount, `<label for="cc-text" class="sr">글자수를 셀 �
   <div><dt>단락</dt><dd><b data-out="paras">0</b></dd></div>
   <div><dt>단어(띄어쓰기 기준)</dt><dd><b data-out="words">0</b></dd></div>
 </dl>
-<div class="cc-tools"><label>목표 글자수(선택)<input name="limit" type="number" min="0" max="1000000" inputmode="numeric" placeholder="예: 1000"></label><button type="button" class="btn" data-copy>결과 복사</button><button type="button" class="btn ghost" data-clear>글 지우기</button></div>
+<div class="cc-tools"><label>목표 글자수(선택)<input name="limit" type="number" min="0" max="1000000" inputmode="numeric" placeholder="예: 1000"></label></div>
+<div class="tk-acts"><button type="button" class="btn ghost" data-copy>결과 복사</button><button type="button" class="btn ghost" data-clear>글 지우기</button></div>
 <p class="cc-limit" hidden></p>
 <p class="hint">읽는 데 걸리는 시간·발표 시간·원고지 매수는 <a href="${u(utilById.readtime.path)}">읽기 시간 계산기</a>, PDF에서 복사해 줄바꿈이 깨진 글은 <a href="${u(utilById.linebreak.path)}">줄바꿈 제거 · 공백 정리</a>에서 먼저 다듬어 보세요.</p>
 <p class="safe">입력한 글은 서버로 전송하지 않고, 저장하지도 않습니다.</p>`, { scripts: ["t-text.js"], fileTool: false }); // P2-57 글쓰기 툴 서로 잇기
@@ -2559,7 +2559,7 @@ utilPage(utilById.charcount, `<label for="cc-text" class="sr">글자수를 셀 �
   utilPage(utilById.linebreak, `<div class="lb">
 <label for="lb-in" class="lb-lab">정리할 글 <small class="hint">PDF·웹페이지·메신저에서 복사한 글을 붙여 넣으세요</small></label>
 <textarea id="lb-in" class="cc-text lb-text" rows="8" placeholder="여기에 글을 붙여 넣으세요. 입력하는 동안 아래에 정리한 글이 바로 나와요." autocomplete="off" spellcheck="false"></textarea>
-<div class="lb-presets" role="group" aria-label="빠른 설정"><button type="button" class="chip" data-preset="pdf">PDF 붙여넣기 정리</button><button type="button" class="chip" data-preset="line">한 줄로 만들기</button><button type="button" class="chip" data-preset="space">공백만 정리</button><button type="button" class="chip" data-example>예시 넣기</button></div>
+<div class="lb-presets" role="group" aria-label="빠른 설정"><button type="button" class="chip" data-preset="pdf">PDF 붙여넣기 정리</button><button type="button" class="chip" data-preset="line">한 줄로 만들기</button><button type="button" class="chip" data-preset="space">공백만 정리</button></div>
 <div class="lb-opts">
   <fieldset class="seg"><legend>줄바꿈(엔터)</legend>${radio("join", [["pdf", "PDF 깨진 줄바꿈 복구"], ["none", "그대로"], ["space", "띄어쓰기로 바꿔 한 줄로"], ["remove", "모두 지워 붙이기"]], "pdf")}</fieldset>
   <details class="lb-more"><summary>세부 옵션 <small>빈 줄 · 공백 · 보이지 않는 문자 · 하이픈</small></summary><div class="lb-more-in">
@@ -2570,7 +2570,7 @@ utilPage(utilById.charcount, `<label for="cc-text" class="sr">글자수를 셀 �
 </div>
 <label for="lb-out" class="lb-lab">정리한 글</label>
 <textarea id="lb-out" class="cc-text lb-text lb-out" rows="8" readonly placeholder="정리한 글이 여기에 나와요."></textarea>
-<div class="cc-tools"><button type="button" class="btn" data-copy>결과 복사</button><button type="button" class="btn ghost" data-swap>결과를 입력 칸으로</button><button type="button" class="btn ghost" data-clear>글 지우기</button></div>
+<div class="tk-acts"><button type="button" class="btn ghost" data-copy>결과 복사</button><button type="button" class="btn ghost" data-swap>결과를 입력 칸으로</button><button type="button" class="btn ghost" data-example>예시 넣기</button><button type="button" class="btn ghost" data-clear>글 지우기</button></div>
 <div class="table-wrap"><table class="dd-table lb-stat" aria-live="polite"><thead><tr><th scope="col">정리 전후</th><th scope="col">전</th><th scope="col">후</th><th scope="col">차이</th></tr></thead><tbody>${[["all", "글자(공백 포함)"], ["noSpace", "글자(공백 제외)"], ["lines", "줄"], ["invisible", "보이지 않는 문자"]].map(([k, n]) => `<tr data-st="${k}"><th scope="row">${n}</th><td>0</td><td>0</td><td>0</td></tr>`).join("")}</tbody></table></div>
 <p class="hint" data-empty>글을 붙여 넣으면 바로 정리돼요. 「예시 넣기」로 PDF에서 복사한 글이 어떻게 바뀌는지 먼저 볼 수 있어요.</p>
 <p class="safe">입력한 글은 서버로 전송하지 않고, 저장하지도 않습니다. 지금 쓰는 브라우저 안에서만 정리해요.</p>
@@ -2632,7 +2632,6 @@ utilPage(utilById.charcount, `<label for="cc-text" class="sr">글자수를 셀 �
   utilPage(utilById.readtime, `<div class="rdt">
 <label for="rdt-in" class="lb-lab">읽기 시간을 잴 글 <small class="hint">블로그 글, 발표 원고, 리포트를 붙여 넣으세요</small></label>
 <textarea id="rdt-in" class="cc-text" rows="9" placeholder="여기에 글을 붙여 넣거나 입력하세요. 입력한 글은 저장하지 않아요." autocomplete="off" spellcheck="false"></textarea>
-<div class="lb-presets"><button type="button" class="chip" data-example>예시 넣기</button><button type="button" class="chip" data-clear>글 지우기</button></div>
 <dl class="cc-stats rdt-stats" aria-live="polite">
   <div class="main"><dt>읽기 시간</dt><dd><b data-out="read">0초</b></dd></div>
   <div class="main"><dt>발표(말하기) 시간</dt><dd><b data-out="speak">0초</b></dd></div>
@@ -2646,7 +2645,7 @@ utilPage(utilById.charcount, `<label for="cc-text" class="sr">글자수를 셀 �
   <div><dt>평균 문장 길이</dt><dd><b data-out="avg">0자</b></dd></div>
   <div><dt>긴 문장</dt><dd><b data-out="longN">0개</b></dd></div>
 </dl>
-<div class="cc-tools"><button type="button" class="btn" data-copy>결과 한 줄 복사</button></div>
+<div class="tk-acts"><button type="button" class="btn ghost" data-copy>결과 한 줄 복사</button><button type="button" class="btn ghost" data-example>예시 넣기</button><button type="button" class="btn ghost" data-clear>글 지우기</button></div>
 <details class="lb-more rdt-base"><summary>기준값 바꾸기 <small>분당 읽기 한글 ${D.koRead}자·영어 ${D.enRead}단어, 발표 한글 ${D.koSpeak}자·영어 ${D.enSpeak}단어</small></summary><div class="lb-more-in">
   <div class="rdt-nums">${numIn("koRead", "읽기 · 한글", D.koRead, "자/분")}${numIn("enRead", "읽기 · 영어", D.enRead, "단어/분")}${numIn("koSpeak", "발표 · 한글", D.koSpeak, "자/분")}${numIn("enSpeak", "발표 · 영어", D.enSpeak, "단어/분")}</div>
   <div class="lb-presets" role="group" aria-label="발표 속도 빠르게 고르기"><button type="button" class="chip" data-speed="250,150">발표 천천히</button><button type="button" class="chip" data-speed="${D.koSpeak},${D.enSpeak}">발표 보통</button><button type="button" class="chip" data-speed="350,210">발표 빠르게</button><button type="button" class="chip" data-reset>처음 값으로</button></div>
@@ -2769,7 +2768,7 @@ utilPage(utilById.charcount, `<label for="cc-text" class="sr">글자수를 셀 �
 <div class="lb-checks"><label class="check"><input type="checkbox" name="skipBlank" checked> 빈 줄은 건너뛰기</label><label class="check"><input type="checkbox" name="space" checked> 기호와 글 사이 띄어쓰기</label></div>
 <label for="emj-out" class="lb-lab">꾸민 결과</label>
 <textarea id="emj-out" class="cc-text emj-text lb-out" rows="6" readonly></textarea>
-<div class="cc-tools"><button type="button" class="btn" data-deco-copy>결과 복사</button><button type="button" class="btn ghost" data-deco-example>예시 넣기</button><button type="button" class="btn ghost" data-deco-clear>글 지우기</button><button type="button" class="chip" data-recent-clear>최근 사용 지우기</button></div>
+<div class="tk-acts"><button type="button" class="btn ghost" data-deco-copy>결과 복사</button><button type="button" class="btn ghost" data-deco-example>예시 넣기</button><button type="button" class="btn ghost" data-deco-clear>글 지우기</button><button type="button" class="btn ghost" data-recent-clear>최근 사용 지우기</button></div>
 <p class="safe">입력한 글은 서버로 보내지 않고 저장하지 않아요. 최근 사용한 문자 ${30}개만 이 기기의 브라우저에 저장돼요.</p>
 <p class="hint">이모지·특수문자·텍스트 이모티콘 ${total.toLocaleString("ko-KR")}개 · 유니코드 표준 문자만 씀(이미지 없음) · 처음 받는 데이터 ${fmtKB(emjBytes)}, 탭을 열면 ${fmtKB(moreBytes)} 더 받음. 같은 이모지도 기기와 앱마다 모양이 조금 달라 보일 수 있어요.</p>
 </div>`, {
@@ -2816,7 +2815,7 @@ utilPage(utilById.charcount, `<label for="cc-text" class="sr">글자수를 셀 �
   utilPage(utilById.instafont, `<div class="if">
 <label for="if-src" class="lb-lab">바꿀 글 <small class="hint">영문·숫자가 바뀌어요</small></label>
 <textarea id="if-src" class="cc-text if-src" rows="3" placeholder="예: Good Vibes Only (비워 두면 Penguin Tools 2026으로 보여 줘요)" autocomplete="off" spellcheck="false"></textarea>
-<div class="cc-tools"><button type="button" class="btn ghost" data-if-example>예시 넣기</button><button type="button" class="btn ghost" data-if-clear>지우기</button></div>
+<div class="tk-acts"><button type="button" class="btn ghost" data-if-example>예시 넣기</button><button type="button" class="btn ghost" data-if-clear>지우기</button></div>
 <p class="if-note hint" hidden>한글은 유니코드에 이런 모양의 글자가 따로 없어서 그대로 남아요. 취소선·밑줄과 아래 「한글 꾸미기」는 한글에도 붙어요.</p>
 <h3 class="emj-h">글씨 모양 ${IF.STYLES.length}가지 <small class="hint">누르면 복사</small></h3>
 <div class="if-list"></div>
@@ -2838,7 +2837,8 @@ utilPage(utilById.dday, `<form class="dd-form" autocomplete="off">
     <label>기준일 (시작일)<input type="date" name="from" min="1900-01-01" max="2200-12-31"></label>
     <label>목표일<input type="date" name="to" min="1900-01-01" max="2200-12-31"></label>
   </div>
-  <div class="dd-opts"><label class="check"><input type="checkbox" name="countone"> 시작일을 1일로 세기</label><button type="button" class="btn ghost" data-today>기준일을 오늘로</button><button type="button" class="btn" data-copy>결과 복사</button></div>
+  <label class="check"><input type="checkbox" name="countone"> 시작일을 1일로 세기</label>
+  <div class="tk-acts"><button type="button" class="btn ghost" data-today>기준일을 오늘로</button><button type="button" class="btn ghost" data-copy>결과 복사</button></div>
 </form>
 <div class="dd-result" aria-live="polite"></div>
 <h2 class="dd-h">100일·주년 날짜</h2>
@@ -2850,7 +2850,7 @@ utilPage(utilById.age, `<form class="dd-form" autocomplete="off">
     <label>생년월일 (양력)<input type="date" name="birth" min="1900-01-01" max="2200-12-31"></label>
     <label>기준일<input type="date" name="base" min="1900-01-01" max="2200-12-31"></label>
   </div>
-  <div class="dd-opts"><button type="button" class="btn ghost" data-today>기준일을 오늘로</button><button type="button" class="btn" data-copy>결과 복사</button></div>
+  <div class="tk-acts"><button type="button" class="btn ghost" data-today>기준일을 오늘로</button><button type="button" class="btn ghost" data-copy>결과 복사</button></div>
 </form>
 <div class="dd-result age-result" aria-live="polite"></div>
 <p class="hint">2023년 6월 28일부터 법령·계약·공문서의 나이는 특별한 규정이 없으면 <b>만 나이</b>로 세요(행정기본법·민법 개정). 병역·청소년 보호처럼 법에 따로 정한 경우는 연 나이를 써요.</p>`, { scripts: ["t-calc.js"], fileTool: false });
@@ -2864,7 +2864,8 @@ utilPage(utilById.age, `<form class="dd-form" autocomplete="off">
     <label>제곱미터 (㎡)<input type="number" name="m2" min="0" step="any" inputmode="decimal" placeholder="예: 84"></label>
     <label>평<input type="number" name="py" min="0" step="any" inputmode="decimal" placeholder="예: 25.4"></label>
   </div>
-  <div class="dd-opts"><span class="hint">자주 찾는 면적</span>${COMMON.map((m) => `<button type="button" class="chip" data-m2="${m}">${m}㎡</button>`).join("")}<button type="button" class="btn" data-copy>결과 복사</button></div>
+  <div class="tk-quick"><span class="hint">자주 찾는 면적</span><div class="tk-chips">${COMMON.map((m) => `<button type="button" class="chip" data-m2="${m}">${m}㎡</button>`).join("")}</div></div>
+  <div class="tk-acts"><button type="button" class="btn ghost" data-copy>결과 복사</button></div>
 </form>
 <div class="dd-result py-result" aria-live="polite"></div>
 <h2 class="dd-h">자주 찾는 면적 표</h2>
@@ -2885,7 +2886,7 @@ utilPage(utilById.age, `<form class="dd-form" autocomplete="off">
 <ul>${PAY.sources.filter((x) => keys.includes(x.k)).map((x) => `<li><b>${esc(x.name)}</b> — <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.by)}<span class="sr"> (새 창, 외부 사이트)</span></a> · ${esc(x.date)}${x.check === "보도" ? " · <small>고시 원문 대신 공개 보도로 확인</small>" : ""}</li>`).join("")}</ul>
 <p class="hint pay-basis">${PAY.basisNote}</p>
 <p class="hint">요율은 해마다 바뀌어요. 이 계산기는 ${PAY.year}년 값으로 계산하는 <b>참고용 추정치</b>이고, 정확한 금액은 회사 급여 담당자나 해당 기관(국민연금공단·국민건강보험공단·국세청 홈택스·고용24)에서 확인하세요.</p></section>`;
-  const tail = `<div class="dd-opts pay-acts"><button type="submit" class="btn">계산하기</button><button type="button" class="btn ghost" data-copy>결과 한 줄 복사</button></div>`;
+  const tail = `<div class="tk-acts pay-acts"><button type="submit" class="btn big">계산하기</button><button type="button" class="btn ghost" data-copy>결과 한 줄 복사</button></div>`;
   // P2-67 max: 금액 칸 상한(원). 넘으면 t-pay.js가 계산하지 않고 결과 칸에 안내(연봉·월급, 평균임금은 넣는 방식에 따라 화면에서 바꿈)
   const money = (name, label, ph, { value = "", kor = true, help = "", max = 1e10 } = {}) => `<label${name === "amt" ? ' class="pay-amt-label"' : name === "wv" ? ' class="pay-wv-label"' : ""}>${label}<input name="${name}" type="text" inputmode="numeric" autocomplete="off" placeholder="${ph}"${value !== "" ? ` value="${value}"` : ""}${kor ? " data-kor" : ""} data-max="${max}">${help ? `<small class="hint">${help}</small>` : ""}</label>`;
   const box = (id, form) => `<div class="pay" data-pay="${id}"><form class="dd-form pay-form" autocomplete="off" novalidate>${form}${tail}</form><div class="dd-result pay-result" aria-live="polite"></div></div>${rates}`;
@@ -2898,7 +2899,7 @@ utilPage(utilById.age, `<form class="dd-form" autocomplete="off">
     utilPage(utilById.salary, box("salary", `
 <fieldset class="seg"><legend>무엇을 넣을까요?</legend><label><input type="radio" name="mode" value="year" checked><span>연봉</span></label><label><input type="radio" name="mode" value="month"><span>월급</span></label></fieldset>
 ${money("amt", "연봉 (세전)", "예: 40,000,000")}
-<div class="dd-opts pay-quick"><span class="hint">빠르게</span>${[30, 40, 50, 60].map((m) => `<button type="button" class="chip pay-quick-y" data-fill="amt=${m * 1e6}">${m.toLocaleString("ko-KR")}00만</button>`).join("")}${[2.2, 2.5, 3, 4].map((m) => `<button type="button" class="chip pay-quick-m" data-fill="amt=${m * 1e6}" hidden>월 ${Math.round(m * 100)}만</button>`).join("")}</div>
+<div class="tk-quick pay-quick"><span class="hint">빠르게</span><div class="tk-chips">${[30, 40, 50, 60].map((m) => `<button type="button" class="chip pay-quick-y" data-fill="amt=${m * 1e6}">${m.toLocaleString("ko-KR")}00만</button>`).join("")}${[2.2, 2.5, 3, 4].map((m) => `<button type="button" class="chip pay-quick-m" data-fill="amt=${m * 1e6}" hidden>월 ${Math.round(m * 100)}만</button>`).join("")}</div></div>
 <div class="row2">
   ${money("nontax", "비과세 (월)", "예: 200,000", { value: "200000", kor: false, help: "식대는 월 20만원까지 비과세", max: 1e9 })}
   <label>원천징수 비율<select name="ratio"><option value="80">80%</option><option value="100" selected>100% (기본)</option><option value="120">120%</option></select></label>
@@ -2922,7 +2923,7 @@ ${srcHtml(["pension", "health", "employ", "tax", "wage"])}`
   ${money("wage", "시급", "예: 10,320", { value: String(PAY.minWage[PAY.year]), kor: false, help: `${PAY.year}년 최저임금 ${PAY.minWage[PAY.year].toLocaleString("ko-KR")}원`, max: 1e6 })}
   <label>일주일 근무시간<input name="hours" type="number" min="0" max="80" step="0.5" value="20" inputmode="decimal"></label>
 </div>
-<div class="dd-opts pay-quick"><span class="hint">주 근무시간</span>${[15, 20, 25, 30, 40].map((h) => `<button type="button" class="chip" data-fill="hours=${h}">${h}시간</button>`).join("")}</div>
+<div class="tk-quick pay-quick"><span class="hint">주 근무시간</span><div class="tk-chips">${[15, 20, 25, 30, 40].map((h) => `<button type="button" class="chip" data-fill="hours=${h}">${h}시간</button>`).join("")}</div></div>
 <details class="pay-more"><summary>하루 시간 × 일수로 넣기</summary><div class="row2"><label>하루 근무시간<input name="dh" type="number" min="0" max="24" step="0.5" inputmode="decimal" placeholder="예: 5"></label><label>일주일 근무일수<input name="dn" type="number" min="0" max="7" step="1" inputmode="numeric" placeholder="예: 4"></label></div><p class="hint">휴게시간(4시간에 30분 이상)은 빼고 넣으세요.</p></details>`), { ...opts, after: srcHtml(["wage", "weekly"]) });
 
   // 퇴직금
