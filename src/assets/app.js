@@ -15,7 +15,9 @@
   const THEME_KEY = "pt_theme"; // "dark" | "light" | 없음(시스템 설정 따름)
   const root = document.documentElement;
   const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
-  const saved = () => { try { const t = localStorage.getItem(THEME_KEY); return t === "dark" || t === "light" ? t : null; } catch (e) { return null; } };
+  const ck = () => { const m = document.cookie.match(/(?:^|; )pt_theme=(dark|light)/); return m ? m[1] : null; }; // 12/5 펭귄 툴즈·오락실 공용 쿠키
+  const saved = () => { const c = ck(); if (c) return c; try { const t = localStorage.getItem(THEME_KEY); return t === "dark" || t === "light" ? t : null; } catch (e) { return null; } };
+  const share = (t) => { const h = location.hostname, dom = /(^|\.)penguintools\.kr$/.test(h) ? "; domain=.penguintools.kr" : ""; document.cookie = `pt_theme=${t}; path=/; max-age=31536000; SameSite=Lax${dom}${location.protocol === "https:" ? "; Secure" : ""}`; };
   const currentDark = () => root.getAttribute("data-theme") === "dark";
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme || (mq && mq.matches ? "dark" : "light"));
@@ -26,7 +28,7 @@
   }
   function toggleTheme() {
     const next = currentDark() ? "light" : "dark";
-    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {} share(next);
     applyTheme(next);
   }
   applyTheme(saved());

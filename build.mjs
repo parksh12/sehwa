@@ -466,7 +466,8 @@ function cleanLd(list) {
 // ① <head> 맨 앞 인라인 스크립트가 CSS를 그리기 전에 html[data-theme]을 정함 → 첫 프레임부터 고른 모드(깜빡임 없음)
 //    CSP: script-src에 이미 'unsafe-inline'이 있어(애드센스 push·GA 초기화용) 그대로 허용됨. 해시를 추가하면 'unsafe-inline'이 무시돼 광고 인라인 코드가 막히므로 해시는 넣지 않음
 // ② 버튼 글자는 「눌렀을 때 바뀔 모드」. 두 글자를 모두 넣고 CSS가 data-theme으로 하나만 보여 줌(스크립트 실행 전에도 글자가 맞음)
-const THEME_HEAD = `<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("pt_theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t)})()</script>`; // P2-62
+// 12/5 대표님: 펭귄 툴즈·오락실 모드 연동 — 두 주소가 함께 읽는 쿠키(pt_theme, .penguintools.kr)를 먼저 보고, 없으면 각자 localStorage
+const THEME_HEAD = `<script>(function(){var d=document.documentElement,t=null,m=document.cookie.match(/(?:^|; )pt_theme=(dark|light)/);try{t=m?m[1]:localStorage.getItem("pt_theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t)})()</script>`; // P2-62
 const THEME_BTN = `<button type="button" class="theme-btn" data-theme-toggle aria-label="다크 모드로 바꾸기" title="다크/라이트 전환"><span class="tt-to-dark">다크</span><span class="tt-to-light">라이트</span></button>`; // P2-62
 
 // ---------- P2-75 툴 페이지 「마지막 업데이트 · 이 툴을 시험한 방법」 ----------
