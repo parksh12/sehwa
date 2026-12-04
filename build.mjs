@@ -399,7 +399,10 @@ const rowHtml = (x) =>
   `<li class="has-fav">${favBtn(x, "fav-row")}<a class="row" href="${u(x.path)}"><span class="row-art">${ART[x.id]}</span><span class="row-body"><b>${esc(x.title)}${x.beta ? ' <em class="beta">베타</em>' : ""}</b></span><span class="row-go" aria-hidden="true">›</span></a></li>`;
 const drawerHtml = ({ tone, name, href = "", sub = "", tools, ext = [], extra = "", tag = "h2" }) =>
   `<section class="drawer t-${tone}"><header class="drawer-head"><span class="drawer-pull" aria-hidden="true"></span><${tag} class="drawer-name">${href ? `<a href="${u(href)}">${esc(name)}</a>` : esc(name)}</${tag}></header><ul class="rows">${tools.map(rowHtml).join("")}${ext.map(extRowHtml).join("")}</ul>${extra}</section>`;
-const utilsIn = (k) => TOOL_RANK.map((id) => anyById[id]).filter((x) => x.cat === k || (x.also || []).includes(k)); // P2-49 운세·재미 포함
+// 12/5 대표님: 모든 툴 묶음은 이름 가나다순(한글 먼저, 그다음 영문 ABC)
+const isHan = (t) => /^[가-힣]/.test(t);
+const byKoName = (a, b) => (isHan(a.title) !== isHan(b.title) ? (isHan(a.title) ? -1 : 1) : a.title.localeCompare(b.title, "ko"));
+const utilsIn = (k) => TOOL_RANK.map((id) => anyById[id]).filter((x) => x.cat === k || (x.also || []).includes(k)).sort(byKoName); // P2-49 운세·재미 포함
 // 세화산업의 다른 서비스(외부 사이트, 새 창). iframe·코드 가져오기 없이 링크만 검
 const FAMILY = { id: "family", name: "랜덤7942", url: "https://www.random7942.com/", hook: "가입 없이 낯선 사람과 아이디어 나누기 · 익명 브레인스토밍" };
 const PLAY_FAMILY = false; // P2-77 랜덤7942 링크를 오락실 쪽에 둘지(COO 확인 후 true). 본 사이트에는 두지 않음(대표님 결정)
@@ -708,17 +711,15 @@ const PLAY_ABOUT = [
 const playHomeHtml = () => {
   const featCard = (id) => { const x = toolById[id]; return `<li class="has-fav">${favBtn(x, "fav-tile")}<a class="arc-feat t-${x.cat}" href="${u(x.path)}"><span class="fun-art">${ART[x.id]}</span><span class="ff-body"><b>${esc(x.title)}</b></span><span class="ff-go">플레이 ›</span></a></li>`; }; // P2-83 그림 + 이름만
   const cabs = [
-    { k: "play", name: "게임", href: PLAY.path, tools: [...new Set([...LONG_GAMES, ...HOME_GAMES])].map((id) => toolById[id]) }, // P2-83 「오래 즐기는 게임」 큰 카드 띠는 게임 서랍과 겹쳐서 삭제, 긴 게임을 서랍 맨 위로 // P2-77b 원래 홈처럼 게임 서랍에 전부(장편 포함)
+    { k: "play", name: "게임", href: PLAY.path, tools: [...new Set([...LONG_GAMES, ...HOME_GAMES])].map((id) => toolById[id]).sort(byKoName) }, // P2-83 「오래 즐기는 게임」 큰 카드 띠는 게임 서랍과 겹쳐서 삭제, 긴 게임을 서랍 맨 위로 // P2-77b 원래 홈처럼 게임 서랍에 전부(장편 포함)
     ...PLAY_CATS.map((k) => ({ k, name: UCATS[k].name, href: `/${k}/`, tools: utilsIn(k) })),
   ];
   return `
 <section class="hero hero-tools hero-play">
   <div class="hero-text">
     <h1>심심할 때, <br>설치 없이 한 판</h1>
-    <div class="hero-actions"><button class="btn" type="button" data-act="draw">아무거나 한 판</button></div>
-    <ul hidden data-draw-pool>${HOME_GAMES.map((id) => `<li><a href="${u(toolById[id].path)}">${esc(toolById[id].title)}</a></li>`).join("")}</ul>
   </div>
-  ${searchForm("", "무엇을 할까요?")}
+  <div class="hero-side"><div class="hero-actions hero-draw"><a class="btn" href="${FAMILY.url}" target="_blank" rel="noopener" data-family-link="hero">${esc(FAMILY.name)} <span aria-hidden="true">↗</span><span class="sr"> (새 창, 익명 브레인스토밍 사이트)</span></a></div>${searchForm("", "무엇을 할까요?")}</div>
 </section>
 <script type="application/json" id="tool-index">${JSON.stringify(PLAY_SEARCH).replace(/</g, String.fromCharCode(92) + "u003c")}</script>
 

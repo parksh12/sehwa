@@ -2969,3 +2969,8 @@ h2,.prose h2,.reco h2,.home-h,.arc-h,.tcat-h h2,.tcat-h h3,.drawer-name{font-siz
 .l3-art{width:28px;height:28px;display:block}
 .l3-art svg{width:100%;height:100%}
 .luck3 b{font-size:14px;font-weight:700;white-space:nowrap;line-height:1.2}
+
+/* 12/5 오락실 홈: 「아무거나 한 판」은 검색창 위(오른쪽 칸) */
+.hero-play .hero-draw{margin:0}
+.hero-play .hero-draw .btn{width:100%;min-height:48px;justify-content:center}
+@media(min-width:880px){.hero-play{align-items:center}}
