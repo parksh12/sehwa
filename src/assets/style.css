@@ -2758,3 +2758,5 @@ input[aria-invalid="true"]{border-color:#c4271c;box-shadow:0 0 0 2px #f3b5ae}
   .hv-th{padding:2px;font-size:11px}
 }
 .pv-cap .pv-top{align-items:center}
+
+.fav-bar:has(.fav-empty){display:none} /* 홈 정리(12/4): 즐겨찾기 없으면 띠 숨김 */

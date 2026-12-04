@@ -216,7 +216,7 @@ const GO_PLAY = SPLIT ? "/go-play/" : PLAY.path; // 본 사이트 → 오락실 
 const NAV_PLAY = `<a class="nav-play" href="${u(GO_PLAY)}" data-play-link="nav"><span class="np-ico" aria-hidden="true">🎮</span><span class="np-full">펭귄 </span>오락실<span class="np-out" aria-hidden="true"> ↗</span><span class="sr"> (게임·운세 사이트로 이동)</span></a>`;
 const NAV_TOOLS = `<a class="nav-play nav-tools" href="${TOOLS_HOME}" data-tools-link="nav"><span class="np-ico" aria-hidden="true">🧰</span><span class="np-full">펭귄 </span>툴즈<span class="np-out" aria-hidden="true"> ↗</span><span class="sr"> (PDF·사진·계산 툴 사이트로 이동)</span></a>`; // P2-78 추가 I
 const PLAY_BANNER_ICONS = ["today", "saju", "tarot"]; // P2-78 추가 F(대표님): 운세 전용 배너 — 오늘의 띠별 운세·무료 사주팔자·무료 타로 3개만(각각 play 쪽 링크). 게임·투자는 배너에서 뺌
-const PLAY_BANNER = () => `<section class="arcade play-banner pb-luck" aria-labelledby="pb-h" data-play-link="banner"><div class="pb-text"><h2 class="arc-h" id="pb-h"><span class="dot t-fun"></span>오늘의 운세·사주·타로</h2><p>일하다 머리 식힐 때 한 번씩 보세요. 띠별 운세는 매일 자정에 바뀌어요. ${esc(cfg.playName)}에서 가입 없이 볼 수 있어요.</p></div><ul class="pb-icons pb-cards">${PLAY_BANNER_ICONS.map((id) => { const x = toolById[id]; return `<li class="t-${x.cat}"><a href="${u(x.path)}"><span class="pb-art" aria-hidden="true">${ART[id]}</span><b>${esc(x.title)}</b><span class="sr"> (${esc(cfg.playName)}로 이동)</span></a></li>`; }).join("")}</ul><a class="btn pb-go" href="${u(toolById.today.path)}">오늘 운세 보기 <span aria-hidden="true">↗</span></a></section>`; // P2-77b 배너 자리 → P2-78 추가 F 운세 전용(링크 4개: 카드 3 + 버튼 1)
+const PLAY_BANNER = () => `<section class="arcade play-banner pb-luck" aria-labelledby="pb-h" data-play-link="banner"><div class="pb-text"><h2 class="arc-h" id="pb-h"><span class="dot t-fun"></span>오늘의 운세·사주·타로</h2><p>띠별 운세는 매일 자정에 바뀌어요.</p></div><ul class="pb-icons pb-cards">${PLAY_BANNER_ICONS.map((id) => { const x = toolById[id]; return `<li class="t-${x.cat}"><a href="${u(x.path)}"><span class="pb-art" aria-hidden="true">${ART[id]}</span><b>${esc(x.title)}</b><span class="sr"> (${esc(cfg.playName)}로 이동)</span></a></li>`; }).join("")}</ul><a class="btn pb-go" href="${u(toolById.today.path)}">오늘 운세 보기 <span aria-hidden="true">↗</span></a></section>`; // P2-77b 배너 자리 → P2-78 추가 F 운세 전용(링크 4개: 카드 3 + 버튼 1)
 // seo: <title> 앞부분(검색어 그대로) / also: 다른 카테고리 페이지에도 함께 노출 / beta: 베타 표시 / kw: 홈 검색용 동의어
 const UTILS = [
   { id: "pdfmerge", cat: "pdf", path: "/pdf/merge/", title: "PDF 합치기", seo: "PDF 합치기 — 무료", h1: "PDF 합치기 — 여러 PDF를 순서대로 한 파일로", desc: "PDF 여러 개를 원하는 순서로 한 파일에 합쳐요. 파일은 서버로 전송하지 않고 브라우저 안에서 처리합니다.", hook: "PDF 여러 개를 순서 정해서 한 파일로.", meta: "PDF 30개까지", kw: "pdf 병합 합치기 묶기 merge 하나로" },
@@ -687,27 +687,23 @@ const HOME_NEW_IDS = () => newList.filter((x) => !isPlayPath(anyById[x.id].path)
   const body = `
 <section class="hero hero-tools hero-main">
   <div class="hero-text">
-    <p class="hero-kicker hero-for">${esc(HOME_SUB)}</p>
     <h1>${HOME_H1.replace(", ", ", <br>")}</h1>
-    <p class="lead">PDF 합치기나 사진 용량 줄이기처럼 회사에서 자주 하는 일을 상황별로 묶었어요. 툴 ${MAIN_UTILS.length}개 모두 가입 없이 쓰고, 파일은 서버로 보내지 않아요.</p>
+    <p class="lead">가입 없이 쓰고, 파일은 서버로 보내지 않아요.</p>
   </div>
   ${searchForm("예: pdf 합치기, 글자수, 만 나이", "어떤 툴을 찾으세요?")}
-  <p class="pop-tools"><b>많이 쓰는 툴</b>${HOME_CORE.map((id) => `<a class="chip" href="${u(utilById[id].path)}">${esc(POP_NAME[id] || utilById[id].title)}</a>`).join("")}</p>
 </section>
 <script type="application/json" id="tool-index">${JSON.stringify(SEARCH_INDEX).replace(/</g, String.fromCharCode(92) + "u003c")}</script>
 
 <section class="tools-all" aria-labelledby="ta-h">
-  <div class="toolbox-head"><h2 id="ta-h">상황별 툴 <small>${cats.length}가지 상황 · 툴 ${MAIN_UTILS.length}개</small></h2><nav class="cab-jump" aria-label="상황 바로 가기">${cats.map((k) => `<a class="chip" href="#cat-${k}"><i class="dot t-${k}" aria-hidden="true"></i>${esc(UCATS[k].name)} <small>${utilsIn(k).length}</small></a>`).join("")}</nav></div>
+  <h2 id="ta-h" class="sr">상황별 툴</h2>
   <div class="tgrid">${cats.map((k) => tcatHtml(k, utilsIn(k))).join("")}</div>
 </section>
 ${PLAY_BANNER()}
-${newTools.length ? `<section class="new-band" aria-labelledby="new-h"><h2 id="new-h"><span class="new-tag">NEW</span> 새로 나온 툴</h2><ul class="new-grid">${newTools.slice(0, 4).map((x) => newCard(x.id)).join("")}</ul></section>` : ""}
-<section class="guide-band" aria-labelledby="gb-h"><div class="gb-text"><h2 id="gb-h">툴 사용 가이드</h2><p>자주 막히는 곳과 푸는 법을 실제 화면과 숫자로 적었어요.</p></div><ul class="gb-list">${GUIDES.slice(0, 3).map((g) => `<li><a href="${u(g.path)}"><b>${esc(fill(g.title))}</b><small>${esc(koDate(g.updated))}</small></a></li>`).join("")}</ul><p class="gb-more"><a href="${u("/guide/")}">가이드 전체 보기 ›</a><a href="${u("/updates/")}">업데이트 기록 ›</a></p></section>
+<section class="guide-band" aria-labelledby="gb-h"><div class="gb-text"><h2 id="gb-h">툴 사용 가이드</h2></div><ul class="gb-list">${GUIDES.slice(0, 3).map((g) => `<li><a href="${u(g.path)}"><b>${esc(fill(g.title).split(" — ")[0])}</b></a></li>`).join("")}</ul><p class="gb-more"><a href="${u("/guide/")}">가이드 전체 보기 ›</a></p></section>
 
 <section class="home-block home-about">
   <div class="about-head">
     <h2 class="home-h">${esc(cfg.siteName)}는 이런 곳이에요</h2>
-    <ul class="about-points"><li><b>설치·가입 없이</b>주소만 열면 끝</li><li><b>파일은 내 기기에만</b>서버로 안 보내요</li><li><b>안 되는 것도 적어 둠</b>툴마다 한계 표시</li></ul>
   </div>
   <div class="about-body">${fill(pages.home.intro).split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
 </section>
