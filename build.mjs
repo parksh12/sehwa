@@ -304,8 +304,8 @@ const anyById = { ...toolById, ...utilById };
 // ---------- P2-84 대표님: 툴·게임 이름은 짧게 ----------
 // 화면 이름(title)과 상세 h1은 짧은 이름. 검색어가 든 긴 제목은 <title>(seo)·meta·「자세히 보기」 첫 제목(longH1)에 남기고, 옛 이름은 검색 색인 kw에 넣음
 const SHORT_NAME = {
-  pdfmerge: "PDF 합치기", pdfsplit: "PDF 나누기", img2pdf: "JPG→PDF", pdf2img: "PDF→JPG", docx2pdf: "DOCX 뷰어", hwpview: "HWP 뷰어",
-  splitprint: "분할 인쇄", imgcompress: "이미지 압축", removebg: "배경 지우기", imgmerge: "사진 이어붙이기", heic: "HEIC→JPG", qr: "QR코드",
+  pdfmerge: "PDF 합치기", pdfsplit: "PDF 나누기", img2pdf: "JPG to PDF", pdf2img: "PDF to JPG", docx2pdf: "DOCX 뷰어", hwpview: "HWP 뷰어",
+  splitprint: "분할 인쇄", imgcompress: "이미지 압축", removebg: "배경 지우기", imgmerge: "사진 이어붙이기", heic: "HEIC to JPG", qr: "QR코드",
   charcount: "글자수 세기", linebreak: "줄바꿈 정리", readtime: "읽기 시간", emoji: "특수문자", instafont: "인스타 폰트",
   salary: "연봉 실수령액", juhyu: "주휴수당", severance: "퇴직금", unemp: "실업급여", timer: "타이머", stopwatch: "스톱워치", age: "만 나이", dday: "디데이",
   pyeong: "평수 계산", aptmap: "역세권 아파트 지도",
@@ -534,7 +534,7 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : ""}
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canon}">
 <meta property="og:image" content="${abs("/assets/og.png")}">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${own ? `${esc(cfg.playName)} — 게임·운세·투자 연습, ${esc(cfg.siteName)}가 만든 놀이 공간` : `${esc(cfg.siteName)} — 자주 쓰는 툴, 설치 없이 바로. PDF 합치기, JPG→PDF, 용량 줄이기, 글자수 세기, 타이머`}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${own ? `${esc(cfg.playName)} — 게임·운세·투자 연습, ${esc(cfg.siteName)}가 만든 놀이 공간` : `${esc(cfg.siteName)} — 자주 쓰는 툴, 설치 없이 바로. PDF 합치기, JPG to PDF, 용량 줄이기, 글자수 세기, 타이머`}">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
@@ -672,7 +672,7 @@ const searchForm = (ph, label) => `<form class="search" role="search" action="${
   </form>`;
 // 분류 카드(격자 한 칸): 색 띠 머리 + 툴 이름 줄(그림 + 이름 + 한 줄 설명). 툴이 늘면 줄만 늘어남
 // P2-77b 분류 허브 쪽도 같은 카드: o.name·o.href(UCATS 밖 분류, 예: 게임), o.tag(허브 본 카드는 h2), o.cls(넓은 카드), o.id, o.more === false면 「모두 ›」 없음(자기 쪽)
-const tcatHtml = (k, tools, o = {}) => { const name = o.name || UCATS[k].name, href = o.href || `/${k}/`, tag = o.tag || "h3", id = o.id || `cat-${k}`, hid = o.id ? `tc-${o.id}` : `tc-${k}`; return `<section class="tcat t-${k}${o.cls ? " " + o.cls : ""}" id="${id}" ${o.head === false ? `aria-label="${esc(name)}"><header hidden>` : `aria-labelledby="${hid}"><header class="tcat-h">`}<${tag} id="${hid}">${o.more === false ? esc(name) : `<a href="${u(href)}">${esc(name)}</a>`}</${tag}>${o.more === false ? "" : `<a class="tcat-more" href="${u(href)}" aria-label="${esc(name)}${UCATS[k] ? " 툴" : ""} 모두 보기">모두 ›</a>`}</header><ul class="tlist">${tools.map((x) =>`<li><a href="${u(x.path)}"><span class="ti">${ART[x.id]}</span><span class="tn"><b>${esc(x.title)}${x.beta ? ' <em class="beta">베타</em>' : ""}</b></span></a></li>`).join("")}</ul></section>`; };
+const tcatHtml = (k, tools, o = {}) => { const name = o.name || UCATS[k].name, href = o.href || `/${k}/`, tag = o.tag || "h3", id = o.id || `cat-${k}`, hid = o.id ? `tc-${o.id}` : `tc-${k}`; return `<section class="tcat t-${k}${o.cls ? " " + o.cls : ""}" id="${id}" ${o.head === false ? `aria-label="${esc(name)}"><header hidden>` : `aria-labelledby="${hid}"><header class="tcat-h">`}<${tag} id="${hid}">${o.more === false ? esc(name) : `<a href="${u(href)}">${esc(name)}</a>`}</${tag}>${o.more === false ? "" : `<a class="tcat-more" href="${u(href)}" aria-label="${esc(name)}${UCATS[k] ? " 툴" : ""} 모두 보기">보기 ›</a>`}</header><ul class="tlist">${tools.map((x) =>`<li><a href="${u(x.path)}"><span class="ti">${ART[x.id]}</span><span class="tn"><b>${esc(x.title)}${x.beta ? ' <em class="beta">베타</em>' : ""}</b></span></a></li>`).join("")}</ul></section>`; };
 {
   const cats = HOME_CAT_ORDER.filter((k) => UCATS[k] && !isPlayPath(`/${k}/`));
   const body = `
