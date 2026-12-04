@@ -639,9 +639,8 @@ const HOME_DESC = `${cfg.tagline}. 서류 낼 때(PDF 합치기·나누기, JPG 
 const HOME_CAT_ORDER = ["pdf", "image", "text", "calc", "time", "house"]; // P2-78 추가 G 6묶음(⑥ 내 집 마련) // P2-78 상황별 5묶음 순서: 서류 낼 때 → 사진 올릴 때 → 글 쓸 때 → 월급·퇴사 계산 → 날짜·시간·생활 (P2-77 6분류 → 5묶음, 주소 그대로)
 const searchForm = (ph, label) => `<form class="search" role="search" action="${u("/")}">
     <label for="tool-q">${label}</label>
-    <div class="search-row"><input id="tool-q" type="search" placeholder="${ph}" autocomplete="off" aria-controls="tool-hits" aria-describedby="tool-hits-n"><span class="search-ico" aria-hidden="true"></span></div>
+    <div class="search-row"><input id="tool-q" type="search" placeholder="${ph}" autocomplete="off" aria-controls="tool-hits" aria-describedby="tool-hits-n"><span class="search-ico" aria-hidden="true"></span><ul class="hits" id="tool-hits" hidden></ul></div>
     <p class="hint" id="tool-hits-n" aria-live="polite"></p>
-    <ul class="hits" id="tool-hits" hidden></ul>
     <div class="fav-bar" id="fav-bar" aria-label="내 즐겨찾기"><span class="fav-bar-h">${STAR_SVG}내 즐겨찾기</span><div class="fav-bar-list"><span class="fav-empty">☆를 눌러 자주 쓰는 툴을 모아 두세요</span></div></div>
   </form>`;
 // 분류 카드(격자 한 칸): 색 띠 머리 + 툴 이름 줄(그림 + 이름 + 한 줄 설명). 툴이 늘면 줄만 늘어남

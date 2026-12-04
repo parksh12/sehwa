@@ -2930,3 +2930,7 @@ h2,.prose h2,.reco h2,.home-h,.arc-h,.tcat-h h2,.tcat-h h3,.drawer-name{font-siz
 .play-banner .pb-go{margin-left:auto}
 @media(max-width:620px){.play-banner .pb-go{margin-left:0}}
 .hub-cards .tlist li+li{border-top:1px solid var(--tl-rule)!important}
+
+/* 12/4 검색할 때 검색창이 움직이지 않게: 결과는 입력칸 아래 떠 있는 목록 */
+.search-row{position:relative}
+.search-row .hits{position:absolute;left:0;right:0;top:calc(100% + 6px);margin:0;z-index:40;max-height:min(60vh,420px);overflow-y:auto;box-shadow:0 8px 24px rgba(0,0,0,.12)}
