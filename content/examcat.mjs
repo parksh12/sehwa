@@ -78,7 +78,7 @@ function verify(warnings, assetsDir) {
 }
 
 export default function buildExamcat(h) {
-  const { cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlot, esc, t, u, abs, textLen, warnings, root, reco = "", fav = "" } = h;
+  const { cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlot, esc, t, u, abs, textLen, warnings, root, reco = "", fav = "", more = "" } = h;
   const R = EXAMCAT_PAGE;
   const D = verify(warnings, path.join(root, "src", "assets"));
   const items = [["홈", "/"], ["순발력 게임", "/arcade/"], [R.title, R.path]];
@@ -91,18 +91,19 @@ export default function buildExamcat(h) {
 ${crumbHtml(items)}
 <article class="tool examcat-page">
   <header class="page-head">
-    <span class="eyebrow">오락실 게임</span>
     <h1>${esc(R.h1)} ${fav}</h1>
-    <p class="lead">${esc(R.desc)}</p>
-    <p class="fun-badge">AI 시험 부정행위 논란을 풍자한 가상의 게임이며 실존 인물과 무관해요</p>
+    <p class="fun-note">풍자한 가상의 게임이며 실존 인물과 무관해요.</p>
   </header>
   <link rel="stylesheet" href="${u("/assets/examcat-style.css")}?v=${v}">
   <section class="tool-box sm-box" aria-label="게임">
     <div id="examcat" class="examcat"><div class="sm-screen"><p style="text-align:center;padding:30% 0">게임을 불러오는 중이에요…</p></div></div>
     <noscript><p class="hint">이 게임은 자바스크립트가 켜져 있어야 실행돼요.</p></noscript>
   </section>
-  <p class="sm-warn"><b>풍자 게임이에요.</b> 게임 속 도구와 감시 장치는 모두 지어낸 것이에요. 실제 시험에서 부정행위는 시험 무효·응시 제한으로 이어질 수 있어요.</p>
+  <section class="rank-page" data-rank-game="${DATA.SLUG}" aria-label="순위표"></section>
+  ${reco}
   ${adSlot("examcat-below")}
+  ${more}
+  <p class="sm-warn"><b>풍자 게임이에요.</b> 게임 속 도구와 감시 장치는 모두 지어낸 것이에요. 실제 시험에서 부정행위는 시험 무효·응시 제한으로 이어질 수 있어요.</p>
   <section class="prose">
     ${INTRO.map((b) => `<h2>${t(b.h)}</h2>${b.p.split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}`).join("")}
     <h2>감시가 늘어나는 순서</h2>
@@ -110,8 +111,6 @@ ${crumbHtml(items)}
     <h2>조작법</h2>
     <div class="table-wrap"><table><thead><tr><th scope="col">하는 일</th><th scope="col">PC</th><th scope="col">휴대폰</th></tr></thead><tbody>${CONTROLS.map(([a, b, c]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join("")}</tbody></table></div>
   </section>
-  <section class="rank-page" data-rank-game="${DATA.SLUG}" aria-label="순위표"></section>
-  ${reco}
   ${faqHtml(FAQ)}
   ${adSlot("examcat-faq")}
 </article>`;

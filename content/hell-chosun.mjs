@@ -68,7 +68,7 @@ function verify(root, warnings) {
 }
 
 export default function buildHellChosun(h) {
-  const { cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlot, esc, t, u, abs, textLen, warnings, root } = h;
+  const { cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlot, esc, t, u, abs, textLen, warnings, root, more = "", reco = "" } = h;
   const R = HC_PAGE;
   const C = verify(root, warnings);
   const items = [["홈", "/"], ["이야기 게임", "/story/"], [R.title, R.path]];
@@ -79,9 +79,7 @@ export default function buildHellChosun(h) {
 ${crumbHtml(items)}
 <article class="tool hell-page">
   <header class="page-head">
-    <span class="eyebrow">이야기 게임</span>
     <h1>${esc(R.h1)}</h1>
-    <p class="lead">${esc(R.desc)}</p>
   </header>
   <link rel="stylesheet" href="${u("/assets/hell-style.css")}?v=${Date.now().toString(36)}">
   <link rel="preload" href="${u("/assets/vendor/galmuri/Galmuri11-Bold.woff2")}" as="font" type="font/woff2" crossorigin>
@@ -89,8 +87,11 @@ ${crumbHtml(items)}
     <div id="hc" class="hell hc"><div class="hl-screen"><div class="hl-stage"><p style="color:#fff;text-align:center;padding-top:30%">게임을 불러오는 중이에요…</p></div></div></div>
     <noscript><p class="hint">이 게임은 자바스크립트가 켜져 있어야 실행돼요.</p></noscript>
   </section>
-  <p class="hl-warn"><b>게임 속 병맛 설정이에요. 현실 투자·건강 조언이 아니며, 따라 하지 마세요.</b> 밈코인 레버리지, 영양제 한 번에 30알, 담금주, 에너지 음료 같은 선택지의 결과는 현실과 반대로 꾸며 놓았어요. 사망 장면은 피 없는 만화식 연출이에요.</p>
+  <section class="rank-page" data-rank-game="chosun" aria-label="순위표"></section>
+  ${reco}
   ${adSlot("hellchosun-below")}
+  ${more}
+  <p class="hl-warn"><b>게임 속 병맛 설정이에요. 현실 투자·건강 조언이 아니며, 따라 하지 마세요.</b> 밈코인 레버리지, 영양제 한 번에 30알, 담금주, 에너지 음료 같은 선택지의 결과는 현실과 반대로 꾸며 놓았어요. 사망 장면은 피 없는 만화식 연출이에요.</p>
   <section class="prose">
     ${INTRO.map((b) => `<h2>${t(b.h)}</h2>${b.p.split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}`).join("")}
     <h2>장 구성</h2>
@@ -99,7 +100,6 @@ ${crumbHtml(items)}
     <div class="table-wrap"><table><thead><tr><th scope="col">하는 일</th><th scope="col">PC 키보드</th><th scope="col">휴대폰</th></tr></thead><tbody>${CONTROLS.map(([a, b, c]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join("")}</tbody></table></div>
     <p>같은 오락실의 <a href="${u("/arcade/hell-31/")}">지옥에서 살아남기</a>는 3~5분짜리 31단계 버전이고, <a href="${u("/story/life/")}">Life Game</a>은 정답 없이 일생을 따라가는 차분한 인생 게임이에요.</p>
   </section>
-  <section class="rank-page" data-rank-game="chosun" aria-label="순위표"></section>
   ${faqHtml(FAQ)}
   ${adSlot("hellchosun-faq")}
 </article>`;

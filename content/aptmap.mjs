@@ -156,7 +156,6 @@ ${crumbHtml(items)}
 <article class="tool am-page">
   <header class="page-head am-head">
     <h1>${esc(tool.h1)} ${favBtn(tool, "fav-title")}</h1>
-    <p class="lead">${esc(tool.desc.split(/(?<=[.?!요])\s/)[0])}</p>
   </header>
   <section class="am" id="tool" data-tool="aptmap" data-src="${u("/assets/data/aptmap.json")}?v=${buildV}" data-k="${esc(key)}" data-n="${dataInfo.n}">
     <div class="am-filters">
@@ -201,7 +200,9 @@ ${crumbHtml(items)}
     </div>
   </dialog>
   <noscript><p class="sq-warn">이 지도는 자바스크립트가 켜져 있어야 보여요.</p></noscript>
+  ${recoRows(h.next, "다른 툴도 써 보세요", "reco-short")}
   ${adSlotFixed("below-tool")}
+  ${h.more || ""}
   <section class="prose">
     <p>${t(g.intro)}</p>
     <h2>사용법</h2>
@@ -216,7 +217,6 @@ ${crumbHtml(items)}
   ${h.common || ""}
   ${faqHtml(g.faq)}
   ${regions.length ? `<section class="amr-more" aria-labelledby="amr-more-h"><h2 id="amr-more-h">시·도별 가격대 정리</h2><p class="hint">시·도마다 가격대별 단지 수와 최저가 TOP10을 표로 정리했어요(${esc(thr)}).</p>${regionLinks(0)}</section>` : ""}
-  ${recoRows(h.next, "다른 툴도 써 보세요")}
   ${h.guides || ""}
 </article>`; // P2-78 공통 틀(사용 예시·공식 출처·관련 가이드)
   // CSP: 툴 페이지 CSP + 카카오맵 SDK(dapi.kakao.com이 t1.daumcdn.net의 지도 코드를 불러옴). 지도 타일은 이미지(img-src https:)
@@ -300,7 +300,6 @@ async function buildRegions(h) {
 ${crumbHtml(items)}
 <article class="amr" data-sido="${R.code}" data-total="${total}" data-w10="${w10}">
   <header class="page-head">
-    <span class="eyebrow">${esc(h.cat.name)}</span>
     <h1>${esc(title)}</h1>
     <p class="lead">${esc(desc)}</p>
   </header>

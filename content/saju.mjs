@@ -162,7 +162,7 @@ const FAQ = [
 ];
 
 export default function buildSaju(h) {
-  const { cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlot, esc, t, u, abs, textLen, warnings, root } = h;
+  const { cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlot, esc, t, u, abs, textLen, warnings, root, more = "" } = h;
   // 1) 검증표 대조 — 하나라도 어긋나면 빌드 실패
   const v = verifySaju(root);
   if (v.errors.length) throw new Error("사주 검증 실패 (content/saju-cases.mjs):\n  " + v.errors.join("\n  "));
@@ -211,14 +211,14 @@ export default function buildSaju(h) {
 ${crumbHtml(items)}
 <article class="tool saju-page">
   <header class="page-head">
-    <span class="eyebrow">운세·재미</span>
     <h1>${esc(P.h1)}</h1>
-    <p class="lead">${esc(P.desc)}</p>
-    <p class="fun-badge">재미·참고용 콘텐츠예요</p>
+    <p class="fun-note">재미·참고용 콘텐츠예요.</p>
   </header>
-  <p class="legal sj-top-note">이 결과는 전통 명리학의 계산 규칙에 따라 자동으로 만든 재미·참고용 콘텐츠입니다. 과학적으로 검증된 예측이 아니며, 같은 생년월일시라도 해석 방식에 따라 결과가 달라질 수 있습니다.</p>
   <section class="tool-box" id="tool">${html}</section>
+  ${h.reco || ""}
   ${adSlot("saju-below")}
+  ${more}
+  <p class="legal sj-top-note">이 결과는 전통 명리학의 계산 규칙에 따라 자동으로 만든 재미·참고용 콘텐츠입니다. 과학적으로 검증된 예측이 아니며, 같은 생년월일시라도 해석 방식에 따라 결과가 달라질 수 있습니다.</p>
   <section class="prose">
     <h2>사주 보는 법</h2>
     ${HOWTO.map((b) => `<h3>${t(b.h)}</h3>${b.p.split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}`).join("")}
@@ -230,7 +230,6 @@ ${crumbHtml(items)}
   </section>
   ${faqHtml(FAQ)}
   ${adSlot("saju-faq")}
-  ${h.reco || ""}
   <p class="legal">이 결과는 전통 명리학의 계산 규칙에 따라 자동으로 만든 재미·참고용 콘텐츠입니다. 건강·법률·재정·진로처럼 중요한 결정은 해당 분야 전문가와 상의하세요. 입력한 정보는 이 브라우저 안에서만 계산되며 저장하거나 전송하지 않습니다. 운세 문장은 ${esc(cfg.siteName)}가 직접 작성했습니다.</p>
 </article>
 <script type="application/json" id="page-data">${JSON.stringify({ cities: CITIES }).replace(/</g, "\\u003c")}</script>`;

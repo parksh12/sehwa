@@ -139,7 +139,7 @@ function imgSize(file) {
 
 // ---------- 페이지 만들기 ----------
 export function buildGuides(ctx) {
-  const { list, root, cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, recoRows, anyById, esc, fill, u, abs, warnings, orgId, adSlot } = ctx;
+  const { list, root, cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, recoRows, anyById, esc, fill, u, abs, warnings, orgId, adSlot, more = "" } = ctx;
   const ko = (d) => { const [y, m, dd] = d.split("-").map(Number); return `${y}년 ${m}월 ${dd}일`; };
   const assetDir = path.join(root, "src", "assets", "guide");
   const report = [];
@@ -203,21 +203,20 @@ export function buildGuides(ctx) {
     const body = `${crumbHtml(items)}
 <article class="guide">
   <header class="page-head g-head">
-    <span class="eyebrow">가이드</span>
     <h1>${esc(fill(g.title))}</h1>
-    <p class="lead">${esc(fill(g.desc))}</p>
-    <p class="g-meta"><span>작성 <time datetime="${g.published}">${ko(g.published)}</time></span>${g.updated !== g.published ? `<span>수정 <time datetime="${g.updated}">${ko(g.updated)}</time></span>` : ""}<span>${esc(fill(g.author || `${cfg.siteName} 운영팀`))}</span></p>
-    ${tools.length ? `<p class="g-tools"><b>이 글에서 쓴 툴</b>${tools.map((x) => `<a class="chip" href="${u(x.path)}">${esc(x.title)}</a>`).join("")}</p>` : ""}
   </header>
   ${g.summary && g.summary.length ? `<section class="g-summary" aria-label="핵심 요약"><h2 class="sr">핵심 요약</h2><ul>${g.summary.map((x) => `<li>${inline(x)}</li>`).join("")}</ul></section>` : ""}
+  ${tools.length ? recoRows(g.tools.slice(0, 4), "이 글에서 쓴 툴", "reco-short") : ""}
+  ${adSlot ? adSlot("guide") : ""}
+  ${more}
+  <p class="lead">${esc(fill(g.desc))}</p>
+  <p class="g-meta"><span>작성 <time datetime="${g.published}">${ko(g.published)}</time></span>${g.updated !== g.published ? `<span>수정 <time datetime="${g.updated}">${ko(g.updated)}</time></span>` : ""}<span>${esc(fill(g.author || `${cfg.siteName} 운영팀`))}</span></p>
   ${toc.length > 1 ? `<nav class="g-toc" aria-label="목차"><b>목차</b><ol>${toc.map(([id, h]) => `<li><a href="#${id}">${inline(h)}</a></li>`).join("")}</ol></nav>` : ""}
   <div class="prose g-body">
 ${bodyHtml}
   </div>
-  ${adSlot ? adSlot("guide") : ""}
   ${faqHtml(g.faq)}
   ${g.sources.length ? `<section class="g-sources"><h2>출처·참고</h2><ul>${g.sources.map((x) => `<li>${x.url ? `<a href="${esc(x.url.startsWith("/") ? u(x.url) : x.url)}"${x.url.startsWith("/") ? "" : ' rel="noopener" target="_blank"'}>${esc(fill(x.name))}</a>` : esc(fill(x.name))}</li>`).join("")}</ul></section>` : ""}
-  ${tools.length ? recoRows(g.tools.slice(0, 4), "이 글에서 쓴 툴 바로 가기") : ""}
   ${list.length > 1 ? `<section class="g-more"><h2>다른 가이드</h2><ul>${list.filter((x) => x !== g).slice(0, 5).map((x) => `<li><a href="${u(x.path)}">${esc(fill(x.title))}</a></li>`).join("")}</ul></section>` : ""}
 </article>`;
     const ld = [
@@ -232,13 +231,14 @@ ${bodyHtml}
   {
     const items = [["홈", "/"], ["가이드", "/guide/"]];
     const body = `${crumbHtml(items)}
-<header class="page-head"><span class="eyebrow">가이드</span><h1>툴 사용 가이드</h1><p class="lead">${esc(cfg.siteName)}의 툴을 직접 돌려 보고 쓴 글이에요. 실제로 넣어 본 파일과 숫자, 직접 찍은 화면, 써 보다가 막힌 곳과 푸는 법을 적었어요.</p></header>
-<section class="prose g-about"><h2>가이드는 이렇게 써요</h2><ul>
+<header class="page-head"><h1>툴 사용 가이드</h1></header>
+${list.length ? `<ul class="g-list">${list.map((g) => `<li><a class="g-card" href="${u(g.path)}"><b>${esc(fill(g.title))}</b></a></li>`).join("")}</ul>` : ""}
+${more}<section class="prose g-about"><p>${esc(cfg.siteName)}의 툴을 직접 돌려 보고 쓴 글이에요. 실제로 넣어 본 파일과 숫자, 직접 찍은 화면, 써 보다가 막힌 곳과 푸는 법을 적었어요.</p><h2>가이드는 이렇게 써요</h2><ul>
 <li>글마다 우리 툴을 실제로 실행해서 나온 숫자(글자수, 용량, 쪽 수, 처리 시간)를 그대로 적어요. 직접 재지 못한 값은 「미확인」이라고 밝혀요.</li>
 <li>법·제도와 관련된 숫자는 법령, 고용노동부, 국세청 같은 공식 자료를 확인하고 출처를 글 아래에 적어요.</li>
 <li>작성일과 수정일을 글 머리에 적고, 툴이 바뀌어 내용이 달라지면 고친 뒤 수정일을 바꿔요. 바뀐 내용은 <a href="${u("/updates/")}">업데이트 기록</a>에도 남겨요.</li>
 </ul></section>
-${list.length ? `<ul class="g-list">${list.map((g) => `<li><a class="g-card" href="${u(g.path)}"><b>${esc(fill(g.title))}</b><span>${esc(fill(g.desc))}</span><small><time datetime="${g.updated}">${ko(g.updated)}</time>${g.tools.length ? ` · ${g.tools.map((id) => esc(anyById[id].title)).join(" · ")}` : ""}</small></a></li>`).join("")}</ul>` : `<p class="hint">첫 가이드를 준비하고 있어요.</p>`}`;
+${list.length ? `<section class="g-sum"><h2>글마다 다루는 내용</h2><dl>${list.map((g) => `<dt><a href="${u(g.path)}">${esc(fill(g.title).split(" — ")[0])}</a></dt><dd>${esc(fill(g.desc))}</dd>`).join("")}</dl></section>` : ""}`; // P2-83 목록은 제목만, 글 설명은 「자세히 보기」 안으로
     write("/guide/", layout({ title: "툴 사용 가이드 — 직접 써 보고 쓴 PDF·이미지·글쓰기·계산 가이드", desc: `${cfg.siteName} 툴을 직접 실행해 본 결과로 쓴 사용 가이드. 실측 숫자, 직접 찍은 화면, 자주 막히는 곳과 해결법을 정리했어요.`, path: "/guide/", body, noindex: list.filter((g) => !report.find((r) => r.path === g.path)?.noindex).length === 0, jsonld: [crumbs(items)] }));
   }
   return report;

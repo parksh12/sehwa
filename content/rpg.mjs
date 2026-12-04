@@ -38,7 +38,7 @@ const FAQ = [
 ];
 
 export default function buildRpg(h) {
-  const { cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlot, esc, t, u, abs, textLen, warnings } = h;
+  const { cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlot, esc, t, u, abs, textLen, warnings, more = "", reco = "" } = h;
   const R = RPG_PAGE;
   const items = [["홈", "/"], ["이야기 게임", "/story/"], [R.title, R.path]];
   const words = textLen(INTRO) + TIPS.join("").length + FAQ.reduce((n, f) => n + f.a.length, 0);
@@ -47,16 +47,17 @@ export default function buildRpg(h) {
 ${crumbHtml(items)}
 <article class="tool rpg-page">
   <header class="page-head">
-    <span class="eyebrow">이야기 게임</span>
     <h1>${esc(R.h1)}</h1>
-    <p class="lead">${esc(R.desc)}</p>
   </header>
   <link rel="stylesheet" href="${u("/assets/rpg-style.css")}?v=${Date.now().toString(36)}">
   <section class="tool-box rpg-box" aria-label="게임">
     <div id="rpg" class="rpg"><div class="rpg-screen rpg-loading"><p>게임을 불러오는 중이에요…</p></div><div class="rpg-pad" aria-hidden="true"></div><p class="rpg-keys">방향키·WASD 이동 · Enter/Space 확인 · Esc 메뉴</p></div>
     <noscript><p class="hint">이 게임은 자바스크립트가 켜져 있어야 실행돼요.</p></noscript>
   </section>
+  <section class="rank-page" data-rank-game="rpg" aria-label="순위표"></section>
+  ${reco}
   ${adSlot("rpg-below")}
+  ${more}
   <section class="prose">
     ${INTRO.map((b) => `<h2>${t(b.h)}</h2>${b.p.split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}`).join("")}
     <h2>조작법</h2>
@@ -64,7 +65,6 @@ ${crumbHtml(items)}
     <h2>처음 하는 분을 위한 팁</h2>
     <ul>${TIPS.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
   </section>
-  <section class="rank-page" data-rank-game="rpg" aria-label="순위표"></section>
   ${faqHtml(FAQ)}
   ${adSlot("rpg-faq")}
 </article>`;

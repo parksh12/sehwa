@@ -47,14 +47,14 @@
   let pop = null;
   function listHtml() {
     if (!favs.length) return `<p class="fav-empty">☆를 눌러 자주 쓰는 툴을 모아 두세요.</p>`;
-    return `<ol class="fav-list">${favs.map((id) => `<li><a href="${esc(IDX[id].p)}"${IDX[id].x ? ' target="_blank" rel="noopener"' : ""}><b>${esc(IDX[id].t)}</b><small>${esc(IDX[id].c)}</small></a><button type="button" class="fav-x" data-fav="${esc(id)}" aria-label="${esc(IDX[id].t)} 즐겨찾기에서 빼기">빼기</button></li>`).join("")}</ol>`;
+    return `<ol class="fav-list">${favs.map((id) => `<li><a href="${esc(IDX[id].p)}"${IDX[id].x ? ' target="_blank" rel="noopener"' : ""}><b>${esc(IDX[id].t)}</b></a><button type="button" class="fav-x" data-fav="${esc(id)}" aria-label="${esc(IDX[id].t)} 즐겨찾기에서 빼기">빼기</button></li>`).join("")}</ol>`;
   }
   function renderPop() { if (pop) pop.querySelector(".fav-pop-body").innerHTML = listHtml(); }
   function openPop() {
     if (!pop) {
       pop = document.createElement("div");
       pop.className = "fav-pop"; pop.id = "fav-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "내 즐겨찾기");
-      pop.innerHTML = `<div class="fav-pop-head"><b>내 즐겨찾기</b><small>이 기기에만 저장 · 최대 ${MAX}개</small></div><div class="fav-pop-body"></div>`;
+      pop.innerHTML = `<div class="fav-pop-head"><b>내 즐겨찾기</b></div><div class="fav-pop-body"></div>`;
       document.body.appendChild(pop);
     }
     renderPop();

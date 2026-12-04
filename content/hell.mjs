@@ -64,7 +64,7 @@ function verify(root, warnings) {
 }
 
 export default function buildHell(h) {
-  const { cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlot, esc, t, u, abs, textLen, warnings, root } = h;
+  const { cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlot, esc, t, u, abs, textLen, warnings, root, more = "", reco = "" } = h;
   const R = HELL_PAGE;
   const H = verify(root, warnings);
   const items = [["홈", "/"], ["순발력 게임", "/arcade/"], [R.title, R.path]];
@@ -75,9 +75,7 @@ export default function buildHell(h) {
 ${crumbHtml(items)}
 <article class="tool hell-page">
   <header class="page-head">
-    <span class="eyebrow">오락실 게임</span>
     <h1>${esc(R.h1)}</h1>
-    <p class="lead">${esc(R.desc)}</p>
   </header>
   <link rel="stylesheet" href="${u("/assets/hell-style.css")}?v=${Date.now().toString(36)}">
   <link rel="preload" href="${u("/assets/vendor/galmuri/Galmuri11-Bold.woff2")}" as="font" type="font/woff2" crossorigin>
@@ -85,8 +83,11 @@ ${crumbHtml(items)}
     <div id="hell" class="hell"><div class="hl-screen"><div class="hl-stage"><p style="color:#fff;text-align:center;padding-top:30%">게임을 불러오는 중이에요…</p></div></div></div>
     <noscript><p class="hint">이 게임은 자바스크립트가 켜져 있어야 실행돼요.</p></noscript>
   </section>
-  <p class="hl-warn"><b>현실에서 따라 하지 마세요.</b> 핫소스 들이키기, 자판기 흔들기, 냉탕 다이빙 같은 선택지는 모두 게임 속 병맛 설정이에요. 사망 장면은 피 없는 만화식 연출이에요.</p>
+  <section class="rank-page" data-rank-game="hell" aria-label="순위표"></section>
+  ${reco}
   ${adSlot("hell-below")}
+  ${more}
+  <p class="hl-warn"><b>현실에서 따라 하지 마세요.</b> 핫소스 들이키기, 자판기 흔들기, 냉탕 다이빙 같은 선택지는 모두 게임 속 병맛 설정이에요. 사망 장면은 피 없는 만화식 연출이에요.</p>
   <section class="prose">
     ${INTRO.map((b) => `<h2>${t(b.h)}</h2>${b.p.split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}`).join("")}
     <h2>층 구성</h2>
@@ -94,7 +95,6 @@ ${crumbHtml(items)}
     <h2>조작법</h2>
     <div class="table-wrap"><table><thead><tr><th scope="col">하는 일</th><th scope="col">PC 키보드</th><th scope="col">휴대폰</th></tr></thead><tbody>${CONTROLS.map(([a, b, c]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join("")}</tbody></table></div>
   </section>
-  <section class="rank-page" data-rank-game="hell" aria-label="순위표"></section>
   ${faqHtml(FAQ)}
   ${adSlot("hell-faq")}
 </article>`;

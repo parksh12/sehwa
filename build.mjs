@@ -213,10 +213,16 @@ const TOOLS_HOME = SPLIT ? cfg.siteUrl + "/" : "/"; // 오락실에서 펭귄 �
 const GO_PLAY = SPLIT ? "/go-play/" : PLAY.path; // 본 사이트 → 오락실 바로가기(분리 후에는 기기 기록을 옮겨 주는 이동 쪽을 거침)
 // P2-77b 대표님 지시 「오락실 버튼이 눈에 안 띔」: 본 사이트에서 오락실로 가는 길은 ① 머리글 알약 1개(모든 쪽) ② 홈 배너 카드 1개, 이 두 곳만.
 // 개별 게임 목록·추천은 본 사이트에 다시 넣지 않음(툴 위주 주제성). 빌드 점검이 이 두 곳 밖의 오락 링크를 경고로 잡음
-const NAV_PLAY = `<a class="nav-play" href="${u(GO_PLAY)}" data-play-link="nav"><span class="np-ico" aria-hidden="true">🎮</span><span class="np-full">펭귄 </span>오락실<span class="np-out" aria-hidden="true"> ↗</span><span class="sr"> (게임·운세 사이트로 이동)</span></a>`;
-const NAV_TOOLS = `<a class="nav-play nav-tools" href="${TOOLS_HOME}" data-tools-link="nav"><span class="np-ico" aria-hidden="true">🧰</span><span class="np-full">펭귄 </span>툴즈<span class="np-out" aria-hidden="true"> ↗</span><span class="sr"> (PDF·사진·계산 툴 사이트로 이동)</span></a>`; // P2-78 추가 I
+// P2-83 알약 아이콘: 이모지 대신 선 아이콘(SVG, 선 2px, currentColor). ↗도 같은 굵기 SVG
+const LINE_SVG = (d, cls, size) => `<svg class="${cls}" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`.replace(/<path /g, '<path vector-effect="non-scaling-stroke" ').replace(/<rect /g, '<rect vector-effect="non-scaling-stroke" ');
+const ICO_PAD = LINE_SVG('<path d="M7 8h10a4.5 4.5 0 0 1 4.5 4.5v1.2a3 3 0 0 1-5.3 1.9L14.6 14H9.4l-1.6 1.6a3 3 0 0 1-5.3-1.9v-1.2A4.5 4.5 0 0 1 7 8z"/><path d="M7.5 10.5v3M6 12h3"/><path d="M15.5 11.5h.01M17.5 13h.01"/>', "np-svg", 18); // 게임패드
+const ICO_BOX = LINE_SVG('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/>', "np-svg", 18); // 툴 상자
+const ICO_OUT = LINE_SVG('<path d="M8 16L16 8M9.5 8H16v6.5"/>', "np-out", 14); // ↗
+const NAV_PLAY = `<a class="nav-play" href="${u(GO_PLAY)}" data-play-link="nav">${ICO_PAD}<span class="np-t"><span class="np-full">펭귄 </span>오락실</span>${ICO_OUT}<span class="sr"> (게임·운세 사이트로 이동)</span></a>`;
+const NAV_TOOLS = `<a class="nav-play nav-tools" href="${TOOLS_HOME}" data-tools-link="nav">${ICO_BOX}<span class="np-t"><span class="np-full">펭귄 </span>툴즈</span>${ICO_OUT}<span class="sr"> (PDF·사진·계산 툴 사이트로 이동)</span></a>`; // P2-78 추가 I
 const PLAY_BANNER_ICONS = ["today", "saju", "tarot"]; // P2-78 추가 F(대표님): 운세 전용 배너 — 오늘의 띠별 운세·무료 사주팔자·무료 타로 3개만(각각 play 쪽 링크). 게임·투자는 배너에서 뺌
-const PLAY_BANNER = () => `<section class="arcade play-banner pb-luck" aria-labelledby="pb-h" data-play-link="banner"><div class="pb-text"><h2 class="arc-h" id="pb-h"><span class="dot t-fun"></span>오늘의 운세·사주·타로</h2><p>띠별 운세는 매일 자정에 바뀌어요.</p></div><ul class="pb-icons pb-cards">${PLAY_BANNER_ICONS.map((id) => { const x = toolById[id]; return `<li class="t-${x.cat}"><a href="${u(x.path)}"><span class="pb-art" aria-hidden="true">${ART[id]}</span><b>${esc(x.title)}</b><span class="sr"> (${esc(cfg.playName)}로 이동)</span></a></li>`; }).join("")}</ul><a class="btn pb-go" href="${u(toolById.today.path)}">오늘 운세 보기 <span aria-hidden="true">↗</span></a></section>`; // P2-77b 배너 자리 → P2-78 추가 F 운세 전용(링크 4개: 카드 3 + 버튼 1)
+const PB_NAME = { today: "띠별 운세" }; // P2-83 대표님: 홈 운세 카드 이름은 한 줄에 들어가게 짧게(툴 제목·오락실 쪽 제목은 그대로)
+const PLAY_BANNER = () => `<section class="arcade play-banner pb-luck" aria-labelledby="pb-h" data-play-link="banner"><div class="pb-text"><h2 class="arc-h" id="pb-h">오늘의 운세·사주·타로</h2></div><ul class="pb-icons pb-cards">${PLAY_BANNER_ICONS.map((id) => { const x = toolById[id]; return `<li class="t-${x.cat}"><a href="${u(x.path)}"><span class="pb-art" aria-hidden="true">${ART[id]}</span><b>${esc(PB_NAME[id] || x.title)}</b><span class="sr"> (${esc(cfg.playName)}로 이동)</span></a></li>`; }).join("")}</ul><a class="btn pb-go" href="${u(toolById.today.path)}">오늘 운세 보기 ${ICO_OUT}</a></section>`; // P2-77b 배너 자리 → P2-78 추가 F 운세 전용(링크 4개: 카드 3 + 버튼 1)
 // seo: <title> 앞부분(검색어 그대로) / also: 다른 카테고리 페이지에도 함께 노출 / beta: 베타 표시 / kw: 홈 검색용 동의어
 const UTILS = [
   { id: "pdfmerge", cat: "pdf", path: "/pdf/merge/", title: "PDF 합치기", seo: "PDF 합치기 — 무료", h1: "PDF 합치기 — 여러 PDF를 순서대로 한 파일로", desc: "PDF 여러 개를 원하는 순서로 한 파일에 합쳐요. 파일은 서버로 전송하지 않고 브라우저 안에서 처리합니다.", hook: "PDF 여러 개를 순서 정해서 한 파일로.", meta: "PDF 30개까지", kw: "pdf 병합 합치기 묶기 merge 하나로" },
@@ -298,8 +304,7 @@ const catName = (k) => (UCATS[k] || CATS[k]).name;
 
 // ---------- 공통 조각 ----------
 // P2-49 운세·재미 툴 / 오락실 게임으로 문구 분리
-const DISCLAIMER = "툴로 만든 결과물은 원본과 함께 확인한 뒤 사용해 주세요. 계산기 결과는 넣은 값과 공개된 기준으로 낸 참고용 추정치이며, 실제 금액은 회사·기관의 계산과 다를 수 있어요."; // P2-77 본 사이트(툴) 문구
-const DISCLAIMER_PLAY = "운세·재미의 테스트와 운세, 게임 결과는 재미로 보는 콘텐츠이며, 의학·심리·재정·법률적 판단의 근거가 될 수 없어요. 투자 툴은 과거 가격으로 하는 교육·재미용이며 투자 권유가 아니에요."; // P2-50 투자 툴 문구 // P2-77 오락실 문구
+// P2-83 푸터 면책 문단(DISCLAIMER·DISCLAIMER_PLAY) 삭제: 전문은 /disclaimer/ 쪽
 const SAFE = "파일은 서버로 전송하지 않습니다. 지금 쓰는 브라우저 안에서 처리해요.";
 // 툴 페이지 CSP: 스크립트는 자체 파일 + 애드센스·GA 도메인만. 파일 데이터를 보낼 수 있는 connect-src도 자체·Google 광고/통계로 한정
 const GDOM = "https://*.google.com https://*.google.co.kr https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com";
@@ -352,7 +357,7 @@ const crumbHtml = (items0, items = withPlay(items0)) =>
   `<nav class="crumbs" aria-label="현재 위치">${items.map((it, i) => (i < items.length - 1 ? `<a href="${u(it[1])}">${esc(it[0])}</a>` : `<span>${esc(it[0])}</span>`)).join(" › ")}</nav>`;
 
 const toolCard = (tool, rank) =>
-  `<a class="card c-${tool.cat}" href="${u(tool.path)}">${rank ? `<span class="rank">${rank}</span>` : ""}<span class="card-art">${ART[tool.id]}</span><span class="card-body"><span class="card-cat">${esc(catName(tool.cat))}${tool.beta ? ' <em class="beta">베타</em>' : ""}</span><strong>${esc(tool.title)}</strong><small>${esc(tool.hook)}</small><span class="card-meta">${esc(tool.meta)}</span></span></a>`;
+  `<a class="card c-${tool.cat}" href="${u(tool.path)}">${rank ? `<span class="rank">${rank}</span>` : ""}<span class="card-art">${ART[tool.id]}</span><span class="card-body"><strong>${esc(tool.title)}</strong></span></a>` // P2-83 그림 + 이름만(분류·한 줄 설명·메타 줄 삭제);
 
 const recoHtml = (ids, heading = "이것도 해 보세요") =>
   `<section class="reco"><h2>${heading}</h2><div class="cards">${ids.map((id) => toolCard(anyById[id])).join("")}</div></section>`;
@@ -363,11 +368,11 @@ const recoHtml = (ids, heading = "이것도 해 보세요") =>
 // P2-25 즐겨찾기 별 버튼(SVG). 상태(aria-pressed)는 favs.js가 이 기기의 저장값으로 맞춤
 const STAR_SVG = '<svg class="fav-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.2l-5.8 3.2 1.2-6.5L2.6 9.4l6.5-.8z"/></svg>';
 const favBtn = (x, cls = "") => `<button type="button" class="fav${cls ? " " + cls : ""}" data-fav="${esc(x.id)}" aria-pressed="false" aria-label="${esc(x.title)} 즐겨찾기에 추가">${STAR_SVG}</button>`;
-// P2-49 새 툴(NEW_ITEMS 30일 이내)은 행 제목 옆에 NEW
+// P2-83 행 = 그림 + 이름(NEW 표시·한 줄 설명 삭제. hook 데이터는 검색·meta에 그대로 씀)
 const rowHtml = (x) =>
-  `<li class="has-fav">${favBtn(x, "fav-row")}<a class="row" href="${u(x.path)}"><span class="row-art">${ART[x.id]}</span><span class="row-body"><b>${esc(x.title)}${x.beta ? ' <em class="beta">베타</em>' : ""}${isNew(x.id) ? ' <span class="new-tag">NEW</span>' : ""}</b><small>${esc(x.hook)}</small></span><span class="row-go" aria-hidden="true">›</span></a></li>`;
+  `<li class="has-fav">${favBtn(x, "fav-row")}<a class="row" href="${u(x.path)}"><span class="row-art">${ART[x.id]}</span><span class="row-body"><b>${esc(x.title)}${x.beta ? ' <em class="beta">베타</em>' : ""}</b></span><span class="row-go" aria-hidden="true">›</span></a></li>`;
 const drawerHtml = ({ tone, name, href = "", sub = "", tools, ext = [], extra = "", tag = "h2" }) =>
-  `<section class="drawer t-${tone}"><header class="drawer-head"><span class="drawer-pull" aria-hidden="true"></span><${tag} class="drawer-name">${href ? `<a href="${u(href)}">${esc(name)}</a>` : esc(name)}</${tag}><small>${tools.length + ext.length}개</small>${sub ? `<p>${esc(sub)}</p>` : ""}</header><ul class="rows">${tools.map(rowHtml).join("")}${ext.map(extRowHtml).join("")}</ul>${extra}</section>`;
+  `<section class="drawer t-${tone}"><header class="drawer-head"><span class="drawer-pull" aria-hidden="true"></span><${tag} class="drawer-name">${href ? `<a href="${u(href)}">${esc(name)}</a>` : esc(name)}</${tag}></header><ul class="rows">${tools.map(rowHtml).join("")}${ext.map(extRowHtml).join("")}</ul>${extra}</section>`;
 const utilsIn = (k) => TOOL_RANK.map((id) => anyById[id]).filter((x) => x.cat === k || (x.also || []).includes(k)); // P2-49 운세·재미 포함
 // 세화산업의 다른 서비스(외부 사이트, 새 창). iframe·코드 가져오기 없이 링크만 검
 const FAMILY = { id: "family", name: "랜덤7942", url: "https://www.random7942.com/", hook: "가입 없이 낯선 사람과 아이디어 나누기 · 익명 브레인스토밍" };
@@ -375,8 +380,9 @@ const PLAY_FAMILY = false; // P2-77 랜덤7942 링크를 오락실 쪽에 둘지
 const CHAT = { name: "랜덤채팅" }; // P2-61 랜덤7942 단독 서랍 이름(「세화 패밀리」보다 하는 일이 바로 보임). 홈 서랍·검색·즐겨찾기 분류명
 // P2-61 외부 행도 툴 행과 같은 형식(즐겨찾기 별 + 아이콘 + 이름 + 한 줄 설명 + ›). 새 창은 「새 창 ↗」 표시와 sr 문구로 알림
 const extRowHtml = (f) =>
-  `<li class="has-fav">${favBtn({ id: f.id, title: f.name }, "fav-row")}<a class="row ext" href="${f.url}" target="_blank" rel="noopener"><span class="row-art">${ART[f.id]}</span><span class="row-body"><b>${esc(f.name)} <em class="ext-tag">새 창 ↗</em><span class="sr"> (새 창, 외부 사이트)</span></b><small>${esc(f.hook)}</small></span><span class="row-go" aria-hidden="true">›</span></a></li>`;
-const recoRows = (ids, heading) => `<section class="reco"><h2>${heading}</h2><ul class="rows rows-flow">${ids.map((id) => rowHtml(anyById[id])).join("")}</ul></section>`;
+  `<li class="has-fav">${favBtn({ id: f.id, title: f.name }, "fav-row")}<a class="row ext" href="${f.url}" target="_blank" rel="noopener"><span class="row-art">${ART[f.id]}</span><span class="row-body"><b>${esc(f.name)} <em class="ext-tag">새 창 ↗</em><span class="sr"> (새 창, 외부 사이트)</span></b></span><span class="row-go" aria-hidden="true">›</span></a></li>`;
+const firstSentence = (s) => s.split(/(?<=[.?!요])\s/)[0]; // 12/4·P2-83 설명은 첫 문장만
+const recoRows = (ids, heading, cls = "") => `<section class="reco${cls ? " " + cls : ""}"><h2>${heading}</h2><ul class="rows rows-flow">${ids.map((id) => rowHtml(anyById[id])).join("")}</ul></section>`;
 
 // P2-69 C12 「결과 복사」(결과 카드 글 + 주소) 추가. app.js NALGI.shareBar와 같은 모양
 const shareBar = (opts = {}) =>
@@ -456,6 +462,20 @@ function insertAfterHead(body, html) {
   return c >= 0 ? body.slice(0, c + 6) + html + body.slice(c + 6) : html + body;
 }
 
+// ---------- P2-83 「자세히 보기」 접기 ----------
+// 쪽 원고에서 MORE 표시 뒤 ~ 마지막 </article> 앞까지를 <details> 하나로 감쌈. 글은 HTML에 그대로 있고(display:none 아님, 사용자·검색엔진 같은 HTML),
+// 구조화 데이터(FAQPage 등)는 <head>에 그대로. 광고 칸은 접힌 상자 안에 두지 않고 상자 바로 뒤로 꺼냄. 시험 기록(tool-meta)은 상자 안 맨 끝
+const MORE = "<!--pt-more-->";
+const AD_RE = /<div class="ad[^"]*" aria-label="광고">[\s\S]*?<\/script><\/div>/g;
+function foldMore(body, tmeta = "") {
+  const i = body.indexOf(MORE);
+  let end = body.lastIndexOf("</article>");
+  if (end < i) end = body.length;
+  const ads = [];
+  const inner = body.slice(i + MORE.length, end).replace(AD_RE, (m) => (ads.push(m), ""));
+  return `${body.slice(0, i)}<details class="more"><summary>자세히 보기</summary><div class="more-body">${inner}${tmeta}</div></details>${ads.join("")}${body.slice(end)}`;
+}
+
 // P2-77 play: 오락실 쪽 화면(메뉴·푸터·로고)인지. 경로로 정하고, 오락실 첫 화면처럼 경로가 겹치는 쪽은 site로 지정
 function layout({ title: title0, desc: desc0, path: p, body, scripts = [], jsonld = [], noindex = false, ogType = "website", fullTitle = false, wide = false, csp = false, vendor = [], site = "" }) {
   const play = site ? site.startsWith("play") : isPlayPath(p);
@@ -467,9 +487,9 @@ function layout({ title: title0, desc: desc0, path: p, body, scripts = [], jsonl
   const pageTitle = fullTitle || `${title} | ${siteNm}`.length > 40 ? title : `${title} | ${siteNm}`;
   if (!noindex && site !== "play-home") sitemap.push(p);
   const tmeta = toolMetaHtml(p); // P2-75 툴 페이지 머리 아래 「마지막 업데이트 · 시험한 방법」
-  if (tmeta) body = body.includes("</article>") ? body.replace(/<\/article>(?![\s\S]*<\/article>)/, tmeta + "</article>") : insertAfterHead(body, tmeta); // 12/4 홈·툴 정리: 툴이 제목 바로 아래 오게 맨 끝으로
+  if (body.includes(MORE)) body = foldMore(body, tmeta); // P2-83 툴·게임·운세 아래 긴 글은 「자세히 보기」 한 줄로 접음(시험 기록도 그 안 맨 끝)
+  else if (tmeta) body = body.includes("</article>") ? body.replace(/<\/article>(?![\s\S]*<\/article>)/, tmeta + "</article>") : insertAfterHead(body, tmeta); // 12/4 홈·툴 정리: 툴이 제목 바로 아래 오게 맨 끝으로
   const ld = [...siteLd(own), ...cleanLd(jsonld)];
-  const nav = play ? PLAY_NAV : NAV;
   const canon = site === "play-home" ? cfg.playUrl + "/" : abs(p);
   return `<!doctype html>
 <html lang="ko" data-base="${esc(cfg.basePath)}" data-site="${esc(cfg.siteName)}">
@@ -512,10 +532,7 @@ ${cfg.gaId ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${e
     <a class="logo" href="${u(play ? PLAY_HOME : "/")}">${LOGO(34)}${esc(play ? cfg.playName : cfg.siteName)}</a>
     <button type="button" class="fav-menu" data-fav-menu aria-haspopup="dialog" aria-expanded="false" aria-controls="fav-pop" aria-label="내 즐겨찾기">${STAR_SVG}<span class="fav-count" hidden>0</span></button>
     ${THEME_BTN}
-    <nav class="nav" aria-label="카테고리">
-      ${nav.map(([n, h]) => `<a href="${u(h)}"${p.startsWith(h) || (h === PLAY.path && Object.keys(CATS).some((k) => p.startsWith(`/${k}/`))) ? ' aria-current="true"' : ""}>${esc(n)}</a>`).join("")}
-    </nav>
-    ${play ? NAV_TOOLS /* P2-78 추가 I: 오락실 헤더도 본 사이트와 같은 배치(로고 → 메뉴 → 강조 단추 → ★ → 모드) */ : NAV_PLAY /* P2-77b 본 사이트 → 오락실 바로가기(메뉴 밖, 노란 알약. 모바일에서는 메뉴 줄 맨 앞) */}
+    ${/* P2-83 머리글 가로 묶음 탭 줄 삭제(대표님): 로고·즐겨찾기·다크·사이트 이동 알약만. 묶음 허브는 홈 카드 「모두 ›」·이동 경로·푸터로 연결 */ ""}${play ? NAV_TOOLS /* P2-78 추가 I: 오락실 헤더도 본 사이트와 같은 배치(로고 → 메뉴 → 강조 단추 → ★ → 모드) */ : NAV_PLAY /* P2-77b 본 사이트 → 오락실 바로가기(메뉴 밖, 노란 알약. 모바일에서는 메뉴 줄 맨 앞) */}
   </div>
 </header>
 <main id="main" class="wrap${wide ? " wide" : ""}">
@@ -523,12 +540,9 @@ ${body}
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p class="notice">${esc(play ? DISCLAIMER_PLAY : DISCLAIMER)}</p>
-    ${play ? `<nav class="foot-links foot-cats" aria-label="오락실 분류">${PLAY_NAV.map(([n, h]) => `<a href="${u(h)}">${esc(n)}</a>`).join("")}<a href="${TOOLS_HOME}">${esc(cfg.siteName)} — PDF·이미지·계산 툴 ›</a></nav>` : `<nav class="foot-links foot-cats" aria-label="툴 분류">${MAIN_CATS.map((k) => `<a href="${u(`/${k}/`)}">${esc(UCATS[k].name)}</a>`).join("")}</nav>` /* P2-77 푸터도 툴 분류만 */}
-    <nav class="foot-links" aria-label="사이트 정보">
-      <a href="${u("/about/")}">소개</a><a href="${u("/guide/")}">가이드</a><a href="${u("/updates/")}">업데이트 기록</a><a href="${u("/editorial/")}">작성·검수 기준</a><a href="${u("/privacy/")}"><strong>개인정보처리방침</strong></a><a href="${u("/terms/")}">이용약관</a><a href="${u("/disclaimer/")}">면책고지</a><a href="${u("/licenses/")}">오픈소스 고지</a><a href="${u("/contact/")}">문의</a>
+    <nav class="foot-links" aria-label="사이트 정보">${/* P2-83 푸터는 한 줄: 소개·법적 고지·문의(묶음 링크 줄·면책 문단·업데이트 기록·작성 기준 삭제. 묶음 허브는 홈 「모두 ›」·이동 경로로) */ ""}
+      ${play ? `<a href="${TOOLS_HOME}">${esc(cfg.siteName)}</a>` : ""}<a href="${u("/about/")}">소개</a><a href="${u("/privacy/")}"><strong>개인정보처리방침</strong></a><a href="${u("/terms/")}">이용약관</a><a href="${u("/disclaimer/")}">면책고지</a><a href="${u("/licenses/")}">오픈소스 고지</a><a href="${u("/contact/")}">문의</a>
     </nav>
-    ${play && PLAY_FAMILY ? `<p class="family">세화산업의 다른 서비스: <a href="${FAMILY.url}" target="_blank" rel="noopener">${esc(FAMILY.name)} · 익명 브레인스토밍 ↗<span class="sr"> (새 창, 외부 사이트)</span></a></p>` : "" /* P2-77 랜덤채팅 링크: 본 사이트에서 제거(대표님 결정), 오락실 쪽은 COO 확인 전까지 끔(PLAY_FAMILY) */}
     <p class="copy">© ${new Date().getFullYear()} ${esc(cfg.operator)} · ${esc(play ? cfg.playName : cfg.siteName)}</p>
   </div>
 </footer>
@@ -551,17 +565,16 @@ function toolPage(tool, toolHtml, { scripts = [], extraBelow = "", dataJson = nu
 ${crumbHtml(items)}
 <article class="tool">
   <header class="page-head">
-    <span class="eyebrow">${esc(cat.name)}</span>
-    <h1>${esc(tool.h1)} ${favBtn(tool, "fav-title")}</h1>
-    <p class="lead">${esc(tool.desc)}</p>
-    <p class="fun-badge">재미로 보는 콘텐츠예요</p>
+    <h1>${esc(tool.h1)} ${favBtn(tool, "fav-title")}</h1>${CATS[tool.cat] ? "" : '\n    <p class="fun-note">재미로 보는 콘텐츠예요.</p>'}
   </header>
   <section class="tool-box" id="tool">
     ${toolHtml}
   </section>
   ${recoHtml(RECO[tool.id])}
   ${adSlot("after-reco")}
+  ${MORE}
   <section class="prose">
+    <p>${t(tool.desc)}</p>
     <h2>${esc(tool.title)}, 이렇게 활용해 보세요</h2>
     <p>${t(g.intro)}</p>
     <h2>결과 해석 가이드</h2>
@@ -597,62 +610,15 @@ const homeOrder = () => Object.entries(UCATS).filter(([k]) => !HOME_TAIL_CATS.in
 const cabCls0 = (i, n) => (n > 6 && i === n - 1 && (n - 3) % 3 === 1 ? "cab-full" : i < 3 || n - 3 !== 2 ? "cab-big" : "cab-wide"); // P2-50 서랍 7개면 마지막에 혼자 남는 서랍은 한 줄 전체
 const nToolCabs = MAIN_CATS.length - HOME_TAIL_CATS.length; // P2-77 본 사이트 분류만 // P2-63b 내 집 마련 서랍은 배치 계산에서 빼고 한 줄 전체
 const cabCls = (i, n) => (i < nToolCabs ? cabCls0(i, nToolCabs) : "cab-full"); // P2-61 툴 카테고리 배치는 그대로, 뒤에 붙는 오락실·랜덤채팅 서랍은 한 줄 전체(데스크톱 3열 행)
-// P2-61 홈 NEW 띠: 맨 위(검색·즐겨찾기 바로 아래)
-// ★ 새 툴·게임을 만들면 여기에 { id, d: "출시일" }을 맨 위에 추가(대표님 지시: 새 콘텐츠는 메인에 잘 보이게).
-// 출시 30일 이내 항목 중 최신 4개가 홈 맨 위 「NEW」 띠에 나오고, 해당 행·타일에 NEW 표시가 붙음
-const NEW_ITEMS = [
-  { id: "examcat", d: "2026-11-16" }, // P2-74
-  { id: "splitprint", d: "2026-11-16" }, // P2-73
-  { id: "instafont", d: "2026-11-15" }, // P2-68
-  { id: "hwpview", d: "2026-11-15" }, // P2-64, P2-64d HWP 지원·한글 PDF 변환 통합
-  { id: "docx2pdf", d: "2026-11-10" }, // P2-65
-  { id: "aptmap", d: "2026-11-10" }, // P2-63b
-  { id: "mines", d: "2026-11-10" }, // P2-60
-  { id: "tarot", d: "2026-11-10" }, // P2-58
-  { id: "emoji", d: "2026-11-10" }, // P2-57
-  { id: "readtime", d: "2026-11-10" }, // P2-57
-  { id: "linebreak", d: "2026-11-10" }, // P2-57
-  { id: "possize", d: "2026-11-10" }, // P2-56
-  { id: "compound", d: "2026-11-10" }, // P2-55
-  { id: "rsibt", d: "2026-11-10" }, // P2-54
-  { id: "ostax", d: "2026-11-10" }, // P2-53
-  { id: "dca", d: "2026-11-10" }, // P2-52
-  { id: "avgdown", d: "2026-11-10" }, // P2-51
-  { id: "stockquiz", d: "2026-11-10" }, // P2-50
-  { id: "qr", d: "2026-11-09" }, // P2-48
-  { id: "heic", d: "2026-11-09" }, // P2-47
-  { id: "imgmerge", d: "2026-11-09" }, // P2-46
-  { id: "salary", d: "2026-11-09" }, // P2-45
-  { id: "juhyu", d: "2026-11-09" }, // P2-45
-  { id: "severance", d: "2026-11-09" }, // P2-45
-  { id: "unemp", d: "2026-11-09" }, // P2-45
-  { id: "draw", d: "2026-11-09" }, // P2-44
-  { id: "hellchosun", d: "2026-11-02" },
-  { id: "hell", d: "2026-11-02" },
-  { id: "removebg", d: "2026-11-02" },
-  { id: "saju", d: "2026-11-02" },
-  { id: "rpg", d: "2026-11-02" },
-  { id: "stack", d: "2026-11-02" },
-  { id: "timer", d: "2026-11-02" },
-];
+// P2-83 NEW 표시 전면 삭제(대표님): NEW_ITEMS·newList·NEW 띠·NEW 뱃지 없음
 // P2-61 「오래 즐기는 게임」 띠(LONG_GAMES) 폐지(대표님 지시: 게임도 툴과 같은 서랍 형식). 「잠깐 쉬어 가기」 카드의 플레이 시간 표시만 남김
 const PLAY_TIME = { examcat: "한 판 3분", rpg: "약 1시간 · 자동 저장", hellchosun: "한 판 15~30분", life: "한 판 5~10분" };
 // P2-61 홈 「모든 툴」의 툴 카테고리 다음 서랍: 펭귄 오락실(게임 7종) → 랜덤채팅(랜덤7942 단독, 새 창)
 const HOME_GAMES = ["examcat", "rpg", "hell", "hellchosun", "life", "stack", "reaction", "mines"]; // P2-74 새 게임 맨 앞
-const NEW_DAYS = 30;
-const newList = (() => {
-  const now = Date.parse(kstDate());
-  return NEW_ITEMS.filter((x) => anyById[x.id] && now - Date.parse(x.d) <= NEW_DAYS * 864e5);
-})();
-const isNew = (id) => newList.some((x) => x.id === id);
-const newCard = (id) => {
-  const x = anyById[id], util = !!utilById[id];
-  return `<li class="has-fav">${favBtn(x, "fav-tile")}<a class="new-card" href="${u(x.path)}"><span class="new-tag">NEW</span><span class="fun-art">${ART[x.id]}</span><b>${esc(x.title)}</b><span>${esc(x.hook)}</span><small>${util || !CATS[x.cat] ? esc(catName(x.cat)) : esc(PLAY.name)}</small></a></li>`; // P2-58 운세·재미(TOOLS cat fun)는 「펭귄 오락실」 대신 분류 이름
-};
 // P2-61 홈 오락실 띠(FUN_TILES) 폐지. 타일은 /play/ 허브에서만 씀(랜덤7942 타일은 허브에서도 뺌)
 const funTile = (id) => {
   const x = toolById[id];
-  return `<li class="has-fav">${favBtn(x, "fav-tile")}<a class="fun-tile t-${x.cat}" href="${u(x.path)}"><span class="fun-art">${ART[x.id]}</span><b>${esc(x.title)}</b><span>${esc(x.hook)}</span></a></li>`;
+  return `<li class="has-fav">${favBtn(x, "fav-tile")}<a class="fun-tile t-${x.cat}" href="${u(x.path)}"><span class="fun-art">${ART[x.id]}</span><b>${esc(x.title)}</b></a></li>`; // P2-83 한 줄 설명 삭제
 };
 // ---------- P2-77 홈: 「툴 전용 사이트」로 전면 개편 ----------
 // 본 사이트 홈 = 검색 + 인기 툴 → 분류별 툴 격자(툴 분류만) → 펭귄 오락실 배너 1개(P2-77b) → NEW(툴만) → 가이드 → 소개.
@@ -666,7 +632,8 @@ const byUtilRank = UTIL_RANK.map((id) => utilById[id]);
 const HOME_CORE = ["pdfmerge", "img2pdf", "pdf2img", "hwpview", "imgcompress", "heic", "charcount", "salary"]; // P2-75 홈 맨 위 실용 툴(검색 수요가 큰 문서·이미지·글쓰기·계산 대표)
 const POP_NAME = { hwpview: "한글 파일 열기", salary: "연봉 실수령액" }; // P2-77 홈 인기 툴 칩의 짧은 이름
 // P2-78 컨셉(대표님 2안): h1 + 부제(「직장인」은 부제·meta·소개에 명시). 타사 상표(한글·엑셀·워드 등)·「공식」류 문구는 컨셉 문구에 쓰지 않음 → 빌드 점검(CONCEPT_BAN)
-const HOME_H1 = "회사 서류·사진 일, 설치 없이 바로 끝내는 툴";
+const HOME_H1 = "PDF 합치기부터 연봉 계산까지 설치 없이 브라우저에서 바로 끝내는 툴"; // P2-83 대표님 3줄 제목(COO 문안)
+const HOME_H1_LINES = ["PDF 합치기부터 연봉 계산까지", "설치 없이 브라우저에서", "바로 끝내는 툴"]; // 줄마다 안 꺾이게(.h1-line nowrap)
 const HOME_SUB = cfg.tagline; // 「직장인을 위한 문서·사진·계산 툴 모음」
 const HOME_DESC = `${cfg.tagline}. 서류 낼 때(PDF 합치기·나누기, JPG PDF 변환, HWP·DOCX 문서 열기), 사진 올릴 때(용량 줄이기, HEIC JPG 변환, 배경 지우기), 글 쓸 때(글자수 세기), 월급·퇴사 계산(연봉 실수령액·퇴직금·실업급여), 날짜·시간, 내 집 마련(평수 계산)까지 설치·가입 없이 브라우저에서 바로 써 보세요.`;
 const HOME_CAT_ORDER = ["pdf", "image", "text", "calc", "time", "house"]; // P2-78 추가 G 6묶음(⑥ 내 집 마련) // P2-78 상황별 5묶음 순서: 서류 낼 때 → 사진 올릴 때 → 글 쓸 때 → 월급·퇴사 계산 → 날짜·시간·생활 (P2-77 6분류 → 5묶음, 주소 그대로)
@@ -679,15 +646,13 @@ const searchForm = (ph, label) => `<form class="search" role="search" action="${
   </form>`;
 // 분류 카드(격자 한 칸): 색 띠 머리 + 툴 이름 줄(그림 + 이름 + 한 줄 설명). 툴이 늘면 줄만 늘어남
 // P2-77b 분류 허브 쪽도 같은 카드: o.name·o.href(UCATS 밖 분류, 예: 게임), o.tag(허브 본 카드는 h2), o.cls(넓은 카드), o.id, o.more === false면 「모두 ›」 없음(자기 쪽)
-const tcatHtml = (k, tools, o = {}) => { const name = o.name || UCATS[k].name, href = o.href || `/${k}/`, tag = o.tag || "h3", id = o.id || `cat-${k}`, hid = o.id ? `tc-${o.id}` : `tc-${k}`; return `<section class="tcat t-${k}${o.cls ? " " + o.cls : ""}" id="${id}" aria-labelledby="${hid}"><header class="tcat-h"><${tag} id="${hid}">${o.more === false ? esc(name) : `<a href="${u(href)}">${esc(name)}</a>`}</${tag}><small>${tools.length}개</small>${o.more === false ? "" : `<a class="tcat-more" href="${u(href)}" aria-label="${esc(name)}${UCATS[k] ? " 툴" : ""} 모두 보기">모두 ›</a>`}</header><ul class="tlist">${tools.map((x) =>`<li><a href="${u(x.path)}"><span class="ti">${ART[x.id]}</span><span class="tn"><b>${esc(x.title)}${x.beta ? ' <em class="beta">베타</em>' : ""}${HOME_NEW_IDS().includes(x.id) ? ' <span class="new-tag">NEW</span>' : ""}</b><small>${esc(x.hook)}</small></span></a></li>`).join("")}</ul></section>`; };
-const HOME_NEW_IDS = () => newList.filter((x) => !isPlayPath(anyById[x.id].path)).slice(0, 4).map((x) => x.id); // P2-77 격자의 NEW 표시는 홈 NEW 띠에 나온 최신 4개만(표시가 너무 많으면 눈에 안 띔)
+const tcatHtml = (k, tools, o = {}) => { const name = o.name || UCATS[k].name, href = o.href || `/${k}/`, tag = o.tag || "h3", id = o.id || `cat-${k}`, hid = o.id ? `tc-${o.id}` : `tc-${k}`; return `<section class="tcat t-${k}${o.cls ? " " + o.cls : ""}" id="${id}" ${o.head === false ? `aria-label="${esc(name)}"><header hidden>` : `aria-labelledby="${hid}"><header class="tcat-h">`}<${tag} id="${hid}">${o.more === false ? esc(name) : `<a href="${u(href)}">${esc(name)}</a>`}</${tag}>${o.more === false ? "" : `<a class="tcat-more" href="${u(href)}" aria-label="${esc(name)}${UCATS[k] ? " 툴" : ""} 모두 보기">모두 ›</a>`}</header><ul class="tlist">${tools.map((x) =>`<li><a href="${u(x.path)}"><span class="ti">${ART[x.id]}</span><span class="tn"><b>${esc(x.title)}${x.beta ? ' <em class="beta">베타</em>' : ""}</b></span></a></li>`).join("")}</ul></section>`; };
 {
   const cats = HOME_CAT_ORDER.filter((k) => UCATS[k] && !isPlayPath(`/${k}/`));
-  const newTools = newList.filter((x) => !isPlayPath(anyById[x.id].path));
   const body = `
 <section class="hero hero-tools hero-main">
   <div class="hero-text">
-    <h1>${HOME_H1.replace(", ", ", <br>")}</h1>
+    <h1 class="h1-3">${HOME_H1_LINES.map((x) => `<span class="h1-line">${esc(x)}</span>`).join("<br>")}</h1>
     <p class="lead">가입 없이 쓰고, 파일은 서버로 보내지 않아요.</p>
   </div>
   ${searchForm("예: pdf 합치기, 글자수, 만 나이", "어떤 툴을 찾으세요?")}
@@ -699,58 +664,44 @@ const HOME_NEW_IDS = () => newList.filter((x) => !isPlayPath(anyById[x.id].path)
   <div class="tgrid">${cats.map((k) => tcatHtml(k, utilsIn(k))).join("")}</div>
 </section>
 ${PLAY_BANNER()}
-${adSlotFixed("home")}`;
+${adSlotFixed("home")}
+${MORE}<section class="prose home-about-text"><h2>${esc(cfg.siteName)}는 이런 곳이에요</h2>${fill(pages.home.intro).split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}<p>자주 여는 툴은 툴 화면에서 제목 옆 ☆를 눌러 두세요. 다음에 오면 검색창 아래에 바로 떠요. 결과가 이상하거나 이런 툴이 있었으면 싶을 때는 <a href="${u("/contact/")}">문의</a>로 메일 주시면 돼요. 고친 내용은 <a href="${u("/updates/")}">업데이트 기록</a>에 남겨요.</p></section>`; // P2-83 툴 이름 아래 설명 줄을 빼서 줄어든 본문은 소개 글을 「자세히 보기」로 접어 둠(색인 1,000자)
   write("/", layout({ title: `${cfg.siteName} — ${HOME_H1}`, fullTitle: true, wide: true, scripts: ["home.js"], desc: HOME_DESC, path: "/", body }));
 }
 
 // P2-77 펭귄 오락실 첫 화면(play.penguintools.kr/). 분리할 때만 만듦(분리 전에는 /play/가 오락실 첫 화면)
 // 홈 노출 규칙(대표님): 장편 게임은 맨 위 큰 카드, 새 게임·콘텐츠는 NEW 띠
 // P2-77b 대표님 지시 「원래 디자인 그대로」: 분리 전(a37d877) 펭귄 툴즈 홈과 같은 순서·부품으로 짜고 내용만 오락실 것으로 채움
-//   히어로(작은 제목 + 두 줄 큰 제목 + 설명 | 노란 검색 상자·즐겨찾기) → 가장 많이 하는 8개(카드 격자, core-rows) → 오래 즐기는 게임 큰 카드 3장
-//   → NEW 띠 → 모두 보기(서랍 바로 가기 칩 + 서랍 3칸) → 「이런 곳이에요」 소개 상자 → 펭귄 툴즈로 가는 한 줄
+//   P2-83 미니멀: 히어로(두 줄 제목 + 한 줄 설명 | 검색·즐겨찾기) → 오래 즐기는 게임 큰 카드 3장 → 서랍 3칸 → 펭귄 툴즈로 가는 한 줄 → 「자세히 보기」(소개 글)
+//   (작은 제목·가장 많이 하는 8개 줄·NEW 띠·서랍 바로 가기 칩·소개 상자 삭제)
 const LONG_GAMES = ["rpg", "hellchosun", "life"]; // 맨 위 큰 카드(플레이 시간이 긴 게임) // P2-77b P2-37처럼 3장
-const PLAY_CORE = ["examcat", "rpg", "hellchosun", "mines", "today", "tarot", "saju", "stockquiz"]; // P2-77b 오락실 「가장 많이 하는」 8개(본 사이트 HOME_CORE 자리)
 const PLAY_ABOUT = [
   `${cfg.playName}는 ${cfg.siteName}를 운영하는 ${cfg.operator}가 만든 놀이 공간이에요. 일할 때 쓰는 툴은 펭귄 툴즈에 두고, 쉬어 갈 때 하는 게임·운세·투자 연습은 여기로 따로 뺐어요. 설치나 가입 없이 주소만 열면 바로 시작해요. 입력한 생년월일·이름·답은 지금 쓰는 브라우저 안에서만 계산하고요.`,
   "커닝냥이나 블록 쌓기 같은 짧은 게임은 한 판 3분이면 끝나요. 길게 하고 싶다면 펭귄 RPG(약 1시간)나 헬조선에서 살아남기(한 판 15~30분)가 있죠. RPG는 자동 저장돼서 며칠에 나눠 해도 돼요. 기록은 이 기기의 브라우저에만 남고, 순위표에 이름을 올릴 때만 닉네임과 점수가 저장돼요.",
   "띠별 운세·타로·사주·성격 테스트는 재미로 보는 콘텐츠예요. 의학·심리·재정·법률 판단의 근거로 쓰지는 마세요. 투자 연습 툴도 레버리지 ETF의 실제 과거 가격으로 하는 교육·재미용 계산이고, 투자 권유가 아니에요.",
 ];
 const playHomeHtml = () => {
-  const newPlay = newList.filter((x) => isPlayPath(anyById[x.id].path));
-  const featCard = (id) => { const x = toolById[id]; return `<li class="has-fav">${favBtn(x, "fav-tile")}<a class="arc-feat t-${x.cat}" href="${u(x.path)}"><span class="fun-art">${ART[x.id]}</span><span class="ff-body"><em>${esc(PLAY_TIME[id] || x.meta || "게임")}</em><b>${esc(x.title)}</b><span>${esc(x.hook)}</span></span><span class="ff-go">플레이 ›</span></a></li>`; };
+  const featCard = (id) => { const x = toolById[id]; return `<li class="has-fav">${favBtn(x, "fav-tile")}<a class="arc-feat t-${x.cat}" href="${u(x.path)}"><span class="fun-art">${ART[x.id]}</span><span class="ff-body"><b>${esc(x.title)}</b></span><span class="ff-go">플레이 ›</span></a></li>`; }; // P2-83 그림 + 이름만
   const cabs = [
-    { k: "play", name: "게임", href: PLAY.path, tools: HOME_GAMES.map((id) => toolById[id]) }, // P2-77b 원래 홈처럼 게임 서랍에 전부(장편 포함)
+    { k: "play", name: "게임", href: PLAY.path, tools: [...new Set([...LONG_GAMES, ...HOME_GAMES])].map((id) => toolById[id]) }, // P2-83 「오래 즐기는 게임」 큰 카드 띠는 게임 서랍과 겹쳐서 삭제, 긴 게임을 서랍 맨 위로 // P2-77b 원래 홈처럼 게임 서랍에 전부(장편 포함)
     ...PLAY_CATS.map((k) => ({ k, name: UCATS[k].name, href: `/${k}/`, tools: utilsIn(k) })),
   ];
   return `
 <section class="hero hero-tools hero-play">
   <div class="hero-text">
-    <p class="hero-kicker">${esc(cfg.playName)} · 게임 ${HOME_GAMES.length}개 · ${cabs.slice(1).map((c) => `${esc(c.name)} ${c.tools.length}개`).join(" · ")}</p>
     <h1>심심할 때, <br>설치 없이 한 판</h1>
-    <p class="lead">일하다 지칠 때 한 판 하고 가는 곳이에요. 지뢰찾기 같은 짧은 게임부터 띠별 운세, 타로까지 있어요. 가입 없이 바로 하고, 입력한 생년월일·이름은 브라우저 안에서만 계산해요.</p>
-    <div class="hero-actions"><button class="btn" type="button" data-act="draw">아무거나 한 판</button><span class="fun-badge">가입 없이 바로 한 판</span></div>
+    <div class="hero-actions"><button class="btn" type="button" data-act="draw">아무거나 한 판</button></div>
     <ul hidden data-draw-pool>${HOME_GAMES.map((id) => `<li><a href="${u(toolById[id].path)}">${esc(toolById[id].title)}</a></li>`).join("")}</ul>
   </div>
   ${searchForm("예: 타로, 지뢰찾기, 물타기", "무엇을 할까요?")}
 </section>
 <script type="application/json" id="tool-index">${JSON.stringify(PLAY_SEARCH).replace(/</g, String.fromCharCode(92) + "u003c")}</script>
 
-<section class="core-tools" aria-labelledby="core-h"><h2 id="core-h">가장 많이 하는 게임·운세</h2><ul class="rows rows-flow core-rows">${PLAY_CORE.map((id) => rowHtml(anyById[id])).join("")}</ul></section>
-<section class="arcade" aria-labelledby="long-h"><div class="arc-sec"><h2 class="arc-h" id="long-h"><span class="dot t-story"></span>오래 즐기는 게임 <small>자동 저장되는 긴 게임</small></h2><ul class="arc-feats arc-feats-3">${LONG_GAMES.map(featCard).join("")}</ul></div></section>
-${newPlay.length ? `<section class="new-band" aria-labelledby="new-h"><h2 id="new-h"><span class="new-tag">NEW</span> 새로 나왔어요</h2><ul class="new-grid">${newPlay.slice(0, 4).map((x) => newCard(x.id)).join("")}</ul></section>` : ""}
 <section class="toolbox" aria-labelledby="toolbox-h">
-  <div class="toolbox-head"><h2 id="toolbox-h">모두 보기 <small>${cabs.map((c) => `${c.name} ${c.tools.length}개`).join(" · ")} · 서랍별</small></h2><nav class="cab-jump" aria-label="서랍 바로 가기">${cabs.map((c) => `<a class="chip" href="#cab-${c.k}"><i class="dot t-${c.k}" aria-hidden="true"></i>${esc(c.name)} <small>${c.tools.length}</small></a>`).join("")}</nav></div>
+  <h2 id="toolbox-h" class="sr">모두 보기</h2>
   <div class="cabinet">${cabs.map((c) => `<div class="cab cab-big" id="cab-${c.k}">${drawerHtml({ tone: c.k, name: c.name, href: c.href, tools: c.tools, tag: "h3" })}</div>`).join("")}</div>
 </section>
-
-<section class="home-block home-about">
-  <div class="about-head">
-    <h2 class="home-h">${esc(cfg.playName)}은 이런 곳이에요</h2>
-    <ul class="about-points"><li><b>설치·가입 없음</b>주소만 열면 바로 한 판</li><li><b>브라우저 처리</b>입력값은 서버로 보내지 않아요</li><li><b>재미로 보기</b>운세·테스트·투자 연습은 참고용</li></ul>
-  </div>
-  <div class="about-body">${PLAY_ABOUT.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
-</section>
-<p class="play-line">PDF·이미지·글자수·계산 툴은 <a href="${TOOLS_HOME}">${esc(cfg.siteName)} ›</a></p>
+${MORE}<section class="prose home-about-text"><h2>${esc(cfg.playName)}은 이런 곳이에요</h2>${PLAY_ABOUT.map((p) => `<p>${esc(p)}</p>`).join("")}<h2>한 판 길이로 고르기</h2><ul>${Object.entries(PLAY_TIME).map(([id, tm]) => `<li><a href="${u(toolById[id].path)}">${esc(toolById[id].title)}</a>: ${esc(tm)}</li>`).join("")}</ul><p>점심시간에는 ${esc(toolById.examcat.title)}처럼 짧은 게임이 맞고, 퇴근 뒤에 길게 하고 싶으면 펭귄 RPG를 골라 보세요.</p></section>
 ${adSlot("play-home")}`;
 };
 
@@ -767,10 +718,8 @@ const ZONES = [
   const pool = ZONES.flatMap((z) => z.ids);
   const body = `${crumbHtml(items)}
 <header class="page-head play-head">
-  <span class="eyebrow">게임</span>
   <h1>${esc(PLAY.name)}</h1>
-  <p class="lead">${esc(PLAY.desc)} 가입은 필요 없고, 입력한 건 어디에도 저장하지 않아요.</p>
-  <div class="hero-actions"><button class="btn" type="button" data-act="draw">아무거나 한 판</button><span class="fun-badge">가입 없이 바로 한 판</span></div>
+  <div class="hero-actions"><button class="btn" type="button" data-act="draw">아무거나 한 판</button></div>
   <ul hidden data-draw-pool>${pool.map((id) => `<li><a href="${u(toolById[id].path)}">${esc(toolById[id].title)}</a></li>`).join("")}</ul>
 </header>
 ${(() => {
@@ -778,16 +727,15 @@ ${(() => {
   const z = Object.fromEntries(ZONES.map((x) => [x.name, x]));
   const games = z["게임"].ids, feat = games.slice(0, 2), mini = games.slice(2);
   const tile = (id) => funTile(id);
-  const featCard = (id) => { const x = toolById[id]; return `<li class="has-fav">${favBtn(x, "fav-tile")}<a class="arc-feat t-${x.cat}" href="${u(x.path)}"><span class="fun-art">${ART[x.id]}</span><span class="ff-body"><em>${esc(x.meta || "게임")}</em><b>${esc(x.title)}</b><span>${esc(x.hook)}</span></span><span class="ff-go">플레이 ›</span></a></li>`; };
+  const featCard = (id) => { const x = toolById[id]; return `<li class="has-fav">${favBtn(x, "fav-tile")}<a class="arc-feat t-${x.cat}" href="${u(x.path)}"><span class="fun-art">${ART[x.id]}</span><span class="ff-body"><b>${esc(x.title)}</b></span><span class="ff-go">플레이 ›</span></a></li>`; };
   return `<section class="arcade" aria-label="${esc(PLAY.name)} 콘텐츠">
-  <div class="arc-sec"><h2 class="arc-h"><span class="dot t-story"></span>게임 <small>한 판이면 끝나는 짧은 게임부터 1시간 RPG까지</small></h2>
+  <div class="arc-sec"><h2 class="arc-h">게임</h2>
     <ul class="arc-feats">${feat.map(featCard).join("")}</ul>
     <ul class="fun-grid arc-grid">${mini.map(tile).join("")}</ul>${extra["게임"]}</div>
-  <p class="arc-moved"><span class="dot t-fun" aria-hidden="true"></span>오늘의 운세·사주·성격 테스트·이름 궁합·사다리타기는 「운세·재미」에 있어요. <a href="${u("/fun/")}">운세·재미 보기 ›</a></p>
+  <p class="arc-moved"><a href="${u("/fun/")}">운세·재미 보기 ›</a></p>
 </section>`; // P2-61 랜덤7942 「같이」 배너 삭제
 })()}
-<section class="prose"><h2>이렇게 즐겨 보세요</h2><p>점심시간이 넉넉하면 펭귄 RPG(약 1시간)나 헬조선에서 살아남기(한 판 15~30분)가 좋아요. RPG는 자동 저장이라 끊어서 해도 되거든요. 커피 한 잔 마실 틈이라면 한 판 3분인 커닝냥이나 지뢰찾기 정도가 맞고요. 기록은 이 기기의 브라우저에만 남아요. 순위표에 이름을 올릴 때만 닉네임과 점수가 저장돼요.</p></section>
-${recoRows(["charcount", "dday", "pdfmerge"], "쉬었다면, 일하러 갈 때 쓰는 툴")}
+${MORE}<section class="prose"><h2>이렇게 즐겨 보세요</h2><p>점심시간이 넉넉하면 펭귄 RPG(약 1시간)나 헬조선에서 살아남기(한 판 15~30분)가 좋아요. RPG는 자동 저장이라 끊어서 해도 되거든요. 커피 한 잔 마실 틈이라면 한 판 3분인 커닝냥이나 지뢰찾기 정도가 맞고요. 기록은 이 기기의 브라우저에만 남아요. 순위표에 이름을 올릴 때만 닉네임과 점수가 저장돼요.</p></section>
 ${adSlot("play")}`;
   write(PLAY.path, layout({ title: `${PLAY.name} — 무료 RPG·생존 게임·짧은 게임`, wide: true, scripts: ["home.js"], desc: `${PLAY.desc} 가입 없이 브라우저에서 바로 한 판.`, path: PLAY.path, body, noindex: SPLIT /* P2-77 분리 후에는 오락실 첫 화면(/)이 같은 역할 → 색인 제외 */, jsonld: [crumbs(items)] }));
 }
@@ -806,7 +754,7 @@ for (const [k, c] of Object.entries(CATS)) {
   const list = TOOLS.filter((x) => x.cat === k);
   const items = [["홈", "/"], [c.name, `/${k}/`]];
   const body = `${crumbHtml(items)}
-<header class="page-head"><span class="eyebrow">${esc(PLAY.name)}</span><h1>${esc(c.name)}</h1><p class="lead">${esc(c.desc)}</p></header>
+<header class="page-head"><h1>${esc(c.name)}</h1></header>
 <div class="drawers drawers-1">${drawerHtml({ tone: k, name: c.name, tools: list })}</div>
 ${CAT_EXTRA[k]()}
 ${recoRows(GAMES.filter((x) => x.cat !== k).map((x) => x.id), "오락실의 다른 게임")}`;
@@ -864,13 +812,14 @@ TTI_KEYS.forEach((k) => {
   const born = d.years.filter((y) => y >= 1936 && y <= 2031);
   const body = `${crumbHtml(items)}
 <article class="result-page">
-  <header class="page-head"><span class="eyebrow">띠별 성격</span><h1>${TTI_EMOJI[k]} ${esc(d.name)} 성격과 특징</h1><p class="lead">${t(d.summary)}</p><p class="fun-badge">재미로 보는 콘텐츠예요</p></header>
-  <section class="prose">${blocks(d.personality, "h2")}
-  <h2>${esc(d.name)} 출생연도</h2><p>${born.map((y) => `${y}년`).join(" · ")}생 (입춘 기준)</p></section>
+  <header class="page-head"><h1>${esc(d.name)} 성격과 특징</h1><p class="lead">${t(d.summary)}</p><p class="fun-note">재미로 보는 콘텐츠예요.</p></header>
   ${shareBar({ title: `${d.name} 성격`, text: fill(d.summary), path: p })}
-  <section class="prose"><p><a href="${u(`${FUN_PATH.today}#${k}`)}">${esc(d.name)} 오늘의 운세 보기</a></p></section>
-  <div class="chips">${TTI_KEYS.filter((x) => x !== k).map((x) => `<a class="chip" href="${u(FUN_PATH.tti(x))}">${TTI_EMOJI[x]} ${esc(tti[x].name)}</a>`).join("")}</div>
   ${recoHtml(["birthday", "today", "personality"])}
+  ${MORE}
+  <section class="prose">${blocks(d.personality, "h2")}
+  <h2>${esc(d.name)} 출생연도</h2><p>${born.map((y) => `${y}년`).join(" · ")}생 (입춘 기준)</p>
+  <p><a href="${u(`${FUN_PATH.today}#${k}`)}">${esc(d.name)} 오늘의 운세 보기</a></p></section>
+  <div class="chips">${TTI_KEYS.filter((x) => x !== k).map((x) => `<a class="chip" href="${u(FUN_PATH.tti(x))}">${esc(tti[x].name)}</a>`).join("")}</div>
 </article>`;
   write(p, layout({ title: `${d.name} 성격과 특징`, desc: `${d.name} 성격: ${fill(d.summary)} ${d.name} 출생연도와 오늘의 운세도 같이 볼 수 있어요.`, path: p, body, ogType: "article", noindex: true /* P2-75 틀로 찍은 해설 12쪽: 색인 제외(페이지·링크는 그대로, follow) */, jsonld: [crumbs(items)] }));
 });
@@ -884,17 +833,18 @@ ZODIAC_KEYS.forEach((k, i) => {
   const same = ZODIAC_KEYS.filter((x) => x !== k && zodiac[x].element === d.element);
   const body = `${crumbHtml(items)}
 <article class="result-page">
-  <header class="page-head"><span class="eyebrow">별자리별 성향</span><h1>${d.symbol} ${esc(d.name)} 성격과 특징 <small>(${esc(d.dates)})</small></h1><p class="lead">${t(d.summary)}</p><p class="fun-badge">재미로 보는 콘텐츠예요</p></header>
+  <header class="page-head"><h1>${esc(d.name)} 성격과 특징</h1><p class="lead">${t(d.summary)}</p><p class="fun-note">재미로 보는 콘텐츠예요.</p></header>
   <div class="result-card" data-card-title="나의 별자리" data-card-main="${esc(d.name)}" data-card-sub="${t(d.summary)}">
     <div class="rc-emoji">${d.symbol}</div><div class="rc-main">${esc(d.name)} <small>${esc(d.en)}</small></div><p>${t(d.summary)}</p>
     <dl class="rc-meta"><div><dt>기간</dt><dd>${esc(d.dates)}</dd></div><div><dt>원소</dt><dd>${esc(d.element)}</dd></div></dl>
     <div class="tags">${(d.keywords || []).map((x) => `<span>#${t(x)}</span>`).join("")}</div>
   </div>
   ${shareBar({ title: `${d.name} 성격`, text: fill(d.summary), path: p })}
+  ${recoHtml(["birthday", "namematch", "personality"])}
+  ${MORE}
   <section class="prose">${blocks(d.body, "h2")}
   <h2>같은 「${esc(d.element)}」 원소의 별자리</h2><p>${same.map((x) => `<a href="${u(FUN_PATH.zodiac(x))}">${esc(zodiac[x].name)}</a>`).join(", ")}는 ${esc(d.name)}와 같은 원소로 묶여요. 별자리 경계 날짜는 해마다 하루쯤 달라질 수 있어요.</p></section>
-  <div class="chips">${ZODIAC_KEYS.filter((x) => x !== k).map((x) => `<a class="chip" href="${u(FUN_PATH.zodiac(x))}">${zodiac[x].symbol} ${esc(zodiac[x].name)}</a>`).join("")}</div>
-  ${recoHtml(["birthday", "namematch", "personality"])}
+  <div class="chips">${ZODIAC_KEYS.filter((x) => x !== k).map((x) => `<a class="chip" href="${u(FUN_PATH.zodiac(x))}">${esc(zodiac[x].name)}</a>`).join("")}</div>
 </article>`;
   write(p, layout({ title: `${d.name} 성격과 특징 (${d.dates})`, desc: `${d.name}(${d.dates}) 성격: ${fill(d.summary)}`, path: p, body, ogType: "article", noindex: true /* P2-75 별자리 12쪽 색인 제외 */, jsonld: [crumbs(items)] }));
 });
@@ -921,7 +871,7 @@ ZODIAC_KEYS.forEach((k, i) => {
     const g = d.match?.good;
     const body = `${crumbHtml(items)}
 <article class="result-page">
-  <header class="page-head"><span class="eyebrow">16유형 성격 해설</span><h1>${esc(d.name)} <small>(${k})</small></h1><p class="lead">${t(d.summary)}</p><p class="fun-badge">재미로 보는 콘텐츠예요</p></header>
+  <header class="page-head"><h1>${esc(d.name)} (${k})</h1><p class="lead">${t(d.summary)}</p><p class="fun-note">재미로 보는 콘텐츠예요.</p></header>
   <div class="result-card" data-card-title="나의 16유형" data-card-main="${esc(d.name)}" data-card-sub="${k} · ${t(d.summary)}">
     <div class="rc-emoji">${ART.personality}</div><div class="rc-main">${esc(d.name)}</div><div class="rc-code">${k} · ${k.split("").map((c) => AXES[c]).join("·")}</div>
     <p>${t(d.summary)}</p>
@@ -930,13 +880,14 @@ ZODIAC_KEYS.forEach((k, i) => {
   </div>
   ${shareBar({ title: `나의 16유형: ${d.name}`, text: fill(d.summary), path: p })}
   <p class="center"><a class="btn ghost" href="${u(toolById.personality.path)}">테스트 다시 하기</a></p>
+  ${recoHtml(["birthday", "namematch", "reaction"])}
+  ${adSlot("mid")}
+  ${MORE}
   <section class="prose">${blocks(d.body, "h2")}
   <div class="two-col"><div><h2>이런 점이 빛나요</h2><ul>${d.strengths.map((x) => `<li>${t(x)}</li>`).join("")}</ul></div><div><h2>이런 점은 챙겨 보세요</h2><ul>${d.cautions.map((x) => `<li>${t(x)}</li>`).join("")}</ul></div></div>
   ${g && personality[g] ? `<h2>잘 통한다고 알려진 유형</h2><p><a href="${u(FUN_PATH.type(g))}">${esc(personality[g].name)} (${g})</a> — ${t(d.match.note)}</p>` : ""}
   </section>
-  ${adSlot("mid")}
   <div class="chips">${TYPE_KEYS.filter((x) => x !== k).map((x) => `<a class="chip" href="${u(FUN_PATH.type(x))}">${x} · ${esc(personality[x].name)}</a>`).join("")}</div>
-  ${recoHtml(["birthday", "namematch", "reaction"])}
   <p class="legal">이 테스트는 칼 융의 심리 유형론에서 출발한 대중적인 4축 모델을 참고해 ${esc(cfg.siteName)}가 자체 제작한 간이 테스트입니다. 공식 성격유형 검사가 아니며, 해당 검사의 상표 권리자 및 국내 판권사와 관련이 없습니다.</p>
 </article>`;
     write(p, layout({ title: `${d.name}(${k}) 성격 특징·장단점`, desc: `16유형 ${k} ${d.name}: ${fill(d.summary)} 일할 때와 사람 사이에서 어떤 모습인지, 스트레스를 받으면 어떤지 적었어요.`, path: p, body, scripts: ["personality-result.js"], ogType: "article", noindex: true /* P2-75 16유형 해설 16쪽 색인 제외 */, jsonld: [crumbs(items)] }));
@@ -1234,12 +1185,13 @@ function checkLife() {
     if (len < 300) warnings.push(`${p} 본문 ${len}자 (<300, noindex)`);
     const body = `${crumbHtml(items)}
 <article class="result-page">
-  <header class="page-head"><span class="eyebrow">Life Game · 인생 성향</span><h1>${t(d.name)}</h1><p class="lead">${t(d.summary)}</p><p class="fun-badge">재미로 보는 콘텐츠예요</p></header>
+  <header class="page-head"><h1>${t(d.name)}</h1><p class="lead">${t(d.summary)}</p><p class="fun-note">재미로 보는 콘텐츠예요.</p></header>
   <div class="result-card life-card" data-card-title="Life Game" data-card-main="${t(d.name)}" data-card-sub="${t(d.epitaph)}">
     <div class="rc-emoji">${ART.life}</div><div class="rc-main">${t(d.name)}</div><p>“${t(d.epitaph)}”</p>
   </div>
   ${shareBar({ title: `Life Game: ${fill(d.name)}`, text: fill(d.epitaph), path: p })}
   <p class="center"><a class="btn ghost" href="${u("/story/life/")}">나도 한 번 살아 보기</a></p>
+  ${MORE}
   <section class="prose">${fill(d.text).split(/\n+/).map((x) => `<p>${esc(x)}</p>`).join("")}
   <h2>Life Game의 다섯 가지 인생 성향</h2><ul>${LIFE_KEYS.map((x) => `<li><a href="${u(`/story/life/${LIFE_SLUG[x]}/`)}">${t(guides.lifeTypes[x].name)}</a> — ${t(guides.lifeTypes[x].summary)}</li>`).join("")}</ul></section>
   ${recoHtml(["today", "reaction", "personality"])}
@@ -1280,7 +1232,7 @@ function hubGuideHtml(k) {
   if (len < hubMin) warnings.push(`/${k}/ 허브 안내 ${len}자 (<${hubMin})`);
   // P2-77b 대표님 지시 「홈 디자인 그대로」: 상황별 고르기는 홈 분류 카드와 같은 줄(그림 + 굵은 상황 + 툴 이름·설명) 카드로, 안내 글(lead·근거·자주 겪는 문제)은 카드 아래 prose로
   return {
-    pick: (h.pick || []).length ? `<section class="tcat tcat-pick t-${k}" aria-labelledby="hp-${k}"><header class="tcat-h"><h2 id="hp-${k}">상황별로 이렇게 골라 보세요</h2><small>${h.pick.length}가지</small></header><ul class="tlist tlist-pick">${h.pick.map(([sit, id, note]) => `<li><a href="${u(anyById[id].path)}"><span class="ti">${ART[id]}</span><span class="tn"><b>${t(sit)}</b><small><span class="pk-t">${esc(anyById[id].title)} ›</span> ${t(note)}</small></span></a></li>`).join("")}</ul></section>` : "",
+    pick: (h.pick || []).length ? `<section class="tcat tcat-pick t-${k}" aria-labelledby="hp-${k}"><header class="tcat-h"><h2 id="hp-${k}">상황별로 이렇게 골라 보세요</h2></header><ul class="tlist tlist-pick">${h.pick.map(([sit, id, note]) => `<li><a href="${u(anyById[id].path)}"><span class="ti">${ART[id]}</span><span class="tn"><b>${t(sit)}</b><small><span class="pk-t">${esc(anyById[id].title)} ›</span> ${t(note)}</small></span></a></li>`).join("")}</ul></section>` : "",
     prose: `<section class="prose hub-guide" aria-label="${esc(UCATS[k].name)} 툴 고르는 법">
 <p class="hub-lead">${t(h.lead)}</p>
 ${(h.sections || []).map((x) => `<h2>${t(x.h)}</h2>${x.p ? `<p>${t(x.p)}</p>` : ""}${x.list ? `<ul>${x.list.map((y) => `<li>${t(y)}</li>`).join("")}</ul>` : ""}`).join("\n")}
@@ -1296,11 +1248,12 @@ for (const [k, c] of Object.entries(UCATS)) {
   const house = k === "house"; // P2-63b 내 집 마련: 파일 안내 대신 필터·내 위치 안내
   const fun = k === "fun"; // P2-49 운세·재미: 파일 안내 대신 입력값 안내 + 띠·별자리·16유형·띠별 운세 바로가기
   const body = `${crumbHtml(items)}
-<header class="page-head"><span class="eyebrow">${isPlayPath(`/${k}/`) && SPLIT ? esc(cfg.playName) /* P2-77b */ : c.sub ? esc(UCATS[c.sub].name) /* P2-78 */ : "상황별 툴"}</span><h1>${esc(hubH1)}</h1><p class="lead">${esc(c.desc)} ${esc(house ? "고른 필터는 주소에만 남고, 내 위치는 이 기기 안에서 지도를 옮길 때만 써요." : fun ? "입력한 생년월일과 이름은 브라우저 안에서만 계산하고 저장하지 않아요." : inv ? "넣은 숫자와 고른 답은 브라우저 안에서만 계산하고 저장하지 않아요." /* P2-51 계산기 추가로 문구 일반화 */ : SAFE)}</p>${fun ? '<p class="fun-badge">운세와 테스트는 재미로 보는 콘텐츠예요</p>' : ""}${inv ? `<p class="sq-warn">${esc(STOCK_WARN)}</p>` : ""}</header>
-${(() => { const g = hubGuideHtml(k); return `<div class="hub-cards">${tcatHtml(k, list, { tag: "h2", id: "hub-list", cls: "tcat-wide", more: false, name: hubH1 })}${g.pick}</div>
+<header class="page-head"><h1>${esc(hubH1)}</h1></header>
+${(() => { const g = hubGuideHtml(k); const others = [...Object.entries(UCATS).filter(([kk, cc]) => kk !== k && !cc.sub && isPlayPath(`/${kk}/`) === isPlayPath(`/${k}/`)).map(([kk, cc]) => [cc.name, `/${kk}/`]), ...(isPlayPath(`/${k}/`) ? [["게임", PLAY.path]] : [])]; return `<div class="hub-cards">${tcatHtml(k, list, { tag: "h2", id: "hub-list", cls: "tcat-wide", more: false, name: hubH1, head: false /* P2-83 h1과 같은 이름 줄 삭제 */ }).replace(/<header hidden>[\s\S]*?<\/header>/, "")}</div>
+<nav class="hub-others" aria-label="${isPlayPath(`/${k}/`) ? "다른 분류" : "다른 상황"}">${others.map(([n, h]) => `<a href="${u(h)}">${esc(n)}</a>`).join("")}</nav>
+${MORE}<section class="prose"><p>${esc(c.desc)}</p>${inv ? `<p>${esc(STOCK_WARN)}</p>` : ""}</section>${g.pick}
 ${fun ? FUN_EXTRA() : ""}
-${g.prose}`; })() /* P2-77b 홈 분류 카드 디자인: ① 이 분류 툴 카드 ② 상황별 고르기 카드 → 고유 안내 글은 카드 아래 */}
-<section class="reco hub-others"><h2>${isPlayPath(`/${k}/`) ? "다른 분류" : "다른 상황"}</h2><div class="tgrid">${Object.entries(UCATS).filter(([kk, cc]) => kk !== k && !cc.sub && isPlayPath(`/${kk}/`) === isPlayPath(`/${k}/`)).map(([kk]) => tcatHtml(kk, utilsIn(kk))).join("")}${isPlayPath(`/${k}/`) ? tcatHtml("play", HOME_GAMES.map((id) => toolById[id]), { name: "게임", href: PLAY.path }) : ""}</div></section>`; // P2-77 같은 사이트 분류만(오락실 쪽은 게임 추가) // P2-77b 서랍 → 홈과 같은 분류 카드 격자
+${g.prose}`; })() /* P2-83 허브: 제목·첫 문장 → 툴 목록(그림+이름) → 다른 묶음 한 줄 → 「자세히 보기」(상황별 고르기·바로가기 칩·안내 글). 다른 묶음 카드 격자는 한 줄 링크로 */}`;
   write(`/${k}/`, layout({ title: c.seo || `${c.name} 툴 — 무료` /* P2-49 seo */, desc: `${hubH1} 모음: ${list.map((x) => x.title).join(", ")}. ${c.desc}`, path: `/${k}/`, body, wide: true /* P2-77b 홈과 같은 넓이 */, jsonld: [crumbs(items)] }));
 }
 
@@ -1345,7 +1298,7 @@ const restCard = (id) => {
 };
 // P2-77 「잠깐 쉬어 가기」 게임 카드는 오락실 쪽(투자 툴)에만. 본 사이트 툴 페이지에는 오락 링크를 두지 않음
 const sameSide = (a, b) => isPlayPath(a) === isPlayPath(b);
-const nextHtml = (id, hidden) => `<nav class="tk-next" aria-label="다음 툴"${hidden ? " hidden" : ""}><b>다음으로 많이 쓰는 툴</b>${NEXT[id].filter((x) => sameSide(anyById[x].path, anyById[id].path)).map((x) => `<a class="chip" href="${u(anyById[x].path)}">${esc(anyById[x].title)}</a>`).join("")}</nav>${isPlayPath(anyById[id].path) ? restCard(id) : ""}`; // 쉬어 가기 카드는 결과 전에도 항상 보임(대표님 지시)
+const nextHtml = () => `<div class="tk-next" hidden></div>`; // P2-83 툴 상자 안 「다음 툴」 칩 줄·「잠깐 쉬어 가기」 카드 삭제(툴 바로 아래 「이어서 쓰기 좋은 툴」 한 줄과 겹침). 화면 코드가 .tk-next를 찾으므로 빈 자리만 남김
 // P2-77 툴 하단 추천: 같은 분류 툴 먼저 → 다음 툴 → 나머지(같은 사이트 툴만) 4개 + 이 툴을 쓴 가이드
 const recoIds = (tool) => [...new Set([...utilsIn(tool.cat).map((x) => x.id), ...NEXT[tool.id], ...UTIL_RANK])].filter((x) => x !== tool.id && utilById[x] && sameSide(utilById[x].path, tool.path)).slice(0, 4);
 const relGuides = (id) => GUIDES.filter((g) => (g.tools || []).includes(id));
@@ -1376,7 +1329,7 @@ function toolCommonHtml(tool) {
     note = `2026년 요율로는 03팀이 화면에서 잰 값과 같은 것을 빌드할 때마다 확인하고, 표의 숫자는 화면과 같은 계산식으로 ${PAY.year}년 요율(기준일 ${TODAY_PH})에 맞춰 다시 계산해 넣어요. 참고용 추정치예요.`;
   }
   if (rows.length >= 3) COMMON.ex.push(tool.id);
-  const ex = `<section class="tool-ex" aria-labelledby="ex-h"><h2 id="ex-h">사용 예시</h2><div class="table-wrap"><table class="dd-table ex-table"><thead><tr><th scope="col">넣은 값</th><th scope="col">화면에 나온 결과</th></tr></thead><tbody>${rows.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</tbody></table></div><p class="hint">${note ? esc(note) + " " : ""}확인한 날: ${esc(koDate(TOOL_EX.reviewed))}.</p></section>`;
+  const ex = `<section class="tool-ex" aria-labelledby="ex-h"><h2 id="ex-h">사용 예시</h2><div class="table-wrap"><table class="dd-table ex-table"><thead><tr><th scope="col">넣은 값</th><th scope="col">화면에 나온 결과</th></tr></thead><tbody>${rows.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</tbody></table></div>${note ? `<p class="hint">${esc(note)}</p>` : ""}</section>`; // P2-83 「확인한 날」 줄 삭제(검토일은 접힌 상자 끝 tool-meta에 남음)
   let src = "";
   if (Array.isArray(e.sources) && e.sources.length) { COMMON.src.push(tool.id); src = `<section class="prose tool-src" aria-labelledby="src-h"><h2 id="src-h">공식 출처</h2><ul>${e.sources.map(([n, url]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(n)}<span class="sr"> (새 창, 외부 사이트)</span></a></li>`).join("")}</ul></section>`; }
   else if (e.sources === "pay") COMMON.src.push(tool.id); // 페이지의 「기준·출처」 절
@@ -1405,15 +1358,16 @@ ${crumbHtml(items)}
   <header class="page-head">
     ${tool.beta ? '<span class="eyebrow beta-tag">베타</span>' : ""}
     <h1>${esc(tool.h1)} ${favBtn(tool, "fav-title")}</h1>
-    <p class="lead">${esc(tool.desc.split(/(?<=[.?!요])\s/)[0])}</p>
   </header>
   <section class="tool-box tk" id="tool" data-tool="${tool.id}">
     ${toolHtml}
     ${nextHtml(tool.id, fileTool)}
   </section>
-  ${after}
+  ${recoRows(recoIds(tool), "이어서 쓰기 좋은 툴", "reco-short")}
   ${adSlotFixed("below-tool")}
+  ${MORE}
   <section class="prose">
+    <p>${t(tool.desc)}</p>
     <p>${t(g.intro)}</p>
     <h2>사용법</h2>
     <ol>${g.howto.map((x) => `<li>${t(x)}</li>`).join("")}</ol>
@@ -1423,9 +1377,9 @@ ${crumbHtml(items)}
     <p>${t(g.limits)}</p>${(g.sections || []).map((x) => `
     <h2>${t(x.h)}</h2>${x.p ? `<p>${t(x.p)}</p>` : ""}${x.img ? `<figure class="g-fig"><img src="${u(x.img.src)}" alt="${t(x.img.alt)}" width="${x.img.w}" height="${x.img.h}" loading="lazy" decoding="async">${x.img.cap ? `<figcaption>${t(x.img.cap)}</figcaption>` : ""}</figure>` : ""}${x.list ? `<ul>${x.list.map((y) => `<li>${t(y)}</li>`).join("")}</ul>` : ""}${x.steps ? `<ol>${x.steps.map((y) => `<li>${t(y)}</li>`).join("")}</ol>` : ""}`).join("")}
   </section>
+  ${after}
   ${toolCommonHtml(tool)}
   ${faqHtml(g.faq)}
-  ${recoRows(recoIds(tool), "이어서 쓰기 좋은 툴")}
   ${toolGuideHtml(tool)}
 </article>`;
   write(tool.path, layout({ title: tool.seo, desc: tool.desc, path: tool.path, body, csp, vendor, scripts: ["tool-kit.js", ...scripts], noindex: len < 300 || g.noindex === true, jsonld: [faqLd(g.faq), crumbs(items), { "@context": "https://schema.org", "@type": "WebApplication", name: tool.title, url: abs(tool.path), applicationCategory: "UtilitiesApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" } }] }));
@@ -3057,7 +3011,7 @@ utilPage(utilById.stopwatch, `<button type="button" class="tm-fs-close" data-fs-
   const tool = utilById.aptmap, g = toolText.aptmap;
   if (!g) throw new Error("tools.aptmap 원고 없음");
   const next = recoIds(tool); // P2-77 같은 분류 → 다음 툴 → 나머지(본 사이트 툴만)
-  const r = await (await import("./content/aptmap.mjs")).default({ root: ROOT, dist: DIST, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlotFixed, recoRows, favBtn, esc, t, u, abs, warnings, tool, guide: g, csp: CSP, buildV: BUILD_V, next, common: toolCommonHtml(tool), guides: toolGuideHtml(tool), cat: { name: UCATS[tool.cat].name, path: `/${tool.cat}/` } }); // P2-78 이동 경로·머리 표시 = 상황별 묶음
+  const r = await (await import("./content/aptmap.mjs")).default({ more: MORE, root: ROOT, dist: DIST, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlotFixed, recoRows, favBtn, esc, t, u, abs, warnings, tool, guide: g, csp: CSP, buildV: BUILD_V, next, common: toolCommonHtml(tool), guides: toolGuideHtml(tool), cat: { name: UCATS[tool.cat].name, path: `/${tool.cat}/` } }); // P2-78 이동 경로·머리 표시 = 상황별 묶음
   console.log(`  아파트 지도: 단지 ${r.n}곳, 데이터 ${Math.round(r.raw / 1024)}KB (gzip ${Math.round(r.gz / 1024)}KB), 화면 계산 대조 ${r.checks}건 통과, 카카오 JS 키 ${r.key ? "있음" : "없음"}`);
   console.log(`  아파트 지도 시·도 요약(P2-63c): ${r.regions.length}쪽(${r.regions.map((x) => `${x.name} ${x.n}${x.noindex ? "(noindex)" : ""}`).join(", ")}), 원본 대조 ${r.regionChecks}건 통과${r.regionsEmpty?.length ? `, 단지 0곳이라 안 만든 시·도: ${r.regionsEmpty.join("·")}` : ""}`); // P2-63c
 }
@@ -3089,18 +3043,18 @@ for (const k of INFO) {
 }
 
 // P2-15 펭귄 RPG (본문은 content/rpg.mjs, 게임은 src/assets/rpg-*.js)
-(await import("./content/rpg.mjs")).default({ cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlot, esc, t, u, abs, textLen, warnings });
+(await import("./content/rpg.mjs")).default({ more: MORE, cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlot, esc, t, u, abs, textLen, warnings });
 // P2-22 사주팔자 (본문·검증은 content/saju.mjs, 계산은 src/assets/saju-*.js). 검증표가 하나라도 어긋나면 빌드 실패
-(await import("./content/saju.mjs")).default({ cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlot, esc, t, u, abs, textLen, warnings, root: ROOT, reco: recoHtml(["tarot", "today", "personality"]) }); // P2-58 사주 → 타로·띠별 운세 NEXT
+(await import("./content/saju.mjs")).default({ more: MORE, cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlot, esc, t, u, abs, textLen, warnings, root: ROOT, reco: recoHtml(["tarot", "today", "personality"]) }); // P2-58 사주 → 타로·띠별 운세 NEXT
 // P2-27 지옥에서 살아남기 (본문·데이터 검사는 content/hell.mjs, 게임은 src/assets/hell-*.js)
-(await import("./content/hell.mjs")).default({ cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlot, esc, t, u, abs, textLen, warnings, root: ROOT });
+(await import("./content/hell.mjs")).default({ more: MORE, cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlot, esc, t, u, abs, textLen, warnings, root: ROOT });
 // P2-28 헬조선에서 살아남기 (본문·데이터 검사는 content/hell-chosun.mjs, 게임은 src/assets/hell-chosun-*.js + P2-27 엔진)
-(await import("./content/hell-chosun.mjs")).default({ cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlot, esc, t, u, abs, textLen, warnings, root: ROOT });
+(await import("./content/hell-chosun.mjs")).default({ more: MORE, cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlot, esc, t, u, abs, textLen, warnings, root: ROOT });
 // P2-74 커닝냥이(이름은 src/assets/examcat-data.js NAME). 본문·데이터·금지어 검사는 content/examcat.mjs, 게임은 src/assets/examcat-*.js
-(await import("./content/examcat.mjs")).default({ cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlot, esc, t, u, abs, textLen, warnings, root: ROOT, reco: recoHtml(["hell", "mines", "stack"]), fav: favBtn(toolById.examcat, "fav-title") });
+(await import("./content/examcat.mjs")).default({ more: MORE, cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, adSlot, esc, t, u, abs, textLen, warnings, root: ROOT, reco: recoHtml(["hell", "mines", "stack"]), fav: favBtn(toolById.examcat, "fav-title") });
 
 // P2-75 가이드 구역(/guide/ + 글 페이지). 원고: content/guides/*.md|*.mjs, 그림: src/assets/guide/
-const GUIDE_REPORT = GUIDE_MOD.buildGuides({ list: GUIDES, root: ROOT, cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, recoRows, anyById, esc, fill, u, abs, warnings, orgId: ORG_ID, adSlot });
+const GUIDE_REPORT = GUIDE_MOD.buildGuides({ more: MORE, list: GUIDES, root: ROOT, cfg, write, layout, crumbHtml, crumbs, faqHtml, faqLd, recoRows, anyById, esc, fill, u, abs, warnings, orgId: ORG_ID, adSlot });
 
 // P2-75 업데이트 기록(/updates/). 원고: content/updates.mjs(배포할 때 맨 위에 한 덩어리 추가)
 {
@@ -3112,8 +3066,8 @@ const GUIDE_REPORT = GUIDE_MOD.buildGuides({ list: GUIDES, root: ROOT, cfg, writ
   const nVoice = UPDATES.reduce((n, g) => n + g.items.filter((x) => x.kind === "voice").length, 0);
   const body = `${crumbHtml(items)}
 <article class="updates">
-  <header class="page-head"><span class="eyebrow">운영 기록</span><h1>업데이트 기록</h1><p class="lead">${esc(cfg.siteName)}에서 새로 만든 툴과 고친 문제를 날짜별로 적어요. 써 본 분들 의견으로 바꾼 것도 여기 남겨요. 최근 기록이 맨 위예요.</p>
-  <p class="upd-stat">기록 ${UPDATES.length}일 · 항목 ${UPDATES.reduce((n, g) => n + g.items.length, 0)}개 · 의견 반영 ${nVoice}건 · 마지막 기록 <time datetime="${UPDATES[0].d}">${koDate(UPDATES[0].d)}</time></p></header>
+  <header class="page-head"><h1>업데이트 기록</h1><p class="lead">${esc(cfg.siteName)}에서 새로 만든 툴과 고친 문제를 날짜별로 적어요. 써 본 분들 의견으로 바꾼 것도 여기 남겨요. 최근 기록이 맨 위예요.</p>
+  </header>
   ${UPDATES.map((g) => `<section class="upd-day" aria-labelledby="d-${g.d}"><h2 id="d-${g.d}"><time datetime="${g.d}">${koDate(g.d)}</time></h2><ul>${g.items.map((x) => `<li class="upd-${x.kind}"><span class="upd-kind">${KIND[x.kind]}</span><span class="upd-t">${t(x.t)}${x.go && !(SPLIT && isPlayPath(x.go)) /* P2-77 오락실로 옮긴 항목은 바로 가기 없이 기록만 */ ? ` <a href="${u(x.go)}">바로 가기 ›</a>` : ""}</span></li>`).join("")}</ul></section>`).join("\n  ")}
   <section class="prose"><h2>오류를 발견하셨나요?</h2><p>툴이 이상하게 동작하거나 설명이 틀렸다면 <a href="${u("/contact/")}">문의</a>로 알려 주세요. 확인해서 고친 내용은 이 페이지에 남겨요. 툴과 해설을 만드는 기준은 <a href="${u("/editorial/")}">작성·검수 기준</a>에 적어 두었어요.</p></section>
 </article>`;
@@ -3308,8 +3262,10 @@ if (SPLIT) console.log(`✔ P2-77 분리: 오락실 파일 ${SPLIT_REPORT.moved}
     const r0 = x.id === "aptmap" ? null : recoIds(x)[0];
     if (r0 && utilById[r0].cat !== x.cat && utilsIn(x.cat).length > 1) bad.push(`${x.id}: 추천 첫 칸 ${r0}`);
   }
-  const navNames = NAV.map((n) => n[0]);
-  for (const k of MAIN_CATS) if (!navNames.includes(UCATS[k].name)) bad.push(`메뉴에 ${UCATS[k].name} 없음`);
+  // P2-83 머리글 메뉴·푸터 묶음 줄을 지워서 「메뉴에 묶음이 있는지」 대신 「홈 카드 『모두 ›』가 묶음 허브로 가는지」를 봄(허브 내부 링크 유지)
+  for (const k of MAIN_CATS) if (!home.includes(`<a class="tcat-more" href="${u(`/${k}/`)}"`)) bad.push(`홈에 ${UCATS[k].name} 허브 링크(모두 ›) 없음`);
+  if (HOME_H1_LINES.join(" ") !== HOME_H1) bad.push("홈 h1 세 줄 ≠ HOME_H1");
+  if (/new-tag|new-band|>NEW</.test(home)) bad.push("홈에 NEW 표시 남음");
   if (MAIN_CATS.join() !== HOME_CAT_ORDER.join()) bad.push(`묶음 순서 ${MAIN_CATS.join()} ≠ 홈 ${HOME_CAT_ORDER.join()}`);
   if (bad.length) warnings.push(`P2-78 묶음 불일치: ${bad.join(", ")}`);
   // C절 공통 틀 27/27: 사용 예시 표(3줄 이상)·FAQPage·관련 가이드·최종 검토일이 툴 쪽마다 있는지(공식 출처는 해당 툴만)
