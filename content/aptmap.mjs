@@ -155,9 +155,8 @@ export default async function buildAptmap(h) {
 ${crumbHtml(items)}
 <article class="tool am-page">
   <header class="page-head am-head">
-    <span class="eyebrow">${esc(h.cat.name)}</span>
     <h1>${esc(tool.h1)} ${favBtn(tool, "fav-title")}</h1>
-    <p class="lead">${esc(tool.desc)}</p>
+    <p class="lead">${esc(tool.desc.split(/(?<=[.?!요])\s/)[0])}</p>
   </header>
   <section class="am" id="tool" data-tool="aptmap" data-src="${u("/assets/data/aptmap.json")}?v=${buildV}" data-k="${esc(key)}" data-n="${dataInfo.n}">
     <div class="am-filters">

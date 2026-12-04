@@ -467,7 +467,7 @@ function layout({ title: title0, desc: desc0, path: p, body, scripts = [], jsonl
   const pageTitle = fullTitle || `${title} | ${siteNm}`.length > 40 ? title : `${title} | ${siteNm}`;
   if (!noindex && site !== "play-home") sitemap.push(p);
   const tmeta = toolMetaHtml(p); // P2-75 툴 페이지 머리 아래 「마지막 업데이트 · 시험한 방법」
-  if (tmeta) body = insertAfterHead(body, tmeta);
+  if (tmeta) body = body.includes("</article>") ? body.replace(/<\/article>(?![\s\S]*<\/article>)/, tmeta + "</article>") : insertAfterHead(body, tmeta); // 12/4 홈·툴 정리: 툴이 제목 바로 아래 오게 맨 끝으로
   const ld = [...siteLd(own), ...cleanLd(jsonld)];
   const nav = play ? PLAY_NAV : NAV;
   const canon = site === "play-home" ? cfg.playUrl + "/" : abs(p);
@@ -699,14 +699,6 @@ const HOME_NEW_IDS = () => newList.filter((x) => !isPlayPath(anyById[x.id].path)
   <div class="tgrid">${cats.map((k) => tcatHtml(k, utilsIn(k))).join("")}</div>
 </section>
 ${PLAY_BANNER()}
-<section class="guide-band" aria-labelledby="gb-h"><div class="gb-text"><h2 id="gb-h">툴 사용 가이드</h2></div><ul class="gb-list">${GUIDES.slice(0, 3).map((g) => `<li><a href="${u(g.path)}"><b>${esc(fill(g.title).split(" — ")[0])}</b></a></li>`).join("")}</ul><p class="gb-more"><a href="${u("/guide/")}">가이드 전체 보기 ›</a></p></section>
-
-<section class="home-block home-about">
-  <div class="about-head">
-    <h2 class="home-h">${esc(cfg.siteName)}는 이런 곳이에요</h2>
-  </div>
-  <div class="about-body">${fill(pages.home.intro).split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
-</section>
 ${adSlotFixed("home")}`;
   write("/", layout({ title: `${cfg.siteName} — ${HOME_H1}`, fullTitle: true, wide: true, scripts: ["home.js"], desc: HOME_DESC, path: "/", body }));
 }
@@ -1357,7 +1349,7 @@ const nextHtml = (id, hidden) => `<nav class="tk-next" aria-label="다음 툴"${
 // P2-77 툴 하단 추천: 같은 분류 툴 먼저 → 다음 툴 → 나머지(같은 사이트 툴만) 4개 + 이 툴을 쓴 가이드
 const recoIds = (tool) => [...new Set([...utilsIn(tool.cat).map((x) => x.id), ...NEXT[tool.id], ...UTIL_RANK])].filter((x) => x !== tool.id && utilById[x] && sameSide(utilById[x].path, tool.path)).slice(0, 4);
 const relGuides = (id) => GUIDES.filter((g) => (g.tools || []).includes(id));
-const relGuideHtml = (id) => { const gs = relGuides(id); return gs.length ? `<section class="reco rel-guides"><h2>이 툴을 쓴 가이드</h2><ul class="gb-list">${gs.map((g) => `<li><a href="${u(g.path)}"><b>${esc(fill(g.title))}</b><small>${esc(koDate(g.updated))}</small></a></li>`).join("")}</ul></section>` : ""; };
+const relGuideHtml = (id) => { const gs = relGuides(id); return gs.length ? `<section class="reco rel-guides"><h2>이 툴을 쓴 가이드</h2><ul class="gb-list">${gs.map((g) => `<li><a href="${u(g.path)}"><b>${esc(fill(g.title).split(" — ")[0])}</b></a></li>`).join("")}</ul></section>` : ""; };
 
 // ---------- P2-78 C절 툴 공통 틀: 사용 예시 표(화면 실측 3줄) → 공식 출처 → 관련 가이드(없으면 같은 묶음 가이드) · 머리에 최종 검토일 ----------
 let _PAYC = null;
@@ -1376,7 +1368,7 @@ function payExRows(e, R) {
 function toolCommonHtml(tool) {
   const e = TOOL_EX.tools[tool.id];
   if (!e) { COMMON.missing.push(tool.id); return ""; }
-  let rows = e.rows, note = TOOL_EX.how;
+  let rows = e.rows, note = "";
   if (e.pay) {
     const cur = payExRows(e, PAY), base = payExRows(e, PAY_2026), meas = e.measured2026 || [];
     e.rows.forEach(([, , m], i) => { const want = m || meas[i]; if (want && Number(want.replace(/,/g, "")) !== base[i][0]) COMMON.payMismatch.push(`${tool.id} ${i + 1}행: 화면 ${want} ≠ 계산 ${base[i][0]}`); });
@@ -1384,7 +1376,7 @@ function toolCommonHtml(tool) {
     note = `2026년 요율로는 03팀이 화면에서 잰 값과 같은 것을 빌드할 때마다 확인하고, 표의 숫자는 화면과 같은 계산식으로 ${PAY.year}년 요율(기준일 ${TODAY_PH})에 맞춰 다시 계산해 넣어요. 참고용 추정치예요.`;
   }
   if (rows.length >= 3) COMMON.ex.push(tool.id);
-  const ex = `<section class="tool-ex" aria-labelledby="ex-h"><h2 id="ex-h">사용 예시 <small>화면에서 직접 넣어 본 값</small></h2><div class="table-wrap"><table class="dd-table ex-table"><thead><tr><th scope="col">넣은 값</th><th scope="col">화면에 나온 결과</th></tr></thead><tbody>${rows.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</tbody></table></div><p class="hint">${esc(note)} 확인한 날: ${esc(koDate(TOOL_EX.reviewed))}.</p></section>`;
+  const ex = `<section class="tool-ex" aria-labelledby="ex-h"><h2 id="ex-h">사용 예시</h2><div class="table-wrap"><table class="dd-table ex-table"><thead><tr><th scope="col">넣은 값</th><th scope="col">화면에 나온 결과</th></tr></thead><tbody>${rows.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</tbody></table></div><p class="hint">${note ? esc(note) + " " : ""}확인한 날: ${esc(koDate(TOOL_EX.reviewed))}.</p></section>`;
   let src = "";
   if (Array.isArray(e.sources) && e.sources.length) { COMMON.src.push(tool.id); src = `<section class="prose tool-src" aria-labelledby="src-h"><h2 id="src-h">공식 출처</h2><ul>${e.sources.map(([n, url]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(n)}<span class="sr"> (새 창, 외부 사이트)</span></a></li>`).join("")}</ul></section>`; }
   else if (e.sources === "pay") COMMON.src.push(tool.id); // 페이지의 「기준·출처」 절
@@ -1396,7 +1388,7 @@ function toolGuideHtml(tool) {
   if (own.length) { COMMON.guide.push(tool.id); return relGuideHtml(tool.id); }
   const same = GUIDES.filter((g) => (g.tools || []).some((id) => utilById[id] && utilById[id].cat === tool.cat)).slice(0, 3);
   COMMON.guide.push(tool.id);
-  return `<section class="reco rel-guides"><h2>${same.length ? `「${esc(UCATS[tool.cat].name)}」 가이드` : "툴 사용 가이드"}</h2>${same.length ? `<ul class="gb-list">${same.map((g) => `<li><a href="${u(g.path)}"><b>${esc(fill(g.title))}</b><small>${esc(koDate(g.updated))}</small></a></li>`).join("")}</ul>` : ""}<p class="gb-more"><a href="${u("/guide/")}">가이드 전체 보기 ›</a></p></section>`;
+  return `<section class="reco rel-guides"><h2>${same.length ? `「${esc(UCATS[tool.cat].name)}」 가이드` : "툴 사용 가이드"}</h2>${same.length ? `<ul class="gb-list">${same.map((g) => `<li><a href="${u(g.path)}"><b>${esc(fill(g.title).split(" — ")[0])}</b></a></li>`).join("")}</ul>` : ""}<p class="gb-more"><a href="${u("/guide/")}">가이드 전체 보기 ›</a></p></section>`;
 }
 
 // 실용 툴 페이지 공통 본문: 제목 → [툴 상자: 넣기 → 처리 → 내려받기 → 다음 툴] → 광고(높이 확보) → 사용법·예시·한계 → FAQ → 추천
@@ -1411,9 +1403,9 @@ function utilPage(tool, toolHtml, { scripts = [], vendor = [], after = "", fileT
 ${crumbHtml(items)}
 <article class="tool util">
   <header class="page-head">
-    <span class="eyebrow">${esc(UCATS[tool.cat].name)}</span>${tool.beta ? ' <span class="eyebrow beta-tag">베타</span>' : ""}
+    ${tool.beta ? '<span class="eyebrow beta-tag">베타</span>' : ""}
     <h1>${esc(tool.h1)} ${favBtn(tool, "fav-title")}</h1>
-    <p class="lead">${esc(tool.desc)}</p>
+    <p class="lead">${esc(tool.desc.split(/(?<=[.?!요])\s/)[0])}</p>
   </header>
   <section class="tool-box tk" id="tool" data-tool="${tool.id}">
     ${toolHtml}
@@ -3312,7 +3304,7 @@ if (SPLIT) console.log(`✔ P2-77 분리: 오락실 파일 ${SPLIT_REPORT.moved}
     const h = pageHtml.get(x.path) || "";
     const crumb = (h.match(/<nav class="crumbs"[^>]*>([\s\S]*?)<\/nav>/) || [])[1] || "";
     if (!crumb.includes(`href="${u(`/${x.cat}/`)}">${esc(want)}</a>`)) bad.push(`${x.id}: 이동 경로`);
-    if (!h.includes(`<span class="eyebrow">${esc(want)}</span>`)) bad.push(`${x.id}: 머리 표시`);
+    if (h.includes(`<span class="eyebrow">${esc(want)}</span>`)) bad.push(`${x.id}: 머리 묶음 표시 남음(12/4 정리: 이동 경로로 대신)`);
     const r0 = x.id === "aptmap" ? null : recoIds(x)[0];
     if (r0 && utilById[r0].cat !== x.cat && utilsIn(x.cat).length > 1) bad.push(`${x.id}: 추천 첫 칸 ${r0}`);
   }
