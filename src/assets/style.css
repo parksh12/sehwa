@@ -2962,13 +2962,14 @@ h2,.prose h2,.reco h2,.home-h,.arc-h,.tcat-h h2,.tcat-h h3,.drawer-name{font-siz
 /* P2-84 홈 운세 카드 3장: 하단 띠 → 히어로 오른쪽 검색창 위. 한 줄 3칸, 카드 높이 약 68px, 그림 + 짧은 이름만 */
 .hero-side{display:grid;gap:14px;min-width:0}
 @media(min-width:880px){.hero-main{align-items:center;grid-template-columns:auto minmax(320px,1fr);column-gap:40px}}
-.luck3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.luck3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .luck3 a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:68px;padding:6px 4px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);text-decoration:none}
 .luck3 a:hover{background:var(--soft)}
 .luck3 a:focus-visible{outline:2px solid var(--cheong);outline-offset:2px}
 .l3-art{width:28px;height:28px;display:block}
 .l3-art svg{width:100%;height:100%}
 .luck3 b{font-size:14px;font-weight:700;white-space:nowrap;line-height:1.2}
+@media(max-width:400px){.luck3{gap:6px}.luck3 b{font-size:12.5px}}
 
 /* 12/5 오락실 홈: 「아무거나 한 판」은 검색창 위(오른쪽 칸) */
 .hero-play .hero-draw{margin:0}

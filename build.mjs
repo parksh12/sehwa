@@ -224,7 +224,7 @@ const NAV_TOOLS = `<a class="nav-play nav-tools" href="${TOOLS_HOME}" data-tools
 const PLAY_BANNER_ICONS = ["today", "saju", "tarot"]; // P2-78 추가 F(대표님): 운세 전용 배너 — 오늘의 띠별 운세·무료 사주팔자·무료 타로 3개만(각각 play 쪽 링크). 게임·투자는 배너에서 뺌
 // P2-84 대표님 제안·COO 승인(12/5): 하단 운세 띠(제목·설명·「오늘 운세 보기」 버튼·상자) 삭제 → 카드 3장(그림 + 짧은 이름)만 히어로 오른쪽 검색창 위로.
 // 오락실 링크는 같은 주소·data-play-link="banner"·sr 「(펭귄 오락실로 이동)」 그대로. 홈의 오락실 링크 예외 자리는 머리글 알약 + 이 카드 줄(링크 3개)
-const PLAY_BANNER = () => `<ul class="luck3" aria-label="운세" data-play-link="banner">${PLAY_BANNER_ICONS.map((id) => { const x = toolById[id]; return `<li><a href="${u(x.path)}"><span class="l3-art" aria-hidden="true">${ART[id]}</span><b>${esc(x.title)}</b><span class="sr"> (${esc(cfg.playName)}로 이동)</span></a></li>`; }).join("")}</ul>`;
+const PLAY_BANNER = () => `<ul class="luck3" aria-label="바로 가기" data-play-link="banner">${PLAY_BANNER_ICONS.map((id) => { const x = toolById[id]; return `<li><a href="${u(x.path)}"><span class="l3-art" aria-hidden="true">${ART[id]}</span><b>${esc(x.title)}</b><span class="sr"> (${esc(cfg.playName)}로 이동)</span></a></li>`; }).join("")}<li><a href="${FAMILY.url}" target="_blank" rel="noopener"><span class="l3-art" aria-hidden="true">${ART.family}</span><b>${esc(FAMILY.name)}</b><span class="sr"> (새 창, 익명 브레인스토밍 사이트)</span></a></li></ul>`; // 12/5 대표님: 맨 오른쪽에 랜덤7942
 // seo: <title> 앞부분(검색어 그대로) / also: 다른 카테고리 페이지에도 함께 노출 / beta: 베타 표시 / kw: 홈 검색용 동의어
 const UTILS = [
   { id: "pdfmerge", cat: "pdf", path: "/pdf/merge/", title: "PDF 합치기", seo: "PDF 합치기 — 무료", h1: "PDF 합치기 — 여러 PDF를 순서대로 한 파일로", desc: "PDF 여러 개를 원하는 순서로 한 파일에 합쳐요. 파일은 서버로 전송하지 않고 브라우저 안에서 처리합니다.", hook: "PDF 여러 개를 순서 정해서 한 파일로.", meta: "PDF 30개까지", kw: "pdf 병합 합치기 묶기 merge 하나로" },
@@ -719,7 +719,7 @@ const playHomeHtml = () => {
   <div class="hero-text">
     <h1>심심할 때, <br>설치 없이 한 판</h1>
   </div>
-  <div class="hero-side"><div class="hero-actions hero-draw"><a class="btn" href="${FAMILY.url}" target="_blank" rel="noopener" data-family-link="hero">${esc(FAMILY.name)} <span aria-hidden="true">↗</span><span class="sr"> (새 창, 익명 브레인스토밍 사이트)</span></a></div>${searchForm("", "무엇을 할까요?")}</div>
+  <div class="hero-side">${PLAY_BANNER()}${searchForm("", "무엇을 할까요?")}</div>
 </section>
 <script type="application/json" id="tool-index">${JSON.stringify(PLAY_SEARCH).replace(/</g, String.fromCharCode(92) + "u003c")}</script>
 
@@ -3263,7 +3263,7 @@ for (const [root, side] of [[DIST, "main"], ...(SPLIT ? [[DIST_PLAY, "play"]] : 
       if (rel === "/") rest = rest.replace(/<ul class="luck3"[\s\S]*?<\/ul>/, "");
       const bad = (rest.match(/href="(https:\/\/(play\.penguintools\.kr|www\.random7942\.com)[^"]*|\/go-play\/[^"]*)"/g) || []).length;
       const banLinks = rel === "/" ? ((html.match(/<ul class="luck3"[^]*?<\/ul>/) || [""])[0].match(/<a /g) || []).length : 0;
-      if (rel === "/" && banLinks !== 3) AUDIT.playLinks.push(`${rel} 운세 카드 링크 ${banLinks}개(3개여야 함)`);
+      if (rel === "/" && banLinks !== 4) AUDIT.playLinks.push(`${rel} 운세 카드 링크 ${banLinks}개(운세 3 + 랜덤7942 1 = 4개여야 함)`);
       if (rel === "/" && !/<div class="hero-side"><ul class="luck3"/.test(html)) AUDIT.playLinks.push(`${rel} 운세 카드 줄이 히어로 검색창 위에 없음`);
       if (bad || nNav !== 1 || nBan !== (rel === "/" ? 1 : 0)) AUDIT.playLinks.push(`${rel} 기타 ${bad}·머리글 ${nNav}·배너 ${nBan}`);
     }
