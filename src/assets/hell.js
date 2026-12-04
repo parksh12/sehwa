@@ -180,9 +180,9 @@
     setCardsIdle("");
     hud(); $(".hl-floor").textContent = "지옥 입구"; scr.dataset.f = "0";
     const cont = S.cp > 1 ? `<button type="button" class="hl-btn ghost" data-act="cont">이어 하기 · STAGE ${pad(S.cp)}부터</button>` : "";
-    openOv(`<div class="hl-title"><p class="hl-kicker">HELL SURVIVAL 31</p><h2 class="hl-logo">지옥에서<br>살아남기</h2><p class="hl-desc">A와 B 중 하나는 살고, 하나는 죽는다.<br>상식대로 고르면… 아마 죽는다.</p>
+    openOv(`<div class="hl-title"><ul class="hl-rules"><li>A와 B 중 하나만 살아요</li><li>상식대로 고르면 아마 죽어요</li><li>31단계까지 버티면 클리어</li></ul>
 <div class="hl-btns"><button type="button" class="hl-btn" data-act="start" data-focus>${S.cp > 1 ? "처음부터 시작" : "지옥 입장"}</button>${cont}<button type="button" class="hl-btn ghost" data-act="book">사망 도감 ${gotN()}/31</button></div>
-<p class="hl-note">※ 모든 선택지는 게임 속 설정이에요. 현실에서 따라 하지 마세요.<br>소리 나요(오른쪽 위에서 끄기) · 피 없는 만화식 연출</p></div>`, "title");
+<p class="hl-note">게임 속 설정이에요. 현실에서 따라 하지 마세요.</p></div>`, "title");
   }
   function deathCard(s, first) {
     const q = QUIPS[Math.floor(Math.random() * QUIPS.length)];

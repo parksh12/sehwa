@@ -97,3 +97,11 @@
 @media (hover:none),(max-width:760px){.rpg-keys{display:none}}
 @media (max-width:480px){.rpg-box{padding:6px;margin-left:-8px;margin-right:-8px}}
 @media (prefers-reduced-motion:reduce){.rpg-screen.shake,.rpg-pm.hurt,.rpg-dlg.done .rpg-more{animation:none}}
+/* P2-84 미니멀: 제목 상자·두꺼운 먹선·하드 그림자 → 얇은 선 또는 없음. 게임 진행·저장은 그대로 */
+.rpg-box{padding:0;border:0}
+.rpg-logo{background:rgba(255,255,255,.9);border:0;box-shadow:none;padding:.3em .9em}
+.rpg-logo h2{font-family:inherit;font-weight:800;font-size:1.5em}
+.rpg-dlg,.rpg-win{border:1px solid var(--ink);box-shadow:none}
+.rpg-who,.rpg-pm,.rpg-place{border:1px solid var(--ink)}
+.rpg-ab button{box-shadow:none}
+.rpg-b.on,.rpg-a.on{box-shadow:none}

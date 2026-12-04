@@ -91,6 +91,7 @@ ${crumbHtml(items)}
   ${reco}
   ${adSlot("hellchosun-below")}
   ${more}
+  ${R.longH1 ? `<h2 class="more-h">${esc(R.longH1)}</h2>` : ""}
   <p class="hl-warn"><b>게임 속 병맛 설정이에요. 현실 투자·건강 조언이 아니며, 따라 하지 마세요.</b> 밈코인 레버리지, 영양제 한 번에 30알, 담금주, 에너지 음료 같은 선택지의 결과는 현실과 반대로 꾸며 놓았어요. 사망 장면은 피 없는 만화식 연출이에요.</p>
   <section class="prose">
     ${INTRO.map((b) => `<h2>${t(b.h)}</h2>${b.p.split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}`).join("")}

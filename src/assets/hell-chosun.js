@@ -228,9 +228,9 @@
     G.mode = "title"; G.lock = true; G.started = false; G.n = 1; G.st = { ...C.START, job: "", house: "" };
     idleCards(""); hud(); $(".hl-floor").textContent = "헬조선 입구"; scr.dataset.ch = "0";
     const cont = S.cp && S.cp.n > 1 ? `<button type="button" class="hl-btn ghost" data-act="cp">이어 하기 · ${chOf(S.cp.n).no}장(${STAGES[S.cp.n - 1].age}세)부터</button>` : "";
-    openOv(`<div class="hl-title"><p class="hl-kicker">SURVIVAL IN HELL-CHOSUN</p><h2 class="hl-logo">헬조선에서<br>살아남기</h2><p class="hl-desc">0세부터 80세까지 40단계. 자산·체력·멘탈·눈치 중 하나라도 바닥나면 끝. 상식대로 고르면… 아마 죽는다.</p>
+    openOv(`<div class="hl-title"><ul class="hl-rules"><li>0세부터 80세까지 40단계</li><li>자산·체력·멘탈·눈치 중 하나라도 바닥나면 끝</li><li>상식대로 고르면 아마 죽어요</li></ul>
 <div class="hl-btns"><button type="button" class="hl-btn" data-act="life" data-focus>${S.lives ? "환생하기 · 0세부터" : "응애, 태어나기"}</button>${cont}<button type="button" class="hl-btn ghost" data-act="book">사망 도감 ${gotN()}/${TOTAL} · 엔딩 ${endN()}/4</button></div>
-<p class="hl-note">${esc(legacyLine())}<br>※ 모든 선택지는 게임 속 병맛 설정이에요. 현실 투자·건강 조언이 아니며, 따라 하지 마세요.</p></div>`, "title");
+<p class="hl-note">${esc(legacyLine())}<br>게임 속 설정이에요. 투자·건강 조언이 아니에요.</p></div>`, "title");
   }
   function deathCard(d, no, first) {
     const q = C.QUIPS[Math.floor(Math.random() * C.QUIPS.length)];

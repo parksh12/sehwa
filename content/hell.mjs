@@ -87,6 +87,7 @@ ${crumbHtml(items)}
   ${reco}
   ${adSlot("hell-below")}
   ${more}
+  ${R.longH1 ? `<h2 class="more-h">${esc(R.longH1)}</h2>` : ""}
   <p class="hl-warn"><b>현실에서 따라 하지 마세요.</b> 핫소스 들이키기, 자판기 흔들기, 냉탕 다이빙 같은 선택지는 모두 게임 속 병맛 설정이에요. 사망 장면은 피 없는 만화식 연출이에요.</p>
   <section class="prose">
     ${INTRO.map((b) => `<h2>${t(b.h)}</h2>${b.p.split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}`).join("")}

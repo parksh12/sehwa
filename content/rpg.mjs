@@ -58,6 +58,7 @@ ${crumbHtml(items)}
   ${reco}
   ${adSlot("rpg-below")}
   ${more}
+  ${R.longH1 ? `<h2 class="more-h">${esc(R.longH1)}</h2>` : ""}
   <section class="prose">
     ${INTRO.map((b) => `<h2>${t(b.h)}</h2>${b.p.split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}`).join("")}
     <h2>조작법</h2>

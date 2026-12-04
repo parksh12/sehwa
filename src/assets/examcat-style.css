@@ -68,3 +68,22 @@
 .sm-share .fname-ext{background:#f2f1ec;color:#141414;border-color:#141414}
 .sm-warn{font-size:14px;color:var(--ink-2);margin:10px 0 0}
 @media (prefers-reduced-motion:reduce){.sm-toast.go{animation:none}}
+/* P2-84 미니멀: 바깥 상자·두꺼운 먹선·하드 그림자 없음. 게임 그림(캔버스) 안 색은 그대로 */
+.sm-box{padding:0;background:none;border:0}
+[data-theme="dark"] .sm-box{background:none}
+.sm-screen{border:1px solid var(--line);border-radius:12px}
+.sm-ov{background:#fff}
+.sm-art{border:0;border-radius:10px}
+.sm-card{border:1px solid #e4e3de;border-radius:12px}
+.sm-rules{list-style:none;padding:0;margin:12px auto 4px;max-width:340px;text-align:left;font-size:15px;line-height:1.55;color:#3d3d3d}
+.sm-rules li{margin:0;padding:3px 0 3px 14px;position:relative}
+.sm-rules li::before{content:"";position:absolute;left:2px;top:.85em;width:4px;height:4px;border-radius:50%;background:#8a8a85}
+.sm-btn{border:1px solid #141414;border-radius:10px;background:#141414;color:#fff!important;font-size:16px;font-weight:800;box-shadow:none}
+.sm-btn.ghost{background:#fff;color:#141414!important;border-color:#8a8a85;font-size:15px}
+.sm-btn:active{transform:none;box-shadow:none}
+.sm-hold{border:0;box-shadow:none}
+.sm-hold.on{transform:none;box-shadow:none}
+.sm-ib{border:1px solid #6b6b6b}
+.sm-share img{border:1px solid #e4e3de}
+.sm-share .fname-in{border:1px solid #8a8a85}
+.sm-big b{font-family:inherit;font-weight:900;font-size:40px}

@@ -670,9 +670,9 @@
     t.hidden = false;
     t.className = "rpg-title";
     const can = hasSave(), g = can ? load() : null;
-    t.innerHTML = `<div class="rpg-logo"><small>펭귄 RPG</small><h2>뽀득이와 오색 연</h2><p>찢어진 오색 연의 실 네 가닥을 찾아 떠나는 약 1시간짜리 모험</p></div>
+    t.innerHTML = `<div class="rpg-logo"><h2>뽀득이와 오색 연</h2></div>
     <div class="rpg-tbtn">${can ? `<button type="button" class="btn" data-a="cont">이어 하기<small>${g ? esc(D.MAPS[g.map].name) + " · Lv" + g.party[0].lv + " · " + fmtTime(g.ms) : ""}</small></button>` : ""}<button type="button" class="btn ${can ? "ghost" : ""}" data-a="new">처음부터</button></div>
-    <p class="rpg-tnote">진행은 이 브라우저에만 자동 저장돼요(서버 전송 없음). <button type="button" class="rpg-snd" data-a="snd" aria-pressed="${opt.sound}">소리 ${opt.sound ? "켬" : "끔"}</button></p>`;
+    <p class="rpg-tnote">이 브라우저에 자동 저장 <button type="button" class="rpg-snd" data-a="snd" aria-pressed="${opt.sound}">소리 ${opt.sound ? "켬" : "끔"}</button></p>`;
     t.querySelectorAll(".rpg-tbtn button").forEach((b) => b.addEventListener("click", () => start(b.dataset.a)));
     const sb = t.querySelector(".rpg-snd");
     sb.addEventListener("click", () => { opt.sound = !opt.sound; try { localStorage.setItem(OPT_KEY, JSON.stringify(opt)); } catch (e) {} sb.textContent = `소리 ${opt.sound ? "켬" : "끔"}`; sb.setAttribute("aria-pressed", opt.sound); beep("ok"); });

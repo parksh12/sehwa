@@ -103,6 +103,7 @@ ${crumbHtml(items)}
   ${reco}
   ${adSlot("examcat-below")}
   ${more}
+  ${R.longH1 ? `<h2 class="more-h">${esc(R.longH1)}</h2>` : ""}
   <p class="sm-warn"><b>풍자 게임이에요.</b> 게임 속 도구와 감시 장치는 모두 지어낸 것이에요. 실제 시험에서 부정행위는 시험 무효·응시 제한으로 이어질 수 있어요.</p>
   <section class="prose">
     ${INTRO.map((b) => `<h2>${t(b.h)}</h2>${b.p.split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}`).join("")}

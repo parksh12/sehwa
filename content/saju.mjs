@@ -218,6 +218,7 @@ ${crumbHtml(items)}
   ${h.reco || ""}
   ${adSlot("saju-below")}
   ${more}
+  ${P.longH1 ? `<h2 class="more-h">${esc(P.longH1)}</h2>` : ""}
   <p class="legal sj-top-note">이 결과는 전통 명리학의 계산 규칙에 따라 자동으로 만든 재미·참고용 콘텐츠입니다. 과학적으로 검증된 예측이 아니며, 같은 생년월일시라도 해석 방식에 따라 결과가 달라질 수 있습니다.</p>
   <section class="prose">
     <h2>사주 보는 법</h2>

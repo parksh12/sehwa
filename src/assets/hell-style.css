@@ -142,3 +142,21 @@
 .hc-ends li.got{border-color:#3ff0ff;color:#fff}
 .hc-ends li b{display:block;font-size:13px}.hc-ends small{color:inherit;opacity:.85}
 @media (max-width:420px){.hc-st{padding:2px 4px}.hc-st b{font-size:12px}.hc-st small{font-size:10px}}
+/* P2-84 미니멀: 화면 안 제목 반복 삭제(규칙 3줄), 두꺼운 흰 테·하드 그림자 → 얇은 선. 도트 그림·HUD 색은 그대로 */
+.hl-screen{border:1px solid var(--line)}
+.hl-rules{list-style:none;margin:0 auto 4px;padding:0;max-width:320px;text-align:left;font-size:15px;line-height:1.5}
+.hl-rules li{padding:3px 0 3px 14px;position:relative}
+.hl-rules li::before{content:"";position:absolute;left:2px;top:.8em;width:4px;height:4px;border-radius:50%;background:#ffc21a}
+.hl-btn{border:1px solid rgba(255,255,255,.7);box-shadow:none;text-shadow:none}
+.hl-btn:active{transform:none;box-shadow:none}
+.hl-card{border:1px solid rgba(255,255,255,.7);box-shadow:none}
+.hl-ib,.hl-x{border:1px solid rgba(255,255,255,.7)}
+.hl-floor{border:1px solid #fff}
+.hl-fcard{border:1px solid var(--fc)}
+.hl-dthumb{border:1px solid #ffc21a}
+.hl-share img{border:1px solid #fff}
+.hl-dc2,.hc-ends li{border:1px solid #5a3a3e}
+.hc-st{border:1px solid rgba(255,255,255,.25)}
+.hc-pop{border:1px solid #000;box-shadow:none}
+.hell-page .hl-warn{background:none;border:1px solid var(--line)}
+.hell-box{padding:0;background:none;border:0}

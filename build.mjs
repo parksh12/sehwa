@@ -8,7 +8,8 @@ import cfg from "./config.mjs";
 const BUILD_V = Date.now().toString(36); // 자원 주소 버전(배포마다 바뀜) → 캐시된 옛 CSS·JS가 새 HTML과 섞이지 않음
 import questions from "./content/questions.mjs";
 import { renderDay, kstDate } from "./src/assets/daily.mjs";
-import { EXAMCAT_PAGE } from "./content/examcat.mjs"; // P2-74 게임 이름은 src/assets/examcat-data.js NAME 한 곳
+import { EXAMCAT_PAGE } from "./content/examcat.mjs";
+import { HELL_PAGE } from "./content/hell.mjs"; import { HC_PAGE } from "./content/hell-chosun.mjs"; import { RPG_PAGE } from "./content/rpg.mjs"; import { SAJU_PAGE } from "./content/saju.mjs"; // P2-84 짧은 이름을 페이지 머리에도 맞추려고 // P2-74 게임 이름은 src/assets/examcat-data.js NAME 한 곳
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(ROOT, "dist");
@@ -194,14 +195,14 @@ const LIFE_SLUG = { adventure: "adventurer", love: "warm-heart", stable: "steady
 // 기존 콘텐츠(CATS: me·love·luck·story·arcade)는 주소를 그대로 두고 「펭귄 오락실」(/play/)로 묶습니다.
 const PLAY = { name: "펭귄 오락실", tagline: "RPG·생존 게임·순발력 게임, 잠깐 쉬어 가는 한 판", path: "/play/", desc: "잠깐 쉬어 갈 때 하는 게임을 모았어요. 한 판이 짧은 반응속도 게임부터 약 1시간짜리 펭귄 RPG까지 있어요." }; // P2-49 게임만
 const UCATS = {
-  pdf: { name: "서류 낼 때", h1: "서류 낼 때 쓰는 툴", seo: "서류 낼 때 쓰는 툴 — PDF 합치기·나누기, JPG PDF 변환, HWP·DOCX 문서 열기, 분할 인쇄", desc: "지원서나 증빙 서류를 PDF 한 파일로 합치거나, 필요한 쪽만 떼어 낼 때 쓰는 툴이에요. HWP·DOCX 문서를 프로그램 없이 열어 PDF로 저장할 수도 있어요. 큰 도면은 A4 여러 장에 나눠 인쇄하면 되고요." }, // P2-64 desc, P2-64d HWP // P2-78 상황별 묶음 ① 「서류 낼 때」(주소 /pdf/ 그대로, 분할 인쇄 합류)
-  image: { name: "사진 올릴 때", h1: "사진 올릴 때 쓰는 툴", seo: "사진 올릴 때 쓰는 툴 — 이미지 용량 줄이기, HEIC JPG 변환, 배경 지우기, 사진 이어붙이기, QR코드", desc: "업로드 용량 제한에 걸린 사진을 줄이거나, 아이폰 HEIC 사진을 JPG로 바꿀 때 쓰는 툴이에요. 증명사진 배경 지우기, 캡처 이어 붙이기, QR코드 만들기도 여기 있어요." }, // P2-46 desc, P2-47 HEIC, P2-48 QR // P2-78 묶음 ② 「사진 올릴 때」(주소 /image/ 그대로)
-  text: { name: "글 쓸 때", h1: "글 쓸 때 쓰는 툴", seo: "글 쓸 때 쓰는 툴 — 글자수 세기, 줄바꿈 제거, 읽기·발표 시간, 이모지·특수문자, 인스타 폰트", desc: "보고서나 자기소개서 글자수를 셀 때 쓰는 툴이에요. PDF에서 복사해 줄바꿈이 엉망인 글을 정리하거나, 발표 원고가 몇 분짜리인지 잴 수도 있어요. 입력한 글은 브라우저 안에서만 계산해요." }, // P2-57 desc // P2-78 묶음 ③ 「글 쓸 때」(주소 /text/ 그대로)
-  calc: { name: "월급·퇴사 계산", h1: "월급·퇴사 계산 툴", seo: "월급·퇴사 계산 툴 — 연봉 실수령액, 주휴수당, 퇴직금, 실업급여 계산기", desc: "월급이 실제로 얼마 들어오는지, 그만두면 퇴직금과 실업급여가 얼마인지 계산해요. 파트타임이면 주휴수당도 넣어 볼 수 있어요. 결과는 기준일의 공개 요율로 낸 참고용 추정치예요." }, // P2-45 desc // P2-78 묶음 ④ 「월급·퇴사 계산」(주소 /calc/ 그대로, 기준일·참고용)
-  time: { name: "날짜·시간", h1: "날짜·시간 툴", seo: "날짜·시간 툴 — 디데이 계산기, 만 나이 계산기, 타이머, 스톱워치", desc: "마감까지 며칠 남았는지, 공고 기준일에 만 몇 살인지 바로 세 줘요. 회의나 발표 때 쓰는 타이머와 스톱워치도 있어요." }, // P2-78 묶음 ⑤ 「날짜·시간」(주소 /time/ 그대로, 디데이·만 나이 합류. 추가 G로 평수·아파트 지도는 내 집 마련으로)
+  pdf: { name: "서류 작업", h1: "서류 작업", seo: "서류 작업 툴 — PDF 합치기·나누기, JPG PDF 변환, HWP·DOCX 문서 열기, 분할 인쇄", desc: "지원서나 증빙 서류를 PDF 한 파일로 합치거나, 필요한 쪽만 떼어 낼 때 쓰는 툴이에요. HWP·DOCX 문서를 프로그램 없이 열어 PDF로 저장할 수도 있어요. 큰 도면은 A4 여러 장에 나눠 인쇄하면 되고요." }, // P2-64 desc, P2-64d HWP // P2-78 상황별 묶음 ① 「서류 낼 때」(주소 /pdf/ 그대로, 분할 인쇄 합류) // P2-84 대표님: 묶음 이름 변경(주소 그대로)
+  image: { name: "이미지 작업", h1: "이미지 작업", seo: "이미지 작업 툴 — 이미지 용량 줄이기, HEIC JPG 변환, 배경 지우기, 사진 이어붙이기, QR코드", desc: "업로드 용량 제한에 걸린 사진을 줄이거나, 아이폰 HEIC 사진을 JPG로 바꿀 때 쓰는 툴이에요. 증명사진 배경 지우기, 캡처 이어 붙이기, QR코드 만들기도 여기 있어요." }, // P2-46 desc, P2-47 HEIC, P2-48 QR // P2-78 묶음 ② 「사진 올릴 때」(주소 /image/ 그대로) // P2-84 대표님: 묶음 이름 변경(주소 그대로)
+  text: { name: "글쓰기", h1: "글쓰기", seo: "글쓰기 툴 — 글자수 세기, 줄바꿈 제거, 읽기·발표 시간, 이모지·특수문자, 인스타 폰트", desc: "보고서나 자기소개서 글자수를 셀 때 쓰는 툴이에요. PDF에서 복사해 줄바꿈이 엉망인 글을 정리하거나, 발표 원고가 몇 분짜리인지 잴 수도 있어요. 입력한 글은 브라우저 안에서만 계산해요." }, // P2-57 desc // P2-78 묶음 ③ 「글 쓸 때」(주소 /text/ 그대로) // P2-84 대표님: 묶음 이름 변경(주소 그대로)
+  calc: { name: "계산기", h1: "계산기", seo: "월급·퇴사 계산기 — 연봉 실수령액, 주휴수당, 퇴직금, 실업급여 계산기", desc: "월급이 실제로 얼마 들어오는지, 그만두면 퇴직금과 실업급여가 얼마인지 계산해요. 파트타임이면 주휴수당도 넣어 볼 수 있어요. 결과는 기준일의 공개 요율로 낸 참고용 추정치예요." }, // P2-45 desc // P2-78 묶음 ④ 「월급·퇴사 계산」(주소 /calc/ 그대로, 기준일·참고용) // P2-84 대표님: 묶음 이름 변경(주소 그대로)
+  time: { name: "날짜·시간", h1: "날짜·시간", seo: "날짜·시간 툴 — 디데이 계산기, 만 나이 계산기, 타이머, 스톱워치", desc: "마감까지 며칠 남았는지, 공고 기준일에 만 몇 살인지 바로 세 줘요. 회의나 발표 때 쓰는 타이머와 스톱워치도 있어요." }, // P2-78 묶음 ⑤ 「날짜·시간」(주소 /time/ 그대로, 디데이·만 나이 합류. 추가 G로 평수·아파트 지도는 내 집 마련으로) // P2-84 대표님: 묶음 이름 변경(주소 그대로)
   fun: { name: "운세·재미", seo: "운세·재미 — 무료 타로·무료 사주·띠별 운세·성격 테스트·사다리타기", desc: "재미로 보는 운세와 16유형 성격 테스트, 내기를 정하는 사다리타기를 모았어요. 띠별 운세는 매일 자정에 바뀌고, 사주와 타로는 무료예요." }, // P2-49 옛 오락실 운세·테스트·사다리 // P2-58 타로
   invest: { name: "투자", seo: "투자 툴 — 손절·익절·포지션 계산기, 복리 계산기·배당 계산기, RSI 백테스트, 해외주식 양도세 계산기, 적립식 백테스트, 물타기 계산기, SOXL·TQQQ·KORU 주가 예측", desc: "주식 투자에서 자주 하는 계산을 모았어요. 손절가를 정하면 몇 주까지 사도 되는지, 물타기하면 평단이 얼마가 되는지 바로 나와요. 월 배당 100만 원을 받으려면 얼마가 필요한지도 계산해요. SOXL·TQQQ·KORU를 매달 샀다면, RSI 30에 사고 70에 팔았다면 어땠을지는 실제 과거 가격으로 돌려 볼 수 있어요. 투자 권유가 아니에요." }, // P2-50 새 툴 카테고리(앞으로 주식투자 툴을 여기에 모음) // P2-51 seo·desc에 물타기 계산기 // P2-52 적립식 백테스트 // P2-53 해외주식 양도세 // P2-54 RSI 백테스트 // P2-55 복리·배당 계산기 // P2-56 손절·익절·포지션 계산기
-  house: { name: "내 집 마련", h1: "내 집 마련 툴", seo: "내 집 마련 툴 — 평수 계산기(㎡↔평), 역세권 아파트 지도 20평대 실거래 가격대별", desc: "국토교통부 실거래가로 역세권 20평대(전용 40~60㎡) 아파트를 가격대별로 지도에서 보는 툴이에요. 첫 집을 알아볼 때 어느 동네가 얼마쯤인지 감 잡는 용도로 쓰세요. ㎡를 평으로 바꾸는 평수 계산기도 있어요. 투자 권유가 아니에요." }, // P2-63b 새 서랍(홈에서는 툴 서랍 맨 뒤, 오락실 앞) // P2-78 추가 G 묶음 ⑥ 「내 집 마련」(주소 /house/ 그대로, 평수 계산기·아파트 지도)
+  house: { name: "부동산", h1: "부동산", seo: "부동산 툴 — 평수 계산기(㎡↔평), 역세권 아파트 지도 20평대 실거래 가격대별", desc: "국토교통부 실거래가로 역세권 20평대(전용 40~60㎡) 아파트를 가격대별로 지도에서 보는 툴이에요. 첫 집을 알아볼 때 어느 동네가 얼마쯤인지 감 잡는 용도로 쓰세요. ㎡를 평으로 바꾸는 평수 계산기도 있어요. 투자 권유가 아니에요." }, // P2-63b 새 서랍(홈에서는 툴 서랍 맨 뒤, 오락실 앞) // P2-78 추가 G 묶음 ⑥ 「내 집 마련」(주소 /house/ 그대로, 평수 계산기·아파트 지도) // P2-84 대표님: 묶음 이름 변경(주소 그대로)
 };
 // P2-77 메뉴: 본 사이트는 툴 분류만(+ 가이드), 오락실은 게임·운세·투자만
 const MAIN_CATS = Object.keys(UCATS).filter((k) => !isPlayPath(`/${k}/`) && !UCATS[k].sub); // P2-78 상황별 5묶음 pdf·image·text·calc·time (house는 time 안의 주제 쪽)
@@ -211,7 +212,7 @@ const PLAY_NAV = [["게임", PLAY.path], ...PLAY_CATS.map((k) => [UCATS[k].name,
 const PLAY_HOME = SPLIT ? "/" : PLAY.path; // 오락실 첫 화면(분리 전에는 /play/)
 const TOOLS_HOME = SPLIT ? cfg.siteUrl + "/" : "/"; // 오락실에서 펭귄 툴즈로
 const GO_PLAY = SPLIT ? "/go-play/" : PLAY.path; // 본 사이트 → 오락실 바로가기(분리 후에는 기기 기록을 옮겨 주는 이동 쪽을 거침)
-// P2-77b 대표님 지시 「오락실 버튼이 눈에 안 띔」: 본 사이트에서 오락실로 가는 길은 ① 머리글 알약 1개(모든 쪽) ② 홈 배너 카드 1개, 이 두 곳만.
+// P2-77b 대표님 지시 「오락실 버튼이 눈에 안 띔」: 본 사이트에서 오락실로 가는 길은 ① 머리글 알약 1개(모든 쪽) ② 홈 운세 카드 줄 1개(P2-84부터 히어로 검색창 위), 이 두 곳만.
 // 개별 게임 목록·추천은 본 사이트에 다시 넣지 않음(툴 위주 주제성). 빌드 점검이 이 두 곳 밖의 오락 링크를 경고로 잡음
 // P2-83 알약 아이콘: 이모지 대신 선 아이콘(SVG, 선 2px, currentColor). ↗도 같은 굵기 SVG
 const LINE_SVG = (d, cls, size) => `<svg class="${cls}" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`.replace(/<path /g, '<path vector-effect="non-scaling-stroke" ').replace(/<rect /g, '<rect vector-effect="non-scaling-stroke" ');
@@ -221,8 +222,9 @@ const ICO_OUT = LINE_SVG('<path d="M8 16L16 8M9.5 8H16v6.5"/>', "np-out", 14); /
 const NAV_PLAY = `<a class="nav-play" href="${u(GO_PLAY)}" data-play-link="nav">${ICO_PAD}<span class="np-t"><span class="np-full">펭귄 </span>오락실</span>${ICO_OUT}<span class="sr"> (게임·운세 사이트로 이동)</span></a>`;
 const NAV_TOOLS = `<a class="nav-play nav-tools" href="${TOOLS_HOME}" data-tools-link="nav">${ICO_BOX}<span class="np-t"><span class="np-full">펭귄 </span>툴즈</span>${ICO_OUT}<span class="sr"> (PDF·사진·계산 툴 사이트로 이동)</span></a>`; // P2-78 추가 I
 const PLAY_BANNER_ICONS = ["today", "saju", "tarot"]; // P2-78 추가 F(대표님): 운세 전용 배너 — 오늘의 띠별 운세·무료 사주팔자·무료 타로 3개만(각각 play 쪽 링크). 게임·투자는 배너에서 뺌
-const PB_NAME = { today: "띠별 운세" }; // P2-83 대표님: 홈 운세 카드 이름은 한 줄에 들어가게 짧게(툴 제목·오락실 쪽 제목은 그대로)
-const PLAY_BANNER = () => `<section class="arcade play-banner pb-luck" aria-labelledby="pb-h" data-play-link="banner"><div class="pb-text"><h2 class="arc-h" id="pb-h">오늘의 운세·사주·타로</h2></div><ul class="pb-icons pb-cards">${PLAY_BANNER_ICONS.map((id) => { const x = toolById[id]; return `<li class="t-${x.cat}"><a href="${u(x.path)}"><span class="pb-art" aria-hidden="true">${ART[id]}</span><b>${esc(PB_NAME[id] || x.title)}</b><span class="sr"> (${esc(cfg.playName)}로 이동)</span></a></li>`; }).join("")}</ul><a class="btn pb-go" href="${u(toolById.today.path)}">오늘 운세 보기 ${ICO_OUT}</a></section>`; // P2-77b 배너 자리 → P2-78 추가 F 운세 전용(링크 4개: 카드 3 + 버튼 1)
+// P2-84 대표님 제안·COO 승인(12/5): 하단 운세 띠(제목·설명·「오늘 운세 보기」 버튼·상자) 삭제 → 카드 3장(그림 + 짧은 이름)만 히어로 오른쪽 검색창 위로.
+// 오락실 링크는 같은 주소·data-play-link="banner"·sr 「(펭귄 오락실로 이동)」 그대로. 홈의 오락실 링크 예외 자리는 머리글 알약 + 이 카드 줄(링크 3개)
+const PLAY_BANNER = () => `<ul class="luck3" aria-label="운세" data-play-link="banner">${PLAY_BANNER_ICONS.map((id) => { const x = toolById[id]; return `<li><a href="${u(x.path)}"><span class="l3-art" aria-hidden="true">${ART[id]}</span><b>${esc(x.title)}</b><span class="sr"> (${esc(cfg.playName)}로 이동)</span></a></li>`; }).join("")}</ul>`;
 // seo: <title> 앞부분(검색어 그대로) / also: 다른 카테고리 페이지에도 함께 노출 / beta: 베타 표시 / kw: 홈 검색용 동의어
 const UTILS = [
   { id: "pdfmerge", cat: "pdf", path: "/pdf/merge/", title: "PDF 합치기", seo: "PDF 합치기 — 무료", h1: "PDF 합치기 — 여러 PDF를 순서대로 한 파일로", desc: "PDF 여러 개를 원하는 순서로 한 파일에 합쳐요. 파일은 서버로 전송하지 않고 브라우저 안에서 처리합니다.", hook: "PDF 여러 개를 순서 정해서 한 파일로.", meta: "PDF 30개까지", kw: "pdf 병합 합치기 묶기 merge 하나로" },
@@ -299,6 +301,30 @@ const NEXT = {
 };
 const utilById = Object.fromEntries(UTILS.map((x) => [x.id, x]));
 const anyById = { ...toolById, ...utilById };
+// ---------- P2-84 대표님: 툴·게임 이름은 짧게 ----------
+// 화면 이름(title)과 상세 h1은 짧은 이름. 검색어가 든 긴 제목은 <title>(seo)·meta·「자세히 보기」 첫 제목(longH1)에 남기고, 옛 이름은 검색 색인 kw에 넣음
+const SHORT_NAME = {
+  pdfmerge: "PDF 합치기", pdfsplit: "PDF 나누기", img2pdf: "JPG→PDF", pdf2img: "PDF→JPG", docx2pdf: "DOCX 뷰어", hwpview: "HWP 뷰어",
+  splitprint: "분할 인쇄", imgcompress: "이미지 압축", removebg: "배경 지우기", imgmerge: "사진 이어붙이기", heic: "HEIC→JPG", qr: "QR코드",
+  charcount: "글자수 세기", linebreak: "줄바꿈 정리", readtime: "읽기 시간", emoji: "특수문자", instafont: "인스타 폰트",
+  salary: "연봉 실수령액", juhyu: "주휴수당", severance: "퇴직금", unemp: "실업급여", timer: "타이머", stopwatch: "스톱워치", age: "만 나이", dday: "디데이",
+  pyeong: "평수 계산", aptmap: "역세권 아파트 지도",
+  stockquiz: "주가 예측", dca: "적립식 백테스트", avgdown: "물타기", ostax: "해외주식 양도세", compound: "복리·배당", rsibt: "RSI 백테스트", possize: "포지션 계산",
+  rpg: "펭귄 RPG", hellchosun: "헬조선", hell: "지옥 31", life: "Life Game", examcat: "커닝냥이", stack: "블록 쌓기", reaction: "반응속도", mines: "지뢰찾기",
+  today: "띠별 운세", tarot: "타로", saju: "사주", personality: "성격 유형", birthday: "생일 운세", namematch: "이름 궁합", draw: "사다리·돌림판",
+};
+const PAGE_OBJ = { examcat: EXAMCAT_PAGE, hell: HELL_PAGE, hellchosun: HC_PAGE, rpg: RPG_PAGE, saju: SAJU_PAGE };
+for (const x of [...TOOLS, ...UTILS]) {
+  const n = SHORT_NAME[x.id];
+  if (!n) throw new Error(`P2-84 짧은 이름 없음: ${x.id}`);
+  const longH1 = x.h1 || x.title;
+  x.seo = x.seo || longH1; // 옛 h1(검색어가 든 긴 제목)을 <title>로
+  x.kw = [...new Set([x.title, longH1.split(" — ")[0], ...(x.kw || "").split(" ")].filter(Boolean))].join(" "); // 옛 이름으로 찾아도 나오게
+  x.longH1 = longH1;
+  x.title = n; x.h1 = n;
+  const P = PAGE_OBJ[x.id];
+  if (P) { P.longH1 = P.h1; P.title = n; P.h1 = n; }
+}
 const TOOL_RANK = [...UTIL_RANK, ...FUN_RANK]; // P2-49 툴 전체(실용 + 운세·재미) 노출 순서
 const catName = (k) => (UCATS[k] || CATS[k]).name;
 
@@ -359,8 +385,8 @@ const crumbHtml = (items0, items = withPlay(items0)) =>
 const toolCard = (tool, rank) =>
   `<a class="card c-${tool.cat}" href="${u(tool.path)}">${rank ? `<span class="rank">${rank}</span>` : ""}<span class="card-art">${ART[tool.id]}</span><span class="card-body"><strong>${esc(tool.title)}</strong></span></a>` // P2-83 그림 + 이름만(분류·한 줄 설명·메타 줄 삭제);
 
-const recoHtml = (ids, heading = "이것도 해 보세요") =>
-  `<section class="reco"><h2>${heading}</h2><div class="cards">${ids.map((id) => toolCard(anyById[id])).join("")}</div></section>`;
+// P2-84 큰 카드 → 본 사이트 「이어서 쓰기 좋은 툴」과 같은 짧은 행(recoRows, reco-short). rowHtml이 아래에 있어 함수로 늦게 부름
+const recoHtml = (ids, heading = "이것도 해 보세요") => recoRows(ids, heading, "reco-short");
 
 // ---------- 서랍 시스템 (P2-14): 홈·카테고리·오락실이 같은 부품을 씀 ----------
 // 서랍(drawer) = 흰 바탕 상자 + 카테고리 색 손잡이·머리글. 안에는 툴 행(row: 아이콘 + 이름 + 한 줄 설명)
@@ -396,7 +422,7 @@ const shareBar = (opts = {}) =>
 // ---------- P2-35 기술 SEO: 검색 결과 제목·설명 보정 + 사이트 전체 구조화 데이터 ----------
 // 짧거나 검색어가 빠진 제목·설명만 여기서 보정(원고는 그대로). 주소 기준이라 호출부를 고치지 않아도 됨
 const SEO_DESC = {
-  "/about/": () => `${cfg.siteName} 소개: 직장인을 위한 문서·사진·계산 툴(서류 낼 때·사진 올릴 때·글 쓸 때·월급·퇴사 계산·날짜·시간·내 집 마련)을 어떤 원칙(브라우저 안에서 처리, 한계까지 적는 설명)으로 운영하는지, 운영자 ${cfg.operator} 안내.`,
+  "/about/": () => `${cfg.siteName} 소개: 직장인을 위한 문서·사진·계산 툴(서류 작업·이미지 작업·글쓰기·계산기·날짜·시간·부동산)을 어떤 원칙(브라우저 안에서 처리, 한계까지 적는 설명)으로 운영하는지, 운영자 ${cfg.operator} 안내.`,
   "/privacy/": () => `${cfg.siteName} 개인정보처리방침: 툴에 넣은 파일과 입력값을 서버로 보내지 않는 원칙, Google AdSense 광고 쿠키${cfg.gaId ? "와 Google Analytics 방문 통계" : ""}, 국외 이전, 문의처 안내.`,
   "/terms/": () => `${cfg.siteName} 이용약관: 서비스 내용, 서비스 변경·중단, 이용자의 의무, 저작권, 책임의 제한, 준거법과 분쟁 해결 안내.`,
   "/disclaimer/": () => `${cfg.siteName} 면책고지: 툴 결과물은 원본과 함께 확인해 주세요. 운세·재미 툴의 운세·테스트는 재미로 보는 콘텐츠이며 의학·법률·재정·심리 진단을 대신하지 않아요.`,
@@ -574,6 +600,7 @@ ${crumbHtml(items)}
   ${adSlot("after-reco")}
   ${MORE}
   <section class="prose">
+    <h2>${esc(tool.longH1)}</h2>
     <p>${t(tool.desc)}</p>
     <h2>${esc(tool.title)}, 이렇게 활용해 보세요</h2>
     <p>${t(g.intro)}</p>
@@ -635,7 +662,7 @@ const POP_NAME = { hwpview: "한글 파일 열기", salary: "연봉 실수령액
 const HOME_H1 = "PDF 합치기부터 연봉 계산까지 설치 없이 브라우저에서 바로 끝내는 툴"; // P2-83 대표님 3줄 제목(COO 문안)
 const HOME_H1_LINES = ["PDF 합치기부터 연봉 계산까지", "설치 없이 브라우저에서", "바로 끝내는 툴"]; // 줄마다 안 꺾이게(.h1-line nowrap)
 const HOME_SUB = cfg.tagline; // 「직장인을 위한 문서·사진·계산 툴 모음」
-const HOME_DESC = `${cfg.tagline}. 서류 낼 때(PDF 합치기·나누기, JPG PDF 변환, HWP·DOCX 문서 열기), 사진 올릴 때(용량 줄이기, HEIC JPG 변환, 배경 지우기), 글 쓸 때(글자수 세기), 월급·퇴사 계산(연봉 실수령액·퇴직금·실업급여), 날짜·시간, 내 집 마련(평수 계산)까지 설치·가입 없이 브라우저에서 바로 써 보세요.`;
+const HOME_DESC = `${cfg.tagline}. 서류 작업(PDF 합치기·나누기, JPG PDF 변환, HWP·DOCX 문서 열기), 이미지 작업(용량 줄이기, HEIC JPG 변환, 배경 지우기), 글쓰기(글자수 세기), 계산기(연봉 실수령액·퇴직금·실업급여), 날짜·시간, 부동산(평수 계산)까지 설치·가입 없이 브라우저에서 바로 써 보세요.`;
 const HOME_CAT_ORDER = ["pdf", "image", "text", "calc", "time", "house"]; // P2-78 추가 G 6묶음(⑥ 내 집 마련) // P2-78 상황별 5묶음 순서: 서류 낼 때 → 사진 올릴 때 → 글 쓸 때 → 월급·퇴사 계산 → 날짜·시간·생활 (P2-77 6분류 → 5묶음, 주소 그대로)
 const searchForm = (ph, label) => `<form class="search" role="search" action="${u("/")}">
     <label for="tool-q">${label}</label>
@@ -654,7 +681,7 @@ const tcatHtml = (k, tools, o = {}) => { const name = o.name || UCATS[k].name, h
     <h1 class="h1-3">${HOME_H1_LINES.map((x) => `<span class="h1-line">${esc(x)}</span>`).join("<br>")}</h1>
     <p class="lead">가입 없이 쓰고, 파일은 서버로 보내지 않아요.</p>
   </div>
-  ${searchForm("", "어떤 툴을 찾으세요?")}
+  <div class="hero-side">${PLAY_BANNER()}${searchForm("", "어떤 툴을 찾으세요?")}</div>
 </section>
 <script type="application/json" id="tool-index">${JSON.stringify(SEARCH_INDEX).replace(/</g, String.fromCharCode(92) + "u003c")}</script>
 
@@ -662,9 +689,8 @@ const tcatHtml = (k, tools, o = {}) => { const name = o.name || UCATS[k].name, h
   <h2 id="ta-h" class="sr">상황별 툴</h2>
   <div class="tgrid">${cats.map((k) => tcatHtml(k, utilsIn(k))).join("")}</div>
 </section>
-${PLAY_BANNER()}
 ${adSlotFixed("home")}
-${MORE}<section class="prose home-about-text"><h2>${esc(cfg.siteName)}는 이런 곳이에요</h2>${fill(pages.home.intro).split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}<p>자주 여는 툴은 툴 화면에서 제목 옆 ☆를 눌러 두세요. 다음에 오면 검색창 아래에 바로 떠요. 결과가 이상하거나 이런 툴이 있었으면 싶을 때는 <a href="${u("/contact/")}">문의</a>로 메일 주시면 돼요. 고친 내용은 <a href="${u("/updates/")}">업데이트 기록</a>에 남겨요.</p></section>`; // P2-83 툴 이름 아래 설명 줄을 빼서 줄어든 본문은 소개 글을 「자세히 보기」로 접어 둠(색인 1,000자)
+${MORE}<section class="prose home-about-text"><h2>${esc(cfg.siteName)}는 이런 곳이에요</h2>${fill(pages.home.intro).split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}<p>자주 여는 툴은 툴 화면에서 제목 옆 ☆를 눌러 두세요. 다음에 오면 검색창 아래에 바로 떠요. 결과가 이상하거나 이런 툴이 있었으면 싶을 때는 <a href="${u("/contact/")}">문의</a>로 메일 주시면 돼요. 고친 내용은 <a href="${u("/updates/")}">업데이트 기록</a>에 남겨요.</p><h2>툴마다 하는 일</h2><ul>${MAIN_UTILS.map((x) => `<li><a href="${u(x.path)}">${esc(x.title)}</a>: ${esc(x.hook)}</li>`).join("")}</ul></section>`; // P2-83 툴 이름 아래 설명 줄을 빼서 줄어든 본문은 소개 글을 「자세히 보기」로 접어 둠(색인 1,000자)
   write("/", layout({ title: `${cfg.siteName} — ${HOME_H1}`, fullTitle: true, wide: true, scripts: ["home.js"], desc: HOME_DESC, path: "/", body }));
 }
 
@@ -700,7 +726,7 @@ const playHomeHtml = () => {
   <h2 id="toolbox-h" class="sr">모두 보기</h2>
   <div class="cabinet">${cabs.map((c) => `<div class="cab cab-big" id="cab-${c.k}">${drawerHtml({ tone: c.k, name: c.name, href: c.href, tools: c.tools, tag: "h3" })}</div>`).join("")}</div>
 </section>
-${MORE}<section class="prose home-about-text"><h2>${esc(cfg.playName)}은 이런 곳이에요</h2>${PLAY_ABOUT.map((p) => `<p>${esc(p)}</p>`).join("")}<h2>한 판 길이로 고르기</h2><ul>${Object.entries(PLAY_TIME).map(([id, tm]) => `<li><a href="${u(toolById[id].path)}">${esc(toolById[id].title)}</a>: ${esc(tm)}</li>`).join("")}</ul><p>점심시간에는 ${esc(toolById.examcat.title)}처럼 짧은 게임이 맞고, 퇴근 뒤에 길게 하고 싶으면 펭귄 RPG를 골라 보세요.</p></section>
+${MORE}<section class="prose home-about-text"><h2>${esc(cfg.playName)}은 이런 곳이에요</h2>${PLAY_ABOUT.map((p) => `<p>${esc(p)}</p>`).join("")}<h2>하나씩 보면</h2><ul>${PLAY_ITEMS.map((x) => `<li><a href="${u(x.path)}">${esc(x.title)}</a>: ${esc(x.hook)}</li>`).join("")}</ul><h2>한 판 길이로 고르기</h2><ul>${Object.entries(PLAY_TIME).map(([id, tm]) => `<li><a href="${u(toolById[id].path)}">${esc(toolById[id].title)}</a>: ${esc(tm)}</li>`).join("")}</ul><p>점심시간에는 ${esc(toolById.examcat.title)}처럼 짧은 게임이 맞고, 퇴근 뒤에 길게 하고 싶으면 펭귄 RPG를 골라 보세요.</p></section>
 ${adSlot("play-home")}`;
 };
 
@@ -1017,7 +1043,7 @@ ZODIAC_KEYS.forEach((k, i) => {
     <p class="mn-toast" hidden role="status"></p>
     <div class="mn-scroll" id="mn-scroll"><div class="mn-board" id="mn-board" role="application" tabindex="0" aria-label="지뢰찾기 판"></div></div>
   </div>
-  <p class="hint mn-help"><b>PC</b> 왼쪽 클릭 열기 · 오른쪽 클릭 깃발 · 숫자 클릭 동시 열기 · 키보드 방향키·Enter·F<br><b>휴대폰</b> 탭 열기 · 길게 누르면 깃발 · 「깃발」 모드로 바꾸면 탭이 깃발 · 판이 크면 끌어서 스크롤, −/+로 크기 조절</p>
+  <p class="hint mn-help">PC: 왼쪽 클릭 열기, 오른쪽 클릭 깃발<br>휴대폰: 탭 열기, 길게 누르면 깃발</p>
   <section class="mn-best" aria-labelledby="mn-best-h"><h3 id="mn-best-h">내 최고 기록 <small>이 기기에만 저장</small></h3>
     <table><thead><tr><th scope="col">난이도</th><th scope="col">최고 기록</th><th scope="col">성공 / 판</th></tr></thead><tbody id="mn-best"></tbody></table>
     <button class="mn-reset" type="button" data-act="reset-best">기록 지우기</button>
@@ -1366,6 +1392,7 @@ ${crumbHtml(items)}
   ${adSlotFixed("below-tool")}
   ${MORE}
   <section class="prose">
+    <h2>${esc(tool.longH1)}</h2>
     <p>${t(tool.desc)}</p>
     <p>${t(g.intro)}</p>
     <h2>사용법</h2>
@@ -3227,14 +3254,16 @@ for (const [root, side] of [[DIST, "main"], ...(SPLIT ? [[DIST_PLAY, "play"]] : 
     const n = mainText(html).length;
     if (n < MIN_TEXT) AUDIT.short.push(`${side === "play" ? "play" : ""}${rel} ${n}자`);
     if (side === "main" && SPLIT) {
-      // P2-77b 예외는 두 곳만: 머리글 알약(data-play-link="nav", 쪽마다 정확히 1개) + 홈 배너(data-play-link="banner", 홈에만 1개). 그 밖의 오락실·랜덤채팅·/go-play/ 링크는 0
+      // P2-77b 예외는 두 곳만: 머리글 알약(data-play-link="nav", 쪽마다 정확히 1개) + 홈 운세 카드 줄(data-play-link="banner", 홈에만 1개). 그 밖의 오락실·랜덤채팅·/go-play/ 링크는 0
+      // P2-84 운세 카드 줄은 하단 띠 → 히어로 검색창 위로 옮김(대표님 제안·COO 승인). 링크는 운세 3개만(버튼 삭제)
       const nNav = (html.match(/<a class="nav-play"[^>]*data-play-link="nav"/g) || []).length;
       const nBan = (html.match(/data-play-link="banner"/g) || []).length;
       let rest = html.replace(/<a class="nav-play"[^>]*data-play-link="nav"[^>]*>/, "");
-      if (rel === "/") rest = rest.replace(/<section class="arcade play-banner[^"]*"[\s\S]*?<\/section>/, "");
+      if (rel === "/") rest = rest.replace(/<ul class="luck3"[\s\S]*?<\/ul>/, "");
       const bad = (rest.match(/href="(https:\/\/(play\.penguintools\.kr|www\.random7942\.com)[^"]*|\/go-play\/[^"]*)"/g) || []).length;
-      const banLinks = rel === "/" ? ((html.match(/<section class="arcade play-banner[^]*?<\/section>/) || [""])[0].match(/<a /g) || []).length : 0; // P2-78 추가 F 배너 안 링크는 운세 3 + 버튼 1 = 4개만
-      if (rel === "/" && banLinks !== 4) AUDIT.playLinks.push(`${rel} 배너 링크 ${banLinks}개(4개여야 함)`);
+      const banLinks = rel === "/" ? ((html.match(/<ul class="luck3"[^]*?<\/ul>/) || [""])[0].match(/<a /g) || []).length : 0;
+      if (rel === "/" && banLinks !== 3) AUDIT.playLinks.push(`${rel} 운세 카드 링크 ${banLinks}개(3개여야 함)`);
+      if (rel === "/" && !/<div class="hero-side"><ul class="luck3"/.test(html)) AUDIT.playLinks.push(`${rel} 운세 카드 줄이 히어로 검색창 위에 없음`);
       if (bad || nNav !== 1 || nBan !== (rel === "/" ? 1 : 0)) AUDIT.playLinks.push(`${rel} 기타 ${bad}·머리글 ${nNav}·배너 ${nBan}`);
     }
   }
@@ -3242,7 +3271,7 @@ for (const [root, side] of [[DIST, "main"], ...(SPLIT ? [[DIST_PLAY, "play"]] : 
 if (AUDIT.short.length) warnings.push(`색인 쪽 본문 ${MIN_TEXT}자 미만: ${AUDIT.short.join(", ")}`);
 if (AUDIT.adOnNoindex) warnings.push(`noindex 쪽에 광고 스크립트 ${AUDIT.adOnNoindex}쪽`);
 if (AUDIT.playLinks.length) warnings.push(`본 사이트 색인 쪽에 오락실·랜덤채팅 링크: ${AUDIT.playLinks.join(", ")}`);
-console.log(`✔ P2-77 점검: 색인 ${AUDIT.indexPages}쪽(1,000자 미만 ${AUDIT.short.length}) · noindex ${AUDIT.noindexPages}쪽(광고 스크립트 ${AUDIT.adOnNoindex}) · 본 사이트 오락 링크(머리글 알약·홈 배너 외) 어긋난 쪽 ${AUDIT.playLinks.length}`);
+console.log(`✔ P2-77 점검: 색인 ${AUDIT.indexPages}쪽(1,000자 미만 ${AUDIT.short.length}) · noindex ${AUDIT.noindexPages}쪽(광고 스크립트 ${AUDIT.adOnNoindex}) · 본 사이트 오락 링크(머리글 알약·홈 운세 카드 줄 외) 어긋난 쪽 ${AUDIT.playLinks.length}`);
 if (SPLIT) console.log(`✔ P2-77 분리: 오락실 파일 ${SPLIT_REPORT.moved}개 → dist-play/ (색인 ${playMap.length + 1}쪽, ${cfg.playUrl}) · 본 사이트 이동 쪽 ${SPLIT_REPORT.stubs}개 + /go-play/ · 링크 고친 본 사이트 쪽 ${SPLIT_REPORT.mainRewritten}개`);
 // P2-78 점검: ① 상황별 5묶음 = 허브 1:1 — 본 사이트 툴마다 홈 카드·허브 목록·이동 경로·머리 표시·추천 첫 칸이 같은 묶음 ② 컨셉 문구(홈 h1·부제·title·meta·소개)에 타사 상표·사칭 문구 0
 {

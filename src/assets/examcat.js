@@ -218,8 +218,7 @@
 <p class="sm-story">${br(e.text)}</p><p class="sm-msg">${esc(MSG)}</p>
 <div class="sm-btns"><button type="button" class="sm-btn" data-act="again" data-focus>다시 도전</button><button type="button" class="sm-btn ghost" data-act="share">결과 카드</button></div>
 <div class="sm-rank rank-slot"></div>
-<p class="sm-meta">이 기기 최고 점수: ${num(D.best || 0)}점</p>
-<p class="sm-note">AI 시험 부정행위 논란을 풍자한 가상의 게임이에요. 실존 인물과 무관하며, 실제 시험에서 부정행위는 하지 마세요.</p></div>`, "end");
+<p class="sm-meta">최고 ${num(D.best || 0)}점</p></div>`, "end");
     setArt("end", e);
     const slot = ov.querySelector(".rank-slot");
     if (window.PT_RANK && slot) {
@@ -242,11 +241,10 @@
   function titleScreen() {
     G.mode = "title"; G.paused = false; release();
     openOv(`<div class="sm-card sm-title"><canvas class="sm-art" data-w="360" data-h="200" aria-hidden="true"></canvas>
-<p class="sm-kicker">AI 시험 부정행위 풍자 게임 · 3분</p><h2 class="sm-logo">${esc(NAME)}</h2><p class="sm-subt">${esc(SUB)}</p>
-<ol class="sm-rules"><li><b>꾹 누르면 치팅.</b> 찰칵 → 전송 → 정답 듣기 게이지가 차면 정답 1개.</li><li><b>감독관이 보면 바로 떼기.</b> 보는데 누르고 있으면 즉시 퇴장! 노란 점선·「?」는 곧 돌아본다는 신호.</li><li><b>3분 버티면 끝.</b> 오래 누를수록, 정답이 많을수록 점수가 높아요.</li></ol>
-<div class="sm-btns"><button type="button" class="sm-btn" data-act="start" data-focus>시험 보러 가기</button></div>
-${D.best ? `<p class="sm-meta">이 기기 최고 점수: ${num(D.best)}점</p>` : ""}
-<p class="sm-note">휴대폰은 아래 큰 버튼을, PC는 Space나 마우스를 꾹 · 소리 나요(오른쪽 위에서 끄기) · 실존 인물과 무관한 가상의 이야기예요.</p></div>`, "title");
+<ul class="sm-rules"><li>꾹 누르면 치팅(PC는 Space), 게이지가 차면 정답 1개</li><li>감독관이 보면 바로 떼기 (노란 점선·「?」는 곧 돌아봄)</li><li>3분 버티면 끝</li></ul>
+<div class="sm-btns"><button type="button" class="sm-btn" data-act="start" data-focus>시작</button></div>
+${D.best ? `<p class="sm-meta">최고 ${num(D.best)}점</p>` : ""}
+</div>`, "title");
     setArt("title");
   }
   function pauseGame(why) {

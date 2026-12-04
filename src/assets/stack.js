@@ -113,10 +113,9 @@
   function readyView() {
     const b = num(BEST_KEY), c = num(COMBO_KEY);
     overlay(
-      '<div class="go-title">블록 쌓기</div>' +
-      '<div class="go-sub">화면을 탭하거나 Space를 눌러 블록을 멈추세요.<br>아래 블록과 겹친 만큼만 남아요.</div>' +
-      (b ? `<div class="go-best">이 기기의 최고 기록 <b>${b}층</b>${c ? ` · PERFECT 최고 연속 <b>${c}번</b>` : ""}</div>` : "") +
-      '<button type="button" class="btn big go-btn" data-act="start">시작하기</button>');
+      '<div class="go-sub">탭이나 Space로 블록을 멈춰요.<br>아래 블록과 겹친 만큼만 남아요.</div>' + // P2-84 화면 안 제목 반복 삭제
+      (b ? `<div class="go-best">최고 <b>${b}층</b>${c ? ` · PERFECT 연속 <b>${c}번</b>` : ""}</div>` : "") +
+      '<button type="button" class="btn big go-btn" data-act="start">시작</button>');
     setState("ready");
   }
   function gameOver() {
