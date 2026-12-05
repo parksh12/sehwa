@@ -411,7 +411,8 @@ const drawerHtml = ({ tone, name, href = "", sub = "", tools, ext = [], extra = 
   `<section class="drawer t-${tone}"><header class="drawer-head"><span class="drawer-pull" aria-hidden="true"></span><${tag} class="drawer-name">${href ? `<a href="${u(href)}">${esc(name)}</a>` : esc(name)}</${tag}></header><ul class="rows">${tools.map(rowHtml).join("")}${ext.map(extRowHtml).join("")}</ul>${extra}</section>`;
 // 12/5 대표님: 모든 툴 묶음은 이름 가나다순(한글 먼저, 그다음 영문 ABC)
 const isHan = (t) => /^[가-힣]/.test(t);
-const byKoName = (a, b) => (isHan(a.title) !== isHan(b.title) ? (isHan(a.title) ? -1 : 1) : a.title.localeCompare(b.title, "ko"));
+const koRank = (t) => (/^\d/.test(t) ? 0 : isHan(t) ? 1 : 2); // 12/6 숫자로 시작(2027 신년운세) → 한글 → 영문
+const byKoName = (a, b) => koRank(a.title) - koRank(b.title) || a.title.localeCompare(b.title, "ko");
 const utilsIn = (k) => TOOL_RANK.map((id) => anyById[id]).filter((x) => x.cat === k || (x.also || []).includes(k)).sort(byKoName); // P2-49 운세·재미 포함
 // 세화산업의 다른 서비스(외부 사이트, 새 창). iframe·코드 가져오기 없이 링크만 검
 const FAMILY = { id: "family", name: "랜덤7942", url: "https://www.random7942.com/", hook: "가입 없이 낯선 사람과 아이디어 나누기 · 익명 브레인스토밍" };
