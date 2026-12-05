@@ -54,7 +54,7 @@ async function makeImage() {
     lines(x, t.head, cw - 40, 3).forEach((l, j) => x.fillText(l, cx + 20, cy + 140 + j * 38));
   });
   x.fillStyle = "#141414"; x.font = `44px "${D}"`; x.fillText(NALGI.site, 64, H - 52);
-  x.font = `500 26px ${B}`; x.fillStyle = "#767676"; x.textAlign = "right"; x.fillText("재미로 보는 운세예요 · 띠별 자세한 풀이는 사이트에서", W - 64, H - 58);
+  x.font = `500 26px ${B}`; x.fillStyle = "#767676"; x.textAlign = "right"; x.fillText("띠별 자세한 풀이는 사이트에서", W - 64, H - 58);
   return c;
 }
 // P2-72 파일 이름: 저장 창이 되는 PC는 창에서, 그 밖(휴대폰·사파리·파이어폭스)은 단추 아래 「파일 이름」 칸에서 정함

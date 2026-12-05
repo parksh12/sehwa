@@ -56,7 +56,7 @@
   <div class="letters">${letters.map(esc).join(" ")}</div>
   ${rows.map((r) => `<div>${r.join(" ")}</div>`).join("")}
 </div>
-<p class="hint center">이름 순서를 바꾸면 점수가 달라질 수 있어요. 대화 성향을 참고하는 재미용 결과예요.</p>
+<p class="hint center">이름 순서를 바꾸면 점수가 달라질 수 있어요.</p>
 ${elemHtml}
 ${NALGI.shareBar({ title: "이름 궁합 테스트", text: `우리 이름 궁합은 ${score}%! 너도 해 봐`, path: "/fun/name-match/" })}`;
     out.hidden = false;

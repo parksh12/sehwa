@@ -99,7 +99,6 @@
     const y0 = 420 + mainLines.length * 120 + 40;
     subLines.forEach((l, i) => ctx.fillText(l, S / 2, y0 + i * 60));
     ctx.font = `800 46px ${font}`; ctx.fillText(SITE, S / 2, S - 130);
-    ctx.font = `500 30px ${font}`; ctx.globalAlpha = 0.85; ctx.fillText("재미로 보는 콘텐츠예요", S / 2, S - 80);
     return c;
   };
 

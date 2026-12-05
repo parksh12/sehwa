@@ -84,7 +84,7 @@ const TOOLS = [
   { id: "birthday", cat: "fun", path: "/fun/birthday/", icon: "🎂", title: "생일로 보는 나", h1: "생일로 보는 나 — 만 나이·띠·별자리 한 번에", desc: "생년월일만 넣으면 만 나이와 연 나이, 띠, 별자리가 나와요. 다음 생일까지 며칠 남았는지(D-day)도 세 줘요. 띠는 설날이 아니라 입춘 기준으로 나눠요.", hook: "생일만 넣으면 만 나이와 띠, 별자리가 바로 나와요.", meta: "10초" },
   { id: "personality", cat: "fun", path: "/fun/personality/", icon: "🧩", title: "16유형 성격 테스트", h1: "16유형 성격 테스트 — 20문항으로 보는 나의 성향", desc: "20개 문항에 다섯 단계로 답하면 16유형 중 나와 가까운 유형이 나와요. 4가지 축이 몇 대 몇인지도 보여요. 3~5분이면 끝나고 답은 저장하지 않아요.", hook: "20문항이면 네 가지 축이 몇 대 몇인지까지 나와요.", meta: "20문항 · 3분" },
   { id: "namematch", cat: "fun", path: "/fun/name-match/", icon: "💌", title: "이름 궁합 테스트", h1: "이름 궁합 테스트 — 획수로 보는 두 사람의 케미", desc: "두 사람 이름의 획수를 차례로 더해 가며 궁합 점수를 내요. 예전에 종이에 써 가며 하던 그 이름 궁합 놀이예요. 생일을 넣으면 별자리 원소 조합 이야기도 붙어요.", hook: "공책 귀퉁이에 획수 적어 가며 하던 그 궁합이에요.", meta: "이름 두 개" },
-  { id: "today", cat: "fun", path: "/fun/today/", icon: "", title: "오늘의 띠별 운세", h1: "오늘의 띠별 운세 — 매일 자정에 바뀌는 12띠 하루 운세", desc: "열두 띠마다 오늘 하루 운세와 일·관계 팁이 나와요. 매일 한국 시간 자정에 새로 바뀌고, 출생 연도별 한마디와 행운의 색·숫자도 있어요. 재미로 보는 콘텐츠예요.", hook: "자정마다 새로 바뀌는 열두 띠 하루 운세.", meta: "매일 업데이트" },
+  { id: "today", cat: "fun", path: "/fun/today/", icon: "", title: "오늘의 띠별 운세", h1: "오늘의 띠별 운세 — 매일 자정에 바뀌는 12띠 하루 운세", desc: "열두 띠마다 오늘 하루 운세와 일·관계 팁이 나와요. 매일 한국 시간 자정에 새로 바뀌고, 출생 연도별 한마디와 행운의 색·숫자도 있어요. 띠는 입춘 기준으로 나눠요.", hook: "자정마다 새로 바뀌는 열두 띠 하루 운세.", meta: "매일 업데이트" },
   { id: "saju", cat: "fun", path: "/fun/saju/", icon: "", title: "무료 사주팔자", h1: "무료 사주팔자 — 만세력부터 올해 운세까지", desc: "생년월일시로 사주 여덟 글자를 계산해요. 오행·십신·대운에 연애운·재물운·직업운 등 6가지 운, 올해 운세까지 풀이가 나와요.", hook: "절기와 태어난 곳 경도까지 따지는 만세력. 연애운·재물운·취업운도 풀어 줘요.", meta: "생년월일시 · 1분" }, // P2-22
   { id: "tarot", cat: "fun", path: "/fun/tarot/", icon: "", title: "무료 타로", seo: "무료 타로 — 오늘의 타로, 연애 타로, 3장 타로 카드 점", h1: "무료 타로 — 오늘의 카드부터 과거·현재·미래 3장까지", desc: "질문을 고르고 카드를 섞은 다음, 엎어 둔 메이저 아르카나 22장 가운데서 골라 뒤집어요. 연애나 일처럼 고른 질문에 맞춘 풀이가 정방향·역방향별로 나오고, 결과는 이미지나 링크로 보낼 수 있어요.", hook: "질문 고르고 섞은 뒤, 22장 중에서 내 손으로 뒤집는 타로.", meta: "1장 · 3장", kw: "타로 타로 카드 타로카드 무료 타로 무료 타로점 타로점 타로 점 오늘의 타로 오늘의 타로 카드 오늘의 카드 연애 타로 연애운 타로 재물 타로 금전운 직장 타로 학업 타로 타로 운세 3장 타로 쓰리카드 과거 현재 미래 메이저 아르카나 정방향 역방향 타로 카드 의미 타로 해석 카드 점 tarot" }, // P2-58
   { id: "reaction", cat: "arcade", path: "/arcade/reaction/", icon: "⚡", title: "반응속도 게임", h1: "반응속도 게임 — 초록색이 되는 순간 터치!", desc: "빨간 화면이 초록색으로 바뀌는 순간을 다섯 번 잡아 보세요. 평균 기록으로 번개부터 나무늘보까지 일곱 등급이 나오고, 내 최고 기록은 이 기기에 남아요.", hook: "초록색이 되는 순간 누르기. 다섯 번 평균으로 등급이 나와요.", meta: "터치 5번" },
@@ -94,6 +94,7 @@ const TOOLS = [
   { id: "life", cat: "story", path: "/story/life/", icon: "", title: "Life Game", seo: "Life Game — 인생 시뮬레이션 게임, 진학·결혼·직업을 직접 고르기", h1: "Life Game — 진학·결혼·직업, 갈림길을 직접 고르는 인생 게임", desc: "한 사람이 되어 일생을 살아 보는 도트 이야기 게임이에요. 진학이나 결혼, 이직 같은 갈림길을 시간 제한 없이 직접 골라요. 고른 길에 맞는 장면과 엔딩, 내 인생 연표가 나와요.", hook: "결혼할까, 창업할까? 터닝포인트를 직접 고르는 인생.", meta: "5~10분 · 터닝포인트 9번" },
   { id: "hell", cat: "arcade", path: "/arcade/hell-31/", icon: "", title: "지옥에서 살아남기", h1: "지옥에서 살아남기 — Hell Survival 31", desc: "A와 B 중 하나는 살고 하나는 죽는 31단계 병맛 선택 게임. 죽는 장면 31종이 사망 도감에 모이고, 제일 어이없던 죽음은 「가장 억울한 죽음」 카드로 남길 수 있어요. 한 판은 3~5분이면 끝나요.", hook: "A/B 중 하나는 즉사. 상식대로 고르면 대개 죽는 31단계.", meta: "31단계 · 3~5분" }, // P2-27
   { id: "hellchosun", cat: "story", path: "/story/hell-chosun/", icon: "", title: "헬조선에서 살아남기", h1: "헬조선에서 살아남기 — 0세부터 80세까지 40단계", desc: "자산·체력·멘탈·눈치를 지키면서 0세부터 80세까지 40단계를 버텨야 해요. 상식대로 고르면 대개 망하는 병맛 인생 생존 게임이고, 사망 도감은 44장, 엔딩은 4종이에요. 다음 생으로 넘어가면 유산 보너스도 붙고요.", hook: "자산·체력·멘탈·눈치 중 하나라도 바닥나면 끝. 80세까지 버티기.", meta: "40단계 · 15~30분" }, // P2-28
+  { id: "fortune2027", cat: "fun", path: "/fun/fortune-2027/", icon: "", title: "2027 신년운세", seo: "2027 신년운세 — 정미년 띠별 운세 12띠", h1: "2027 신년운세 — 정미년 붉은 양의 해, 12띠 한 해 운세", desc: "2027년 정미년(붉은 양의 해) 띠별 신년운세예요. 출생 연도를 넣거나 12띠 중 내 띠를 고르면 한 해 흐름과 일·관계·마음 관리, 작은 행운 팁이 나와요.", hook: "정미년 붉은 양의 해, 내 띠의 한 해 흐름.", meta: "12띠", kw: "신년운세 신년 운세 2027 운세 2027년 운세 2027 신년운세 2027 띠별 운세 띠별 운세 띠 운세 새해 운세 올해 운세 내년 운세 정미년 정미년 운세 붉은 양의 해 양띠 해 쥐띠 소띠 호랑이띠 토끼띠 용띠 뱀띠 말띠 양띠 원숭이띠 닭띠 개띠 돼지띠 12띠 운세 무료 신년운세" }, // P2-86 대표님: 2027 신년운세(허브 + 띠별 12쪽)
   { id: "draw", cat: "fun", path: "/fun/ladder/", icon: "", title: "사다리타기 · 돌림판 · 제비뽑기", seo: "사다리타기 · 돌림판 · 제비뽑기 — 무료 온라인 뽑기", h1: "사다리타기 · 돌림판 · 제비뽑기 — 커피 내기, 점심 메뉴 정하기", desc: "참가자와 결과 항목을 넣고 사다리타기, 돌림판, 제비뽑기 중 하나로 정해요. 공정성 링크를 열면 같은 결과가 그대로 다시 재생되고, 결과는 이미지로 저장할 수 있어요.", hook: "커피 내기나 점심 메뉴 정할 때. 공정성 링크를 열면 같은 결과가 다시 나와요.", meta: "사다리 · 돌림판 · 제비", kw: "사다리타기 사다리 게임 돌림판 룰렛 돌리기 제비뽑기 랜덤 뽑기 추첨 커피 내기 점심 메뉴 정하기 청소 당번 발표 순서 복불복" }, // P2-44
   { id: EXAMCAT_PAGE.id, cat: "arcade", path: EXAMCAT_PAGE.path, icon: "", title: EXAMCAT_PAGE.title, seo: EXAMCAT_PAGE.seo, h1: EXAMCAT_PAGE.h1, desc: EXAMCAT_PAGE.desc, hook: EXAMCAT_PAGE.hook, meta: EXAMCAT_PAGE.meta, kw: "AI 부정행위 게임 AI 치팅 게임 커닝 게임 시험 게임 감독관 피하기 눈치 게임 고양이 게임 풍자 게임 무료 브라우저 게임" }, // P2-74 원고·검사는 content/examcat.mjs
 ];
@@ -132,6 +133,7 @@ const ART = {
   pdf2img: sv(`${doc(10, 14, 48, 64, RED)}<text x="34" y="54" font-size="15" font-weight="800" text-anchor="middle" fill="${W}" font-family="sans-serif">PDF</text><path d="M52 90h12" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M60 82l9 8-9 8" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="66" y="50" width="44" height="56" rx="6" fill="${W}" stroke="${K}" stroke-width="4"/><circle cx="80" cy="66" r="6" fill="${YEL}" stroke="${K}" stroke-width="3"/><path d="M70 100l12-14 8 6 8-10 8 18z" fill="${GRN}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`),
   removebg: sv(`<rect x="14" y="14" width="92" height="92" rx="8" fill="${W}"/><g fill="#d6d6d6">${[0, 1, 2, 3].flatMap((r) => [0, 1, 2, 3].filter((c) => (r + c) % 2).map((c) => `<rect x="${14 + c * 23}" y="${14 + r * 23}" width="23" height="23"/>`)).join("")}</g><rect x="14" y="14" width="92" height="92" rx="8" fill="none" stroke="${K}" stroke-width="4"/><path d="M60 30c-13 0-22 10-22 24 0 9 4 15 9 19l-5 21h36l-5-21c5-4 9-10 9-19 0-14-9-24-22-24z" fill="${YEL}" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><path d="M60 22c-19 0-30 14-30 32 0 10 4 17 9 22l-6 24h54l-6-24c5-5 9-12 9-22 0-18-11-32-30-32z" fill="none" stroke="${RED}" stroke-width="4" stroke-dasharray="7 6" stroke-linejoin="round"/>`), // P2-26
   tarot: sv(`<rect x="16" y="22" width="52" height="80" rx="7" fill="${K}" stroke="${K}" stroke-width="4" transform="rotate(-12 42 62)"/><path d="M42 44l12 18-12 18-12-18z" fill="${RED}" stroke="${YEL}" stroke-width="3" stroke-linejoin="round" transform="rotate(-12 42 62)"/><rect x="50" y="16" width="54" height="88" rx="7" fill="${W}" stroke="${K}" stroke-width="4" transform="rotate(8 77 60)"/><g transform="rotate(8 77 60)"><rect x="57" y="26" width="40" height="56" rx="4" fill="#2346d8" stroke="${K}" stroke-width="3"/><path d="M77 38l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="${YEL}" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/><path d="M64 93h26" stroke="${K}" stroke-width="4" stroke-linecap="round"/></g>`), // P2-58 엎은 카드(뒷면) + 별 카드(앞면)
+  fortune2027: sv(`<rect x="16" y="20" width="88" height="84" rx="8" fill="${W}" stroke="${K}" stroke-width="4"/><path d="M16 28a8 8 0 0 1 8-8h72a8 8 0 0 1 8 8v14H16z" fill="${RED}" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><path d="M38 12v16M82 12v16" stroke="${K}" stroke-width="5" stroke-linecap="round"/><text x="60" y="88" text-anchor="middle" font-family="system-ui,sans-serif" font-size="34" font-weight="900" fill="${K}">27</text>`), // P2-86 달력(빨간 머리) + 27
   draw: sv(`<path d="M18 14v92M48 14v92" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M18 34h30M18 60h30M18 86h30" stroke="${RED}" stroke-width="5" stroke-linecap="round"/><circle cx="84" cy="72" r="28" fill="${W}"/><path d="M84 72V44a28 28 0 0 1 24.2 14z" fill="${YEL}"/><path d="M84 72l24.2 14A28 28 0 0 1 84 100z" fill="${GRN}"/><path d="M84 72 59.8 86A28 28 0 0 1 59.8 58z" fill="${RED}"/><circle cx="84" cy="72" r="28" fill="none" stroke="${K}" stroke-width="4"/><circle cx="84" cy="72" r="4" fill="${K}"/><path d="M78 32h12l-6 11z" fill="${K}"/>`), // P2-44
   imgmerge: sv(`<rect x="30" y="10" width="60" height="32" rx="5" fill="${YEL}" stroke="${K}" stroke-width="4"/><rect x="30" y="44" width="60" height="32" rx="5" fill="${GRN}" stroke="${K}" stroke-width="4"/><rect x="30" y="78" width="60" height="32" rx="5" fill="${W}" stroke="${K}" stroke-width="4"/><circle cx="46" cy="94" r="6" fill="${RED}"/><path d="M8 26v68M2 34l6-8 6 8M2 86l6 8 6-8" fill="none" stroke="${RED}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M98 60h18" stroke="${K}" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 5"/>`), // P2-46
   heic: sv(`<rect x="10" y="12" width="56" height="74" rx="10" fill="${W}" stroke="${K}" stroke-width="4"/><circle cx="28" cy="34" r="6" fill="${YEL}" stroke="${K}" stroke-width="3"/><path d="M16 66l14-14 10 8 10-10 12 16z" fill="${GRN}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><text x="38" y="80" font-size="12" font-weight="800" text-anchor="middle" fill="${K}" font-family="sans-serif">HEIC</text><path d="M62 96h14" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M72 88l9 8-9 8" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="74" y="44" width="38" height="44" rx="6" fill="${RED}" stroke="${K}" stroke-width="4"/><text x="93" y="71" font-size="13" font-weight="800" text-anchor="middle" fill="${W}" font-family="sans-serif">JPG</text>`), // P2-47
@@ -163,7 +165,8 @@ const LOGO = (size = 34) => `<svg class="logo-mark" width="${size}" height="${si
 const toolById = Object.fromEntries(TOOLS.map((x) => [x.id, x]));
 // P2-49 TOOLS는 toolPage(해설 원고 guides) 틀을 쓰는 항목 묶음. cat이 CATS(story·arcade)면 오락실 게임, "fun"이면 「운세·재미」 툴. id는 그대로(즐겨찾기·랭킹·GA)
 const GAMES = TOOLS.filter((x) => CATS[x.cat]);
-const FUN_RANK = ["today", "tarot", "saju", "personality", "birthday", "namematch", "draw"]; // P2-49 「운세·재미」 서랍 순서 // P2-58 tarot
+const FUN_RANK = ["today", "tarot", "saju", "personality", "birthday", "namematch", "draw", "fortune2027"]; // P2-86 신년운세(묶음 안 순서는 이름순 byKoName) // P2-49 「운세·재미」 서랍 순서 // P2-58 tarot
+const F27_PATH = (k) => `/fun/fortune-2027/${k}/`; // P2-86
 const FUN_PATH = { today: "/fun/today/", tti: (k) => `/fun/tti/${k}/`, zodiac: (k) => `/fun/zodiac/${k}/`, type: (k) => `/fun/personality/${k.toLowerCase()}/` }; // P2-49 하위 페이지 주소 한 곳
 // P2-49 옛 주소 → 새 주소(리디렉트 도우미가 사용). 옛 오락실 카테고리 3곳 + 툴 6개 + 하위 해설(띠 12·별자리 12·16유형 16)
 const FUN_MOVED = [
@@ -186,6 +189,7 @@ const RECO = {
   life: ["today", "reaction", "personality"],
   draw: ["reaction", "stack", "today"], // P2-44
   tarot: ["today", "saju", "personality"], // P2-58 타로 → 띠별 운세·사주
+  fortune2027: ["today", "saju", "tarot"], // P2-86
 };
 const TTI_KEYS = ["rat", "ox", "tiger", "rabbit", "dragon", "snake", "horse", "goat", "monkey", "rooster", "dog", "pig"];
 const TTI_EMOJI = Object.fromEntries(TTI_KEYS.map((k) => [k, tti[k].hanja])); // 이모지 대신 지지 한자
@@ -205,7 +209,7 @@ const UCATS = {
   text: { name: "글쓰기", h1: "글쓰기", seo: "글쓰기 툴 — 글자수 세기, 줄바꿈 제거, 읽기·발표 시간, 이모지·특수문자, 인스타 폰트", desc: "보고서나 자기소개서 글자수를 셀 때 쓰는 툴이에요. PDF에서 복사해 줄바꿈이 엉망인 글을 정리하거나, 발표 원고가 몇 분짜리인지 잴 수도 있어요. 입력한 글은 브라우저 안에서만 계산해요." }, // P2-57 desc // P2-78 묶음 ③ 「글 쓸 때」(주소 /text/ 그대로) // P2-84 대표님: 묶음 이름 변경(주소 그대로)
   calc: { name: "계산기", h1: "계산기", seo: "월급·퇴사 계산기 — 연봉 실수령액, 주휴수당, 퇴직금, 실업급여 계산기", desc: "월급이 실제로 얼마 들어오는지, 그만두면 퇴직금과 실업급여가 얼마인지 계산해요. 파트타임이면 주휴수당도 넣어 볼 수 있어요. 결과는 기준일의 공개 요율로 낸 참고용 추정치예요." }, // P2-45 desc // P2-78 묶음 ④ 「월급·퇴사 계산」(주소 /calc/ 그대로, 기준일·참고용) // P2-84 대표님: 묶음 이름 변경(주소 그대로)
   time: { name: "날짜·시간", h1: "날짜·시간", seo: "날짜·시간 툴 — 디데이 계산기, 만 나이 계산기, 타이머, 스톱워치", desc: "마감까지 며칠 남았는지, 공고 기준일에 만 몇 살인지 바로 세 줘요. 회의나 발표 때 쓰는 타이머와 스톱워치도 있어요." }, // P2-78 묶음 ⑤ 「날짜·시간」(주소 /time/ 그대로, 디데이·만 나이 합류. 추가 G로 평수·아파트 지도는 내 집 마련으로) // P2-84 대표님: 묶음 이름 변경(주소 그대로)
-  fun: { name: "운세·재미", seo: "운세·재미 — 무료 타로·무료 사주·띠별 운세·성격 테스트·사다리타기", desc: "재미로 보는 운세와 16유형 성격 테스트, 내기를 정하는 사다리타기를 모았어요. 띠별 운세는 매일 자정에 바뀌고, 사주와 타로는 무료예요." }, // P2-49 옛 오락실 운세·테스트·사다리 // P2-58 타로
+  fun: { name: "운세·재미", seo: "운세·재미 — 무료 타로·무료 사주·띠별 운세·성격 테스트·사다리타기", desc: "띠별 운세·타로·사주와 16유형 성격 테스트, 내기를 정하는 사다리타기를 모았어요. 띠별 운세는 매일 자정에 바뀌고, 사주와 타로는 무료예요." }, // P2-49 옛 오락실 운세·테스트·사다리 // P2-58 타로
   invest: { name: "투자", seo: "투자 툴 — 포지션·물타기·복리 계산기, 해외주식 양도세, RSI·적립식 백테스트" /* P2-86 100자 → 60자 안쪽 */, desc: "주식 투자에서 자주 하는 계산을 모았어요. 손절가를 정하면 몇 주까지 사도 되는지, 물타기하면 평단이 얼마가 되는지 바로 나와요. 월 배당 100만 원을 받으려면 얼마가 필요한지도 계산해요. SOXL·TQQQ·KORU를 매달 샀다면, RSI 30에 사고 70에 팔았다면 어땠을지는 실제 과거 가격으로 돌려 볼 수 있어요. 투자 권유가 아니에요." }, // P2-50 새 툴 카테고리(앞으로 주식투자 툴을 여기에 모음) // P2-51 seo·desc에 물타기 계산기 // P2-52 적립식 백테스트 // P2-53 해외주식 양도세 // P2-54 RSI 백테스트 // P2-55 복리·배당 계산기 // P2-56 손절·익절·포지션 계산기
   house: { name: "부동산", h1: "부동산", seo: "부동산 툴 — 평수 계산기(㎡↔평), 역세권 아파트 지도 20평대 실거래 가격대별", desc: "국토교통부 실거래가로 역세권 20평대(전용 40~60㎡) 아파트를 가격대별로 지도에서 보는 툴이에요. 첫 집을 알아볼 때 어느 동네가 얼마쯤인지 감 잡는 용도로 쓰세요. ㎡를 평으로 바꾸는 평수 계산기도 있어요. 투자 권유가 아니에요." }, // P2-63b 새 서랍(홈에서는 툴 서랍 맨 뒤, 오락실 앞) // P2-78 추가 G 묶음 ⑥ 「내 집 마련」(주소 /house/ 그대로, 평수 계산기·아파트 지도) // P2-84 대표님: 묶음 이름 변경(주소 그대로)
 };
@@ -316,7 +320,7 @@ const SHORT_NAME = {
   pyeong: "평수 계산", aptmap: "역세권 아파트 지도",
   stockquiz: "주가 예측", dca: "적립식 백테스트", avgdown: "물타기", ostax: "해외주식 양도세", compound: "복리·배당", rsibt: "RSI 백테스트", possize: "포지션 계산",
   rpg: "펭귄 RPG", hellchosun: "헬조선", hell: "지옥 31", life: "Life Game", examcat: "커닝냥이", stack: "블록 쌓기", reaction: "반응속도", mines: "지뢰찾기",
-  today: "띠별 운세", tarot: "타로", saju: "사주", personality: "성격 유형", birthday: "생일 운세", namematch: "이름 궁합", draw: "사다리·돌림판",
+  today: "띠별 운세", tarot: "타로", saju: "사주", personality: "성격 유형", birthday: "생일 운세", namematch: "이름 궁합", draw: "사다리·돌림판", fortune2027: "2027 신년운세",
 };
 const PAGE_OBJ = { examcat: EXAMCAT_PAGE, hell: HELL_PAGE, hellchosun: HC_PAGE, rpg: RPG_PAGE, saju: SAJU_PAGE };
 for (const x of [...TOOLS, ...UTILS]) {
@@ -434,7 +438,7 @@ const SEO_DESC = {
   "/about/": () => `${cfg.siteName} 소개: 직장인을 위한 문서·사진·계산 툴(서류 작업·이미지 작업·글쓰기·계산기·날짜·시간·부동산)을 어떤 원칙(브라우저 안에서 처리, 한계까지 적는 설명)으로 운영하는지, 운영자 ${cfg.operator} 안내.`,
   "/privacy/": () => `${cfg.siteName} 개인정보처리방침: 툴에 넣은 파일과 입력값을 서버로 보내지 않는 원칙, Google AdSense 광고 쿠키${cfg.gaId ? "와 Google Analytics 방문 통계" : ""}, 국외 이전, 문의처 안내.`,
   "/terms/": () => `${cfg.siteName} 이용약관: 서비스 내용, 서비스 변경·중단, 이용자의 의무, 저작권, 책임의 제한, 준거법과 분쟁 해결 안내.`,
-  "/disclaimer/": () => `${cfg.siteName} 면책고지: 툴 결과물은 원본과 함께 확인해 주세요. 운세·재미 툴의 운세·테스트는 재미로 보는 콘텐츠이며 의학·법률·재정·심리 진단을 대신하지 않아요.`,
+  "/disclaimer/": () => `${cfg.siteName} 면책고지: 툴 결과물은 원본과 함께 확인해 주세요. 운세·재미 툴의 운세·테스트는 오락용이며 의학·법률·재정·심리 진단을 대신하지 않아요.`,
   "/contact/": () => `${cfg.siteName} 문의: 오류 제보, 의견, 제휴 문의는 이메일 ${cfg.contactEmail}로 보내 주세요. 문의할 때 알려 주시면 좋은 내용과 답변 안내.`,
   "/licenses/": () => `${cfg.siteName}가 쓰는 오픈소스 라이브러리(pdf-lib, pdf.js, fflate, libheif, qrcode-generator 등)와 글꼴(Pretendard, Black Han Sans)의 버전·라이선스 안내.`, // P2-47 libheif, P2-48 qrcode-generator
   "/editorial/": () => `${cfg.siteName}가 툴 설명과 오락실 해설을 만들고 검수하는 기준: 실제 파일로 확인, 직접 작성과 사람 검수, 단정하지 않는 표현, 계산 방식 공개.`,
@@ -512,7 +516,7 @@ function foldMore(body, tmeta = "", label = "자세히 보기") {
   return `${body.slice(0, i)}<details class="more"><summary>${esc(label)}</summary><div class="more-body">${inner}${tmeta}</div></details>${ads.join("")}${body.slice(end)}`;
 }
 // P2-86 접기 제목: 「자세히 보기」 대신 쪽 주제가 드러나는 말(툴 → 「○○ 사용법과 주의사항」). layout({ more })로 따로 줄 수도 있음
-const MORE_FUN = { draw: "쓰는 법과 활용", tarot: "보는 법과 카드 해석", saju: "보는 법과 풀이 기준", personality: "검사 방법과 유형 해석" };
+const MORE_FUN = { fortune2027: "읽는 법과 정미년 이야기", draw: "쓰는 법과 활용", tarot: "보는 법과 카드 해석", saju: "보는 법과 풀이 기준", personality: "검사 방법과 유형 해석" };
 function moreLabel(p, body, site) {
   if (p === "/" ) return site === "play-home" ? `${cfg.playName} 소개와 게임 고르는 법` : `${cfg.siteName} 소개와 툴마다 하는 일`;
   const ut = UTILS.find((x) => x.path === p);
@@ -616,7 +620,7 @@ function toolPage(tool, toolHtml, { scripts = [], extraBelow = "", dataJson = nu
 ${crumbHtml(items)}
 <article class="tool">
   <header class="page-head">
-    <h1>${esc(tool.h1)} ${favBtn(tool, "fav-title")}</h1>${CATS[tool.cat] ? "" : '\n    <p class="fun-note">재미로 보는 콘텐츠예요.</p>'}
+    <h1>${esc(tool.h1)} ${favBtn(tool, "fav-title")}</h1>
   </header>
   <section class="tool-box" id="tool">
     ${toolHtml}
@@ -679,7 +683,7 @@ const MAIN_UTILS = UTIL_RANK.map((id) => utilById[id]).filter((x) => !isPlayPath
 const playCat = (x) => (CATS[x.cat] ? `${PLAY.name} · ${CATS[x.cat].name}` : catName(x.cat)); // P2-49 게임은 「오락실 · 분류」, 운세·재미는 툴 분류 이름
 const SEARCH_INDEX = MAIN_UTILS.map((x) => ({ t: x.title, p: u(x.path), c: catName(x.cat), k: `${x.kw} ${x.hook}`, b: x.beta ? 1 : 0 })); // P2-77 툴만(오락실·랜덤채팅 제외)
 const PLAY_ITEMS = [...HOME_GAMES.map((id) => toolById[id]), ...FUN_RANK.map((id) => toolById[id]), ...UTIL_RANK.map((id) => utilById[id]).filter((x) => isPlayPath(x.path))];
-const PLAY_SEARCH = PLAY_ITEMS.map((x) => ({ t: x.title, p: u(x.path), c: playCat(x), k: x.kw ? `${x.kw} ${x.hook}` : x.hook }));
+const PLAY_SEARCH = [...PLAY_ITEMS.map((x) => ({ t: x.title, p: u(x.path), c: playCat(x), k: x.kw ? `${x.kw} ${x.hook}` : x.hook })), ...TTI_KEYS.map((k) => ({ t: `2027 ${tti[k].name} 운세`, p: u(F27_PATH(k)), c: playCat(toolById.fortune2027), k: `2027 ${tti[k].name} 신년운세 ${tti[k].name} 운세 정미년 ${tti[k].name} 띠별 운세 ${fill(tti[k].fortune2027.summary)}` }))]; // P2-86 띠별 신년운세 12쪽도 검색에
 const byUtilRank = UTIL_RANK.map((id) => utilById[id]);
 const HOME_CORE = ["pdfmerge", "img2pdf", "pdf2img", "hwpview", "imgcompress", "heic", "charcount", "salary"]; // P2-75 홈 맨 위 실용 툴(검색 수요가 큰 문서·이미지·글쓰기·계산 대표)
 const POP_NAME = { hwpview: "한글 파일 열기", salary: "연봉 실수령액" }; // P2-77 홈 인기 툴 칩의 짧은 이름
@@ -840,6 +844,7 @@ ${recoRows(GAMES.filter((x) => x.cat !== k).map((x) => x.id), "오락실의 다�
   <button class="btn" type="submit">내 띠로 이동</button>
 </form>
 <p class="hint">1월~2월 초에 태어났다면 앞 해의 띠일 수 있어요. 띠는 입춘을 기준으로 바뀌어요.</p>
+<p class="hint"><a href="${u(toolById.fortune2027.path)}">2027 신년운세 12띠 보기 ›</a></p>
 <div id="today" aria-live="polite">${renderDay(kstDate())}</div>
 <div class="share"><button type="button" class="btn" data-act="threads">오늘의 운세 이미지 저장</button></div>
 ${shareBar({ title: "오늘의 띠별 운세", text: "매일 자정에 바뀌는 12띠 오늘의 운세", path: toolById.today.path })}
@@ -856,17 +861,54 @@ TTI_KEYS.forEach((k) => {
   const born = d.years.filter((y) => y >= 1936 && y <= 2031);
   const body = `${crumbHtml(items)}
 <article class="result-page">
-  <header class="page-head"><h1>${esc(d.name)} 성격과 특징</h1><p class="lead">${t(d.summary)}</p><p class="fun-note">재미로 보는 콘텐츠예요.</p></header>
+  <header class="page-head"><h1>${esc(d.name)} 성격과 특징</h1><p class="lead">${t(d.summary)}</p></header>
   ${shareBar({ title: `${d.name} 성격`, text: fill(d.summary), path: p })}
   ${recoHtml(["birthday", "today", "personality"])}
   ${MORE}
   <section class="prose">${blocks(d.personality, "h2")}
   <h2>${esc(d.name)} 출생연도</h2><p>${born.map((y) => `${y}년`).join(" · ")}생 (입춘 기준)</p>
-  <p><a href="${u(`${FUN_PATH.today}#${k}`)}">${esc(d.name)} 오늘의 운세 보기</a></p></section>
+  <p><a href="${u(`${FUN_PATH.today}#${k}`)}">${esc(d.name)} 오늘의 운세 보기</a></p>
+  <p><a href="${u(F27_PATH(k))}">2027 ${esc(d.name)} 신년운세 보기</a></p></section>
   <div class="chips">${TTI_KEYS.filter((x) => x !== k).map((x) => `<a class="chip" href="${u(FUN_PATH.tti(x))}">${esc(tti[x].name)}</a>`).join("")}</div>
 </article>`;
   write(p, layout({ title: `${d.name} 성격과 특징`, desc: `${d.name} 성격: ${fill(d.summary)} ${d.name} 출생연도와 오늘의 운세도 같이 볼 수 있어요.`, path: p, body, ogType: "article", noindex: true /* P2-75 틀로 찍은 해설 12쪽: 색인 제외(페이지·링크는 그대로, follow) */, jsonld: [crumbs(items)] }));
 });
+
+// ---------- P2-86 2027 신년운세: 허브(/fun/fortune-2027/) + 띠별 12쪽 ----------
+// 원고: content/tti.mjs fortune2027(띠별 summary·sections·행운의 색·숫자), content/guides.mjs fortune2027(허브 intro·guide·faq). 글은 그대로 씀
+// 허브: 출생 연도 → 그해 띠 쪽으로(입춘 전 1~2월생은 앞 해 띠 안내 한 줄) + 12띠 카드 4×3 → 「자세히 보기」(intro·guide·FAQ, FAQPage)
+// 띠 쪽: 읽으러 오는 글이라 접지 않음. 다른 11띠 한 줄 + 허브·띠 성격·오늘의 운세 링크
+{
+  const years = [];
+  for (let y = new Date().getFullYear() + 1; y >= 1930; y--) years.push(y);
+  const ttiOfYear = (y) => TTI_KEYS[(((y - 4) % 12) + 12) % 12];
+  const html = `
+<form class="today-find f27-find" id="f27-find" autocomplete="off" data-keys="${TTI_KEYS.join(",")}" data-names="${TTI_KEYS.map((k) => esc(tti[k].name)).join(",")}" data-base="${esc(u("/fun/fortune-2027/"))}">
+  <label><span class="sr">출생 연도</span><select name="y" required><option value="">출생 연도로 내 띠 찾기</option>${years.map((y) => `<option value="${y}">${y}년생 · ${esc(tti[ttiOfYear(y)].name)}</option>`).join("")}</select></label>
+  <button class="btn" type="submit">내 띠 운세 보기</button>
+</form>
+<p class="hint f27-note" aria-live="polite">1월~2월 초(입춘 전)에 태어났다면 앞 해의 띠 운세를 보세요.</p>
+<ul class="f27-grid" aria-label="12띠 2027 운세">${TTI_KEYS.map((k) => `<li><a href="${u(F27_PATH(k))}"><span class="stamp-hanja" aria-hidden="true">${esc(tti[k].hanja)}</span><b>${esc(tti[k].name)}</b></a></li>`).join("")}</ul>`;
+  toolPage(toolById.fortune2027, html, { scripts: ["fortune2027.js"] });
+  TTI_KEYS.forEach((k, i) => {
+    const d = tti[k], f = d.fortune2027, p = F27_PATH(k);
+    if (!f || !f.sections || !f.sections.length) throw new Error(`tti.${k}.fortune2027 없음`);
+    const items = [["홈", "/"], ["운세·재미", "/fun/"], ["2027 신년운세", toolById.fortune2027.path], [d.name, p]];
+    const born = d.years.filter((y) => y >= 1936 && y <= 2027);
+    const prevName = tti[TTI_KEYS[(i + 11) % 12]].name;
+    const body = `${crumbHtml(items)}
+<article class="result-page f27-page">
+  <header class="page-head"><h1>2027 ${esc(d.name)} 운세</h1><p class="lead">${t(f.summary)}</p></header>
+  <section class="prose">${f.sections.map((x) => `<h2>${t(x.h)}</h2>${fill(x.p).split(/\n+/).map((q) => `<p>${esc(q)}</p>`).join("")}`).join("")}
+  ${f.luckyColor || f.luckyNumber != null ? `<p class="f27-lucky">2027년 ${esc(d.name)} 행운의 색 <b>${esc(f.luckyColor || "")}</b>${f.luckyNumber != null ? ` · 숫자 <b>${esc(String(f.luckyNumber))}</b>` : ""}</p>` : ""}
+  <h2>${esc(d.name)} 출생연도</h2><p>${born.map((y) => `${y}년`).join(" · ")}생이 ${esc(d.name)}예요(입춘 기준). 1월~2월 초에 태어났다면 앞 해 띠인 ${esc(prevName)}일 수 있어요.</p></section>
+  <nav class="f27-links" aria-label="함께 보기"><a href="${u(toolById.fortune2027.path)}">2027 신년운세 12띠</a><a href="${u(FUN_PATH.tti(k))}">${esc(d.name)} 성격과 특징</a><a href="${u(`${FUN_PATH.today}#${k}`)}">${esc(d.name)} 오늘의 운세</a></nav>
+  <nav class="chips f27-others" aria-label="다른 띠 2027 운세">${TTI_KEYS.filter((x) => x !== k).map((x) => `<a class="chip" href="${u(F27_PATH(x))}">${esc(tti[x].name)}</a>`).join("")}</nav>
+  ${adSlot("f27-bottom")}
+</article>`;
+    write(p, layout({ title: `2027 ${d.name} 운세 — 정미년 ${d.name} 신년운세`, desc: fitDesc(`2027년 정미년 ${d.name} 신년운세: ${fill(f.summary)}.`, `${f.sections.map((x) => fill(x.h)).join(", ")}까지 정리했어요.`), path: p, body, ogType: "article", jsonld: [crumbs(items)] }));
+  });
+}
 
 // 별자리 페이지
 ZODIAC_KEYS.forEach((k, i) => {
@@ -877,7 +919,7 @@ ZODIAC_KEYS.forEach((k, i) => {
   const same = ZODIAC_KEYS.filter((x) => x !== k && zodiac[x].element === d.element);
   const body = `${crumbHtml(items)}
 <article class="result-page">
-  <header class="page-head"><h1>${esc(d.name)} 성격과 특징</h1><p class="lead">${t(d.summary)}</p><p class="fun-note">재미로 보는 콘텐츠예요.</p></header>
+  <header class="page-head"><h1>${esc(d.name)} 성격과 특징</h1><p class="lead">${t(d.summary)}</p></header>
   <div class="result-card" data-card-title="나의 별자리" data-card-main="${esc(d.name)}" data-card-sub="${t(d.summary)}">
     <div class="rc-emoji">${d.symbol}</div><div class="rc-main">${esc(d.name)} <small>${esc(d.en)}</small></div><p>${t(d.summary)}</p>
     <dl class="rc-meta"><div><dt>기간</dt><dd>${esc(d.dates)}</dd></div><div><dt>원소</dt><dd>${esc(d.element)}</dd></div></dl>
@@ -915,7 +957,7 @@ ZODIAC_KEYS.forEach((k, i) => {
     const g = d.match?.good;
     const body = `${crumbHtml(items)}
 <article class="result-page">
-  <header class="page-head"><h1>${esc(d.name)} (${k})</h1><p class="lead">${t(d.summary)}</p><p class="fun-note">재미로 보는 콘텐츠예요.</p></header>
+  <header class="page-head"><h1>${esc(d.name)} (${k})</h1><p class="lead">${t(d.summary)}</p></header>
   <div class="result-card" data-card-title="나의 16유형" data-card-main="${esc(d.name)}" data-card-sub="${k} · ${t(d.summary)}">
     <div class="rc-emoji">${ART.personality}</div><div class="rc-main">${esc(d.name)}</div><div class="rc-code">${k} · ${k.split("").map((c) => AXES[c]).join("·")}</div>
     <p>${t(d.summary)}</p>
@@ -1229,7 +1271,7 @@ function checkLife() {
     if (len < 300) warnings.push(`${p} 본문 ${len}자 (<300, noindex)`);
     const body = `${crumbHtml(items)}
 <article class="result-page">
-  <header class="page-head"><h1>${t(d.name)}</h1><p class="lead">${t(d.summary)}</p><p class="fun-note">재미로 보는 콘텐츠예요.</p></header>
+  <header class="page-head"><h1>${t(d.name)}</h1><p class="lead">${t(d.summary)}</p></header>
   <div class="result-card life-card" data-card-title="Life Game" data-card-main="${t(d.name)}" data-card-sub="${t(d.epitaph)}">
     <div class="rc-emoji">${ART.life}</div><div class="rc-main">${t(d.name)}</div><p>“${t(d.epitaph)}”</p>
   </div>
@@ -3191,7 +3233,7 @@ for (const [p, html] of pageHtml) {
 }
 // P2-77 오락실 첫 화면(분리할 때만): 경로 「/」가 본 사이트 홈과 겹쳐서 sitemap·lastmod 키를 「play:/」로 따로 둠
 const PLAY_HOME_KEY = "play:/";
-const playHomeOut = SPLIT ? layout({ title: `${cfg.playName} — 무료 게임·띠별 운세·타로·투자 연습`, fullTitle: true, wide: true, scripts: ["home.js"], desc: `${cfg.playName}: 펭귄 RPG, 헬조선에서 살아남기, 지뢰찾기 같은 게임과 오늘의 띠별 운세, 무료 타로·사주, 16유형 성격 테스트, 투자 연습 툴을 가입 없이 바로. 재미로 보는 콘텐츠이며 투자 권유가 아니에요.`, path: "/", site: "play-home", body: playHomeHtml() }) : "";
+const playHomeOut = SPLIT ? layout({ title: `${cfg.playName} — 무료 게임·띠별 운세·타로·투자 연습`, fullTitle: true, wide: true, scripts: ["home.js"], desc: `${cfg.playName}: 펭귄 RPG, 헬조선에서 살아남기, 지뢰찾기 같은 게임과 오늘의 띠별 운세, 무료 타로·사주, 16유형 성격 테스트, 투자 연습 툴을 가입 없이 바로. 투자 연습 툴은 투자 권유가 아니에요.`, path: "/", site: "play-home", body: playHomeHtml() }) : "";
 if (SPLIT) {
   const fp = fingerprint(playHomeOut), prev = lastmodDb[PLAY_HOME_KEY];
   lastmod[PLAY_HOME_KEY] = prev && prev[0] === fp ? prev[1] : today;
@@ -3271,6 +3313,7 @@ if (SPLIT) {
   fs.writeFileSync(path.join(DIST_PLAY, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[PLAY_HOME_KEY, ...playMap].map((p) => `  <url><loc>${ploc(p)}</loc><lastmod>${lastmod[p]}</lastmod></url>`).join("\n")}\n</urlset>\n`);
   fs.writeFileSync(path.join(DIST_PLAY, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${cfg.playUrl}/sitemap.xml\n`);
   if (cfg.adsenseClient) fs.writeFileSync(path.join(DIST_PLAY, "ads.txt"), `google.com, ${cfg.adsenseClient.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n`);
+  fs.writeFileSync(path.join(DIST_PLAY, "30bca7c192cf6710fc3afdf9ab9c522d.txt"), "30bca7c192cf6710fc3afdf9ab9c522d"); // P2-86 IndexNow 키를 오락실 주소에도(신년운세 등 오락실 쪽 색인 요청용)
   fs.writeFileSync(path.join(DIST_PLAY, "CNAME"), new URL(cfg.playUrl).hostname + "\n");
 }
 fs.writeFileSync(path.join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${mainMap.map((p) => `  <url><loc>${abs(p)}</loc><lastmod>${lastmod[p]}</lastmod></url>`).join("\n")}\n</urlset>\n`);

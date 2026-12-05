@@ -33,8 +33,6 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:1.8em 0 .6em;line
 h3{font-size:17px;margin:1.4em 0 .4em}
 .eyebrow{display:inline-block;font-size:13px;font-weight:800;color:var(--ink);background:var(--hwang);border:1px solid var(--line);padding:2px 9px;border-radius:6px}
 .lead{color:var(--ink-2);font-size:17px;margin:0 0 10px}
-.fun-badge{display:inline-block;font-size:12px;color:var(--ink-3);margin:0}
-.fun-badge::before{content:"※ "}
 .hint{font-size:13px;color:var(--ink-3)}
 .center{text-align:center}
 .page-head{margin-bottom:18px}
@@ -565,7 +563,6 @@ details.opt summary{cursor:pointer;color:var(--cheong);font-weight:700;font-size
 
 /* 놀이터 허브 */
 .play-head .hero-actions{margin-top:12px}
-.play-head .fun-badge{font-size:12.5px}
 .drawers-3{margin-top:8px}
 @media(min-width:1000px){.drawers-3{columns:3}}
 .drawer-extra{display:block;padding:10px 14px 12px;border-top:1.5px dashed var(--line-2)}
@@ -3022,3 +3019,13 @@ h2,.prose h2,.reco h2,.home-h,.arc-h,.tcat-h h2,.tcat-h h3,.drawer-name{font-siz
   .tool-box details>summary{padding-top:10px;padding-bottom:10px}
   .emj-b,.avg-del,.hl-btn,.am-chip,.am-info-btn,.fav-title,.sm-ib,.hl-ib,.rank-tabs button,.mn-zoom button,.mn-reset,.mn-mode,.rpg-snd{min-height:44px;min-width:44px}
 }
+/* P2-86 2027 신년운세: 12띠 카드 4×3(휴대폰도 4열), 띠 쪽 함께 보기 링크 줄 */
+.f27-note{min-height:1.6em}
+.f27-grid{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.f27-grid a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-size:15px}
+.f27-grid a:hover{border-color:var(--ink-3)}
+.f27-grid a:focus-visible{outline:3px solid var(--cheong);outline-offset:2px}
+.f27-grid .stamp-hanja{width:44px;height:44px;font-size:22px;border-width:2px}
+.f27-lucky{margin-top:18px}
+.f27-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:24px 0 12px;font-weight:700}
+.f27-others{margin-top:8px}

@@ -158,7 +158,7 @@ const FAQ = [
   { q: "음력 생일은 어떻게 넣어요?", a: "「음력」을 고르고 음력 날짜를 그대로 넣으면 돼요. 윤달생이면 「윤달」에도 체크하세요. 변환표는 한국천문연구원 자료로 만든 1900년~2050년 11월 범위예요. 그해에 그 달 윤달이 없으면 화면에서 알려 드려요." },
   { q: "1950년대·1987~1988년생 주의할 점", a: "그때는 표준시가 지금과 30분 달랐거나(1954~1961년) 서머타임이 있었어요(1955~1960년, 1987~1988년 여름 등). 출생 시각은 당시 시계 그대로 넣으세요. 계산기가 알아서 맞춰요. 미리 1시간을 빼고 넣으면 두 번 빼는 셈이 돼요." },
   { q: "성별은 왜 물어요?", a: "대운이 앞으로 흐를지(순행) 뒤로 흐를지(역행) 정할 때만 써요. 연애운에서는 전통 해석대로 남성은 재성, 여성은 관성을 인연의 별로 봐요." },
-  { q: "운세가 나쁘게 나왔어요", a: "사주 풀이는 경향을 읽는 재미·참고용 콘텐츠예요. 별이 적은 운은 그 분야를 조금 더 챙기라는 정도로 보면 돼요. 나쁜 운을 막으려면 돈을 내라는 안내는 펭귄 툴즈 어디에도 없어요." },
+  { q: "운세가 나쁘게 나왔어요", a: "사주 풀이는 경향을 읽는 참고용 콘텐츠예요. 별이 적은 운은 그 분야를 조금 더 챙기라는 정도로 보면 돼요. 나쁜 운을 막으려면 돈을 내라는 안내는 펭귄 툴즈 어디에도 없어요." },
 ];
 
 export default function buildSaju(h) {
@@ -212,14 +212,14 @@ ${crumbHtml(items)}
 <article class="tool saju-page">
   <header class="page-head">
     <h1>${esc(P.h1)}</h1>
-    <p class="fun-note">재미·참고용 콘텐츠예요.</p>
+    
   </header>
   <section class="tool-box" id="tool">${html}</section>
   ${h.reco || ""}
   ${adSlot("saju-below")}
   ${more}
   ${P.longH1 ? `<h2 class="more-h">${esc(P.longH1)}</h2>` : ""}
-  <p class="legal sj-top-note">이 결과는 전통 명리학의 계산 규칙에 따라 자동으로 만든 재미·참고용 콘텐츠입니다. 과학적으로 검증된 예측이 아니며, 같은 생년월일시라도 해석 방식에 따라 결과가 달라질 수 있습니다.</p>
+  <p class="legal sj-top-note">이 결과는 전통 명리학의 계산 규칙에 따라 자동으로 만든 참고용 콘텐츠입니다. 과학적으로 검증된 예측이 아니며, 같은 생년월일시라도 해석 방식에 따라 결과가 달라질 수 있습니다.</p>
   <section class="prose">
     <h2>사주 보는 법</h2>
     ${HOWTO.map((b) => `<h3>${t(b.h)}</h3>${b.p.split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}`).join("")}
@@ -231,7 +231,7 @@ ${crumbHtml(items)}
   </section>
   ${faqHtml(FAQ)}
   ${adSlot("saju-faq")}
-  <p class="legal">이 결과는 전통 명리학의 계산 규칙에 따라 자동으로 만든 재미·참고용 콘텐츠입니다. 건강·법률·재정·진로처럼 중요한 결정은 해당 분야 전문가와 상의하세요. 입력한 정보는 이 브라우저 안에서만 계산되며 저장하거나 전송하지 않습니다. 운세 문장은 ${esc(cfg.siteName)}가 직접 작성했습니다.</p>
+  <p class="legal">이 결과는 전통 명리학의 계산 규칙에 따라 자동으로 만든 참고용 콘텐츠입니다. 건강·법률·재정·진로처럼 중요한 결정은 해당 분야 전문가와 상의하세요. 입력한 정보는 이 브라우저 안에서만 계산되며 저장하거나 전송하지 않습니다. 운세 문장은 ${esc(cfg.siteName)}가 직접 작성했습니다.</p>
 </article>
 <script type="application/json" id="page-data">${JSON.stringify({ cities: CITIES }).replace(/</g, "\\u003c")}</script>`;
   const ld = [crumbs(items), faqLd(FAQ), { "@context": "https://schema.org", "@type": "WebApplication", name: P.title, url: abs(P.path), description: P.desc, applicationCategory: "LifestyleApplication", operatingSystem: "Any", inLanguage: "ko", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" } }];

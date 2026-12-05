@@ -103,7 +103,7 @@
     const rc = cards.filter((c) => c.r).length;
     const tone = cards.length === 3 ? `<p class="tr-tone">${esc(D.TONE3[rc])}</p>` : "";
     const freeNote = q.id === "f" ? `<p class="hint">자유 질문은 카드의 기본 해석을 내 질문에 비춰 읽어 보세요. 키워드 세 개 중 마음에 걸리는 낱말이 가장 큰 힌트예요.</p>` : "";
-    return `<h2 class="tr-res-h">${esc(qLine())}</h2>${tone}${freeNote}${items}<p class="fun-badge">타로 해석은 재미로 보는 콘텐츠예요. 중요한 결정은 사실과 전문가의 조언을 바탕으로 내려 주세요.</p>`;
+    return `<h2 class="tr-res-h">${esc(qLine())}</h2>${tone}${freeNote}${items}<p class="hint">중요한 결정은 사실과 전문가의 조언을 바탕으로 내려 주세요.</p>`;
   }
   function showResult(scroll) {
     el.result.innerHTML = resultHtml();
@@ -273,7 +273,7 @@
     g.textAlign = "left";
     blocks.forEach((b) => { g.font = b.f; g.fillStyle = b.c; b.lines.forEach((l) => { g.fillText(l, P, y); y += b.lh; }); y += b.gap; });
     g.fillStyle = "#767676"; g.font = `700 24px ${F}`;
-    g.fillText(`${document.documentElement.dataset.site || document.querySelector(".logo")?.textContent.trim() || ""} · 재미로 보는 콘텐츠예요`, P, H - 56);
+    g.fillText(`${document.documentElement.dataset.site || document.querySelector(".logo")?.textContent.trim() || ""}`, P, H - 56);
     const blob = await new Promise((r) => cv.toBlob(r, "image/png"));
     if (picking) {
       pickBlob(blob);
