@@ -51,8 +51,13 @@ const UPDATES = await load("updates"); // P2-75 /updates/ 업데이트 기록
 
 // ---------- 유틸 ----------
 const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const fill = (s = "") => String(s).replaceAll("{{SITE}}", cfg.siteName).replaceAll("{{EMAIL}}", cfg.contactEmail);
+const fill = (s = "") => String(s).replaceAll("{{SITE}}", cfg.siteName).replaceAll("{{EMAIL}}", cfg.contactEmail).replaceAll("{{PLAY}}", cfg.playName).replaceAll("{{OPERATOR}}", cfg.operator); // P2-86 {{PLAY}}·{{OPERATOR}}: 오락실 소개 글을 pages.mjs로 옮기며 추가
 const t = (s) => esc(fill(s));
+// P2-86 소개 글(pages.mjs) 공통: 문자열이면 줄마다 <p>(예전 형식 그대로), [{ h, p, lv }] 배열이면 소제목(lv: 2 → h2, 기본 h3) + 문단, 문자열 배열이면 문단들.
+// 문단 안 [이름](/pdf/)처럼 쓴 곳은 사이트 안 주소(/로 시작)일 때만 링크로 바꿈(없는 주소는 빌드 끝에서 경고)
+const INTRO_LINKS = [];
+const introP = (s) => fill(s).split(/\n+/).filter((x) => x.trim()).map((x) => `<p>${esc(x).replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, (m, name, to) => (INTRO_LINKS.push(to), `<a href="${u(to)}">${name}</a>`))}</p>`).join("");
+const introHtml = (v) => (Array.isArray(v) ? v.map((b) => (typeof b === "string" ? introP(b) : `${b.h ? `<h${b.lv === 2 ? 2 : 3}>${t(b.h)}</h${b.lv === 2 ? 2 : 3}>` : ""}${introP(b.p || "")}`)).join("") : introP(v));
 const u = (p) => cfg.basePath + p; // 사이트 내부 경로
 const abs = (p) => cfg.siteUrl + p;
 const textLen = (blocks = []) => blocks.reduce((n, b) => n + fill(b.p || b.a || b.text || "").trim().length, 0); // 공백 포함 글자 수
@@ -76,13 +81,13 @@ const CATS = {
 // hook: 홈·추천 카드에 쓰는 짧은 한 줄 / meta: 소요 시간·분량
 // 노출 순위(RANK): 홈 오락실 띠와 오락실 순서 참고값. 지금은 운영진 추정치이고, GA4·서치콘솔 데이터가 쌓이면 실측 노출 순으로 바꿉니다.
 const TOOLS = [
-  { id: "birthday", cat: "fun", path: "/fun/birthday/", icon: "🎂", title: "생일로 보는 나", h1: "생일로 보는 나 — 만 나이·띠·별자리 한 번에", desc: "생년월일만 넣으면 만 나이, 띠, 별자리가 나와요. 다음 생일까지 며칠 남았는지(D-day)도 세 줘요.", hook: "생일만 넣으면 만 나이와 띠, 별자리가 바로 나와요.", meta: "10초" },
-  { id: "personality", cat: "fun", path: "/fun/personality/", icon: "🧩", title: "16유형 성격 테스트", h1: "16유형 성격 테스트 — 20문항으로 보는 나의 성향", desc: "20개 문항에 답하면 16유형 중 나와 가까운 유형이 나와요. 4가지 축이 몇 대 몇인지도 보여요.", hook: "20문항이면 네 가지 축이 몇 대 몇인지까지 나와요.", meta: "20문항 · 3분" },
-  { id: "namematch", cat: "fun", path: "/fun/name-match/", icon: "💌", title: "이름 궁합 테스트", h1: "이름 궁합 테스트 — 획수로 보는 두 사람의 케미", desc: "두 사람 이름의 획수를 차례로 더해 가며 궁합 점수를 내요. 예전에 종이에 써 가며 하던 그 이름 궁합 놀이예요.", hook: "공책 귀퉁이에 획수 적어 가며 하던 그 궁합이에요.", meta: "이름 두 개" },
-  { id: "today", cat: "fun", path: "/fun/today/", icon: "", title: "오늘의 띠별 운세", h1: "오늘의 띠별 운세 — 매일 자정에 바뀌는 12띠 하루 운세", desc: "열두 띠마다 오늘 하루 운세와 일·관계 팁이 나와요. 행운의 색과 숫자도 날마다 바뀌고요.", hook: "자정마다 새로 바뀌는 열두 띠 하루 운세.", meta: "매일 업데이트" },
+  { id: "birthday", cat: "fun", path: "/fun/birthday/", icon: "🎂", title: "생일로 보는 나", h1: "생일로 보는 나 — 만 나이·띠·별자리 한 번에", desc: "생년월일만 넣으면 만 나이와 연 나이, 띠, 별자리가 나와요. 다음 생일까지 며칠 남았는지(D-day)도 세 줘요. 띠는 설날이 아니라 입춘 기준으로 나눠요.", hook: "생일만 넣으면 만 나이와 띠, 별자리가 바로 나와요.", meta: "10초" },
+  { id: "personality", cat: "fun", path: "/fun/personality/", icon: "🧩", title: "16유형 성격 테스트", h1: "16유형 성격 테스트 — 20문항으로 보는 나의 성향", desc: "20개 문항에 다섯 단계로 답하면 16유형 중 나와 가까운 유형이 나와요. 4가지 축이 몇 대 몇인지도 보여요. 3~5분이면 끝나고 답은 저장하지 않아요.", hook: "20문항이면 네 가지 축이 몇 대 몇인지까지 나와요.", meta: "20문항 · 3분" },
+  { id: "namematch", cat: "fun", path: "/fun/name-match/", icon: "💌", title: "이름 궁합 테스트", h1: "이름 궁합 테스트 — 획수로 보는 두 사람의 케미", desc: "두 사람 이름의 획수를 차례로 더해 가며 궁합 점수를 내요. 예전에 종이에 써 가며 하던 그 이름 궁합 놀이예요. 생일을 넣으면 별자리 원소 조합 이야기도 붙어요.", hook: "공책 귀퉁이에 획수 적어 가며 하던 그 궁합이에요.", meta: "이름 두 개" },
+  { id: "today", cat: "fun", path: "/fun/today/", icon: "", title: "오늘의 띠별 운세", h1: "오늘의 띠별 운세 — 매일 자정에 바뀌는 12띠 하루 운세", desc: "열두 띠마다 오늘 하루 운세와 일·관계 팁이 나와요. 매일 한국 시간 자정에 새로 바뀌고, 출생 연도별 한마디와 행운의 색·숫자도 있어요. 재미로 보는 콘텐츠예요.", hook: "자정마다 새로 바뀌는 열두 띠 하루 운세.", meta: "매일 업데이트" },
   { id: "saju", cat: "fun", path: "/fun/saju/", icon: "", title: "무료 사주팔자", h1: "무료 사주팔자 — 만세력부터 올해 운세까지", desc: "생년월일시로 사주 여덟 글자를 계산해요. 오행·십신·대운에 연애운·재물운·직업운 등 6가지 운, 올해 운세까지 풀이가 나와요.", hook: "절기와 태어난 곳 경도까지 따지는 만세력. 연애운·재물운·취업운도 풀어 줘요.", meta: "생년월일시 · 1분" }, // P2-22
   { id: "tarot", cat: "fun", path: "/fun/tarot/", icon: "", title: "무료 타로", seo: "무료 타로 — 오늘의 타로, 연애 타로, 3장 타로 카드 점", h1: "무료 타로 — 오늘의 카드부터 과거·현재·미래 3장까지", desc: "질문을 고르고 카드를 섞은 다음, 엎어 둔 메이저 아르카나 22장 가운데서 골라 뒤집어요. 연애나 일처럼 고른 질문에 맞춘 풀이가 정방향·역방향별로 나오고, 결과는 이미지나 링크로 보낼 수 있어요.", hook: "질문 고르고 섞은 뒤, 22장 중에서 내 손으로 뒤집는 타로.", meta: "1장 · 3장", kw: "타로 타로 카드 타로카드 무료 타로 무료 타로점 타로점 타로 점 오늘의 타로 오늘의 타로 카드 오늘의 카드 연애 타로 연애운 타로 재물 타로 금전운 직장 타로 학업 타로 타로 운세 3장 타로 쓰리카드 과거 현재 미래 메이저 아르카나 정방향 역방향 타로 카드 의미 타로 해석 카드 점 tarot" }, // P2-58
-  { id: "reaction", cat: "arcade", path: "/arcade/reaction/", icon: "⚡", title: "반응속도 게임", h1: "반응속도 게임 — 초록색이 되는 순간 터치!", desc: "빨간 화면이 초록색으로 바뀌는 순간을 다섯 번 잡아 보세요. 평균 기록과 등급이 나오고, 내 최고 기록은 이 기기에 남아요.", hook: "초록색이 되는 순간 누르기. 다섯 번 평균으로 등급이 나와요.", meta: "터치 5번" },
+  { id: "reaction", cat: "arcade", path: "/arcade/reaction/", icon: "⚡", title: "반응속도 게임", h1: "반응속도 게임 — 초록색이 되는 순간 터치!", desc: "빨간 화면이 초록색으로 바뀌는 순간을 다섯 번 잡아 보세요. 평균 기록으로 번개부터 나무늘보까지 일곱 등급이 나오고, 내 최고 기록은 이 기기에 남아요.", hook: "초록색이 되는 순간 누르기. 다섯 번 평균으로 등급이 나와요.", meta: "터치 5번" },
   { id: "rpg", cat: "story", path: "/story/penguin-rpg/", icon: "", title: "펭귄 RPG 뽀득이와 오색 연", h1: "펭귄 RPG — 뽀득이와 오색 연", desc: "색을 잃은 얼음 군도에서 펭귄 뽀득이가 오색 실 네 가닥을 찾아 떠나는 턴제 RPG예요. 지역 4곳에 보스 5마리, 동료는 2명이고 끝까지 약 1시간 걸려요. 진행은 자동 저장돼요.", hook: "색을 잃은 얼음 군도, 오색 실을 찾아 떠나는 1시간 모험.", meta: "턴제 RPG · 약 1시간 · 자동 저장" },
   { id: "stack", cat: "arcade", path: "/arcade/stack/", icon: "", title: "블록 쌓기 게임", h1: "블록 쌓기 게임 — 탭 한 번으로 높이 쌓기", desc: "좌우로 움직이는 블록을 탭해서 멈춰 쌓아요. 아래 블록과 겹친 만큼만 남으니, 어긋날수록 블록이 좁아지죠. 딱 맞추면 PERFECT가 뜨고, 최고 기록은 이 기기에 남아요.", hook: "탭 한 번에 한 층. 딱 맞추면 PERFECT.", meta: "탭 · Space" },
   { id: "mines", cat: "arcade", path: "/arcade/minesweeper/", icon: "", title: "지뢰찾기", seo: "지뢰찾기 — 무료 온라인 지뢰 찾기 게임 (초급·중급·고급)", h1: "지뢰찾기 — 첫 칸은 언제나 안전한 무료 지뢰 찾기", desc: "숫자를 단서로 지뢰를 피해 모든 칸을 여는 퍼즐 게임이에요. 초급 9×9, 중급 16×16, 고급 16×30에 사용자 지정 판도 있고, 첫 칸은 언제나 안전해요. 휴대폰에서는 깃발 모드나 길게 누르기로 깃발을 꽂아요. 난이도별 최고 기록은 이 기기에 남아요.", hook: "숫자 보고 지뢰 피하기. 첫 칸은 언제나 안전해요.", meta: "초급 · 중급 · 고급", kw: "지뢰찾기 지뢰 찾기 지뢰 찾기 게임 지뢰찾기 게임 무료 지뢰찾기 온라인 지뢰찾기 지뢰찾기 하기 지뢰찾기 초급 중급 고급 지뢰 게임 퍼즐 게임 minesweeper mine sweeper" }, // P2-60
@@ -201,7 +206,7 @@ const UCATS = {
   calc: { name: "계산기", h1: "계산기", seo: "월급·퇴사 계산기 — 연봉 실수령액, 주휴수당, 퇴직금, 실업급여 계산기", desc: "월급이 실제로 얼마 들어오는지, 그만두면 퇴직금과 실업급여가 얼마인지 계산해요. 파트타임이면 주휴수당도 넣어 볼 수 있어요. 결과는 기준일의 공개 요율로 낸 참고용 추정치예요." }, // P2-45 desc // P2-78 묶음 ④ 「월급·퇴사 계산」(주소 /calc/ 그대로, 기준일·참고용) // P2-84 대표님: 묶음 이름 변경(주소 그대로)
   time: { name: "날짜·시간", h1: "날짜·시간", seo: "날짜·시간 툴 — 디데이 계산기, 만 나이 계산기, 타이머, 스톱워치", desc: "마감까지 며칠 남았는지, 공고 기준일에 만 몇 살인지 바로 세 줘요. 회의나 발표 때 쓰는 타이머와 스톱워치도 있어요." }, // P2-78 묶음 ⑤ 「날짜·시간」(주소 /time/ 그대로, 디데이·만 나이 합류. 추가 G로 평수·아파트 지도는 내 집 마련으로) // P2-84 대표님: 묶음 이름 변경(주소 그대로)
   fun: { name: "운세·재미", seo: "운세·재미 — 무료 타로·무료 사주·띠별 운세·성격 테스트·사다리타기", desc: "재미로 보는 운세와 16유형 성격 테스트, 내기를 정하는 사다리타기를 모았어요. 띠별 운세는 매일 자정에 바뀌고, 사주와 타로는 무료예요." }, // P2-49 옛 오락실 운세·테스트·사다리 // P2-58 타로
-  invest: { name: "투자", seo: "투자 툴 — 손절·익절·포지션 계산기, 복리 계산기·배당 계산기, RSI 백테스트, 해외주식 양도세 계산기, 적립식 백테스트, 물타기 계산기, SOXL·TQQQ·KORU 주가 예측", desc: "주식 투자에서 자주 하는 계산을 모았어요. 손절가를 정하면 몇 주까지 사도 되는지, 물타기하면 평단이 얼마가 되는지 바로 나와요. 월 배당 100만 원을 받으려면 얼마가 필요한지도 계산해요. SOXL·TQQQ·KORU를 매달 샀다면, RSI 30에 사고 70에 팔았다면 어땠을지는 실제 과거 가격으로 돌려 볼 수 있어요. 투자 권유가 아니에요." }, // P2-50 새 툴 카테고리(앞으로 주식투자 툴을 여기에 모음) // P2-51 seo·desc에 물타기 계산기 // P2-52 적립식 백테스트 // P2-53 해외주식 양도세 // P2-54 RSI 백테스트 // P2-55 복리·배당 계산기 // P2-56 손절·익절·포지션 계산기
+  invest: { name: "투자", seo: "투자 툴 — 포지션·물타기·복리 계산기, 해외주식 양도세, RSI·적립식 백테스트" /* P2-86 100자 → 60자 안쪽 */, desc: "주식 투자에서 자주 하는 계산을 모았어요. 손절가를 정하면 몇 주까지 사도 되는지, 물타기하면 평단이 얼마가 되는지 바로 나와요. 월 배당 100만 원을 받으려면 얼마가 필요한지도 계산해요. SOXL·TQQQ·KORU를 매달 샀다면, RSI 30에 사고 70에 팔았다면 어땠을지는 실제 과거 가격으로 돌려 볼 수 있어요. 투자 권유가 아니에요." }, // P2-50 새 툴 카테고리(앞으로 주식투자 툴을 여기에 모음) // P2-51 seo·desc에 물타기 계산기 // P2-52 적립식 백테스트 // P2-53 해외주식 양도세 // P2-54 RSI 백테스트 // P2-55 복리·배당 계산기 // P2-56 손절·익절·포지션 계산기
   house: { name: "부동산", h1: "부동산", seo: "부동산 툴 — 평수 계산기(㎡↔평), 역세권 아파트 지도 20평대 실거래 가격대별", desc: "국토교통부 실거래가로 역세권 20평대(전용 40~60㎡) 아파트를 가격대별로 지도에서 보는 툴이에요. 첫 집을 알아볼 때 어느 동네가 얼마쯤인지 감 잡는 용도로 쓰세요. ㎡를 평으로 바꾸는 평수 계산기도 있어요. 투자 권유가 아니에요." }, // P2-63b 새 서랍(홈에서는 툴 서랍 맨 뒤, 오락실 앞) // P2-78 추가 G 묶음 ⑥ 「내 집 마련」(주소 /house/ 그대로, 평수 계산기·아파트 지도) // P2-84 대표님: 묶음 이름 변경(주소 그대로)
 };
 // P2-77 메뉴: 본 사이트는 툴 분류만(+ 가이드), 오락실은 게임·운세·투자만
@@ -227,12 +232,12 @@ const PLAY_BANNER_ICONS = ["today", "saju", "tarot"]; // P2-78 추가 F(대표�
 const PLAY_BANNER = () => `<ul class="luck3" aria-label="바로 가기" data-play-link="banner">${PLAY_BANNER_ICONS.map((id) => { const x = toolById[id]; return `<li><a href="${u(x.path)}"><span class="l3-art" aria-hidden="true">${ART[id]}</span><b>${esc(x.title)}</b><span class="sr"> (${esc(cfg.playName)}로 이동)</span></a></li>`; }).join("")}<li><a href="${FAMILY.url}" target="_blank" rel="noopener"><span class="l3-art" aria-hidden="true">${ART.family}</span><b>${esc(FAMILY.name)}</b><span class="sr"> (새 창, 익명 브레인스토밍 사이트)</span></a></li></ul>`; // 12/5 대표님: 맨 오른쪽에 랜덤7942
 // seo: <title> 앞부분(검색어 그대로) / also: 다른 카테고리 페이지에도 함께 노출 / beta: 베타 표시 / kw: 홈 검색용 동의어
 const UTILS = [
-  { id: "pdfmerge", cat: "pdf", path: "/pdf/merge/", title: "PDF 합치기", seo: "PDF 합치기 — 무료", h1: "PDF 합치기 — 여러 PDF를 순서대로 한 파일로", desc: "PDF 여러 개를 원하는 순서로 한 파일에 합쳐요. 파일은 서버로 전송하지 않고 브라우저 안에서 처리합니다.", hook: "PDF 여러 개를 순서 정해서 한 파일로.", meta: "PDF 30개까지", kw: "pdf 병합 합치기 묶기 merge 하나로" },
-  { id: "pdfsplit", cat: "pdf", path: "/pdf/split/", title: "PDF 나누기", seo: "PDF 나누기 — 무료, 페이지 추출", h1: "PDF 나누기 — 페이지 추출, 한 쪽씩 나누기", desc: "PDF에서 원하는 페이지만 뽑거나 한 쪽씩 나눠 zip으로 받아요. 파일은 서버로 전송하지 않고 브라우저 안에서 처리합니다.", hook: "필요한 쪽만 뽑거나 한 쪽씩 쪼개기.", meta: "범위 추출 · zip", kw: "pdf 분할 자르기 추출 페이지 split 쪼개기" },
-  { id: "img2pdf", cat: "pdf", path: "/pdf/image-to-pdf/", title: "JPG PDF 변환", seo: "JPG PDF 변환 — 무료, 이미지 여러 장을 PDF로", h1: "JPG PDF 변환 — 이미지 여러 장을 PDF 한 파일로", desc: "JPG·PNG 이미지 여러 장을 순서대로 PDF 한 파일로 만들어요. A4 또는 원본 크기를 고를 수 있고, 파일은 서버로 전송하지 않습니다.", hook: "사진·스캔 이미지 여러 장을 PDF 하나로.", meta: "JPG·PNG · A4", kw: "이미지 pdf 사진 png jpeg 변환 스캔 영수증" },
+  { id: "pdfmerge", cat: "pdf", path: "/pdf/merge/", title: "PDF 합치기", seo: "PDF 합치기 — 무료", h1: "PDF 합치기 — 여러 PDF를 순서대로 한 파일로", desc: "PDF 여러 개를 원하는 순서로 한 파일에 합쳐요. 파일당 50MB, 30개까지 넣을 수 있고 저장하기 전에 쪽 순서를 미리 봐요. 파일은 서버로 전송하지 않고 브라우저 안에서 처리합니다.", hook: "PDF 여러 개를 순서 정해서 한 파일로.", meta: "PDF 30개까지", kw: "pdf 병합 합치기 묶기 merge 하나로" },
+  { id: "pdfsplit", cat: "pdf", path: "/pdf/split/", title: "PDF 나누기", seo: "PDF 나누기 — 무료, 페이지 추출", h1: "PDF 나누기 — 페이지 추출, 한 쪽씩 나누기", desc: "PDF에서 원하는 페이지만 뽑거나 한 쪽씩 나눠 zip으로 받아요. 「1-3, 5, 8-10」처럼 범위를 적으면 그 쪽만 새 PDF가 돼요. 파일은 서버로 전송하지 않고 브라우저 안에서 처리합니다.", hook: "필요한 쪽만 뽑거나 한 쪽씩 쪼개기.", meta: "범위 추출 · zip", kw: "pdf 분할 자르기 추출 페이지 split 쪼개기" },
+  { id: "img2pdf", cat: "pdf", path: "/pdf/image-to-pdf/", title: "JPG PDF 변환", seo: "JPG PDF 변환 — 무료, 이미지 여러 장을 PDF로", h1: "JPG PDF 변환 — 이미지 여러 장을 PDF 한 파일로", desc: "JPG·PNG 이미지 여러 장을 순서대로 PDF 한 파일로 만들어요. A4 또는 원본 크기를 고를 수 있고, 옆으로 누운 휴대폰 사진은 바로 세워 넣어요. 파일은 서버로 전송하지 않습니다.", hook: "사진·스캔 이미지 여러 장을 PDF 하나로.", meta: "JPG·PNG · A4", kw: "이미지 pdf 사진 png jpeg 변환 스캔 영수증" },
   { id: "docx2pdf", cat: "pdf", beta: true, path: "/docx-to-pdf/", title: "워드 파일 뷰어·PDF 변환 (DOCX)", seo: "워드 파일 뷰어·PDF 변환 — DOCX 열어 보기와 PDF 저장, 워드 없이 무료", h1: "워드 파일 뷰어·PDF 변환 — DOCX 문서를 열어 보고 PDF로 저장", desc: "워드 프로그램이 없어도 DOCX 문서를 브라우저에서 열어 볼 수 있어요. A4 인쇄 모양으로 맞춰 두니, 인쇄 창에서 「PDF로 저장」을 고르면 글자가 선택되는 PDF가 나와요. 표와 그림, 목록 번호도 보여요. 파일은 서버로 전송하지 않습니다.", hook: "DOCX를 열어 보고 PDF로 저장. 표·그림·목록까지.", meta: "DOCX 보기·PDF · 베타", kw: "워드 pdf 변환 docx pdf 변환 word pdf 변환 워드 파일 pdf 워드 뷰어 docx 뷰어 docx 열기 워드 열기 word to pdf docx to pdf docs to pdf 문서 pdf 변환 ms워드" }, // P2-65 (P2-64d 이름: 뷰어·PDF 변환)
   { id: "hwpview", cat: "pdf", beta: true, path: "/hwp-viewer/", title: "한글 파일 뷰어·PDF 변환 (HWP·HWPX)", seo: "한글 파일 뷰어·HWP PDF 변환 — HWP·HWPX 열기와 PDF 저장, 무료·설치 없이", h1: "한글 파일 뷰어·PDF 변환 — HWP·HWPX 문서를 열어 보고 PDF로 저장", desc: "한글 프로그램이 없는 컴퓨터에서도 HWP·HWPX 문서를 브라우저로 열어 볼 수 있어요. 표와 그림까지 A4 쪽으로 보여 주고, 인쇄 창에서 「PDF로 저장」을 고르면 글자가 선택되는 PDF로 바뀌어요(HWP PDF 변환). 파일은 서버로 전송하지 않습니다.", hook: "HWP·HWPX를 설치 없이 열어 보고 PDF로 저장.", meta: "HWP·HWPX 보기·PDF · 베타", kw: "한글 파일 뷰어 한글 뷰어 hwp 뷰어 hwpx 뷰어 hwp 열기 hwpx 열기 한글 문서 열기 hwp pdf 변환 hwpx pdf 변환 한글 pdf 변환 한글 파일 pdf 한글 문서 pdf hwp to pdf hwpx to pdf 한컴 한컴오피스 아래아한글 hwp hwpx viewer 한글파일 보기 한컴 pdf 아래아한글 pdf 저장" }, // P2-64, P2-64d HWP 지원 + 「한글 PDF 변환」(/hwp-to-pdf/) 통합
-  { id: "imgcompress", cat: "image", path: "/image/compress/", title: "이미지 용량 줄이기", seo: "이미지 용량 줄이기 — 무료, 사진 압축", h1: "이미지 용량 줄이기 — 품질과 크기를 골라 사진 압축", desc: "JPG·PNG·WEBP 사진의 품질과 최대 너비를 조절해 용량을 줄여요. 얼마나 줄었는지도 바로 보여요. 파일은 서버로 전송하지 않습니다.", hook: "품질·너비 조절해서 사진 용량 줄이기.", meta: "JPG·WEBP 저장", kw: "사진 압축 용량 줄이기 리사이즈 크기 jpg png webp 이미지 압축" },
+  { id: "imgcompress", cat: "image", path: "/image/compress/", title: "이미지 용량 줄이기", seo: "이미지 용량 줄이기 — 무료, 사진 압축", h1: "이미지 용량 줄이기 — 품질과 크기를 골라 사진 압축", desc: "JPG·PNG·WEBP 사진의 품질과 최대 너비를 조절해 용량을 줄여요. 여러 장을 한 번에 줄이고, 장마다 얼마나 줄었는지도 바로 보여요. 파일은 서버로 전송하지 않습니다.", hook: "품질·너비 조절해서 사진 용량 줄이기.", meta: "JPG·WEBP 저장", kw: "사진 압축 용량 줄이기 리사이즈 크기 jpg png webp 이미지 압축" },
   { id: "charcount", cat: "text", path: "/text/char-count/", title: "글자수 세기", seo: "글자수 세기 — 무료, 공백 포함·제외·바이트", h1: "글자수 세기 — 공백 포함·제외, 바이트까지", desc: "자기소개서나 보고서 글자수를 공백 포함·제외로 바로 세요. 바이트(UTF-8·한글 2바이트)와 줄·단락 수도 같이 나와요. 입력한 글은 저장하지 않습니다.", hook: "자소서 글자수, 공백 포함·제외와 바이트까지.", meta: "실시간 계산", kw: "글자 수 글자수 자소서 자기소개서 바이트 공백 단어 세기 카운터" },
   { id: "dday", cat: "time", path: "/calc/d-day/", title: "디데이 계산기", seo: "디데이 계산기 (D-day 계산) — 무료", h1: "디데이 계산기 — 마감·입사일까지 D-day, 날짜 사이 일수", desc: "프로젝트 마감이나 계약 만료일까지 남은 날(D-day)을 세요. 두 날짜 사이 일수도 나오고, 입사 100일·1주년이 언제인지도 같이 보여 줘요.", hook: "마감·계약 만료·입사일까지 며칠? 100일·1주년도.", meta: "날짜 두 개", kw: "d-day 디데이 날짜 계산 기념일 100일 1000일 며칠 남았는지 일수" },
   { id: "age", cat: "time", path: "/calc/age/", title: "만 나이 계산기", seo: "만 나이 계산기 — 무료, 연 나이·세는 나이까지", h1: "만 나이 계산기 — 만 나이, 연 나이, 다음 생일까지", desc: "생년월일을 넣으면 오늘, 또는 채용 공고·입사 서류 기준일의 만 나이를 계산해요. 연 나이와 한국식 세는 나이, 다음 생일까지 남은 날도 같이 나와요. 2023년 만 나이 통일법도 아래에 설명해 뒀어요.", hook: "입사 서류·공고 기준일의 만 나이·연 나이·세는 나이.", meta: "생년월일", kw: "만나이 만 나이 나이 계산 연나이 세는나이 한국나이 생일 몇살 통일법" },
@@ -249,18 +254,18 @@ const UTILS = [
   { id: "heic", cat: "image", path: "/image/heic-to-jpg/", title: "HEIC JPG 변환", seo: "HEIC JPG 변환 — 아이폰 사진 JPG로, 여러 장 한꺼번에", h1: "HEIC JPG 변환 — 아이폰 사진을 여러 장 한꺼번에 JPG로", desc: "아이폰 HEIC·HEIF 사진을 여러 장 한꺼번에 JPG로 바꿔요. 화질과 크기를 고르고, 하나씩 또는 zip으로 받아요. 위치 정보(GPS)는 기본으로 지워요. 사진은 서버로 전송하지 않습니다.", hook: "아이폰 사진(HEIC)을 JPG로, 여러 장 한꺼번에.", meta: "HEIC·HEIF → JPG · zip", kw: "heic jpg 변환 heic jpg heic 변환 heic to jpg heic 파일 열기 heic 열기 heif 변환 heif jpg 아이폰 사진 jpg 아이폰 사진 변환 아이폰 사진 안 열림 아이폰 사진 윈도우 아이폰 사진 컴퓨터 heic 뷰어 사진 확장자 변환 jpg 변환 위치 정보 지우기 gps 삭제" }, // P2-47
   { id: "qr", cat: "image", path: "/image/qr-code/", title: "QR코드 생성기", seo: "QR코드 생성기 — 무료 QR코드 만들기, 와이파이·링크·명함 QR", h1: "QR코드 생성기 — 링크·와이파이·명함 QR코드 무료로 만들기", desc: "링크나 와이파이, 명함 연락처를 QR코드로 만들어요. 가운데에 로고를 넣을 수 있고, PNG·SVG로 저장해요. 와이파이 안내 카드는 A6로 바로 인쇄돼요. 입력한 내용은 서버로 보내지 않습니다.", hook: "링크·와이파이·명함을 QR코드로, 로고도 넣어요.", meta: "PNG·SVG · 와이파이 카드", kw: "qr코드 만들기 qr코드 생성기 qr 코드 만들기 qr 생성 qr 생성기 qr코드 생성 qr 만들기 큐알코드 만들기 큐알 코드 큐알 만들기 무료 qr 무료 qr코드 와이파이 qr 와이파이 qr코드 wifi qr 와이파이 비밀번호 qr 링크 qr url qr 주소 qr 명함 qr 연락처 qr vcard 문자 qr 로고 qr qr코드 로고 qr 색 qr svg qr png qr 인쇄 qr code generator" }, // P2-48
   { id: "splitprint", cat: "pdf", path: "/image/split-print/", title: "이미지 분할 인쇄", seo: "이미지 분할 인쇄 — 포스터 분할 인쇄, 큰 그림을 A4 여러 장으로 나눠 인쇄", h1: "이미지 분할 인쇄 — 큰 그림을 A4·A3 여러 장으로 나눠 포스터처럼", desc: "사진이나 그림 한 장을 A4·A3·B4·레터 용지 여러 장에 나눠 인쇄하도록 PDF로 만들어요. 장 수나 완성 크기(cm)만 정하면 되고, 풀칠할 겹침과 자르는 선도 넣을 수 있어요. 이미지는 서버로 전송하지 않습니다.", hook: "큰 그림을 A4 여러 장으로 나눠 포스터처럼.", meta: "A4·A3·B4·레터 · PDF", kw: "분할 인쇄 분할인쇄 포스터 인쇄 포스터 분할 이미지 분할 사진 분할 큰 그림 인쇄 A4 여러장 인쇄 a4 나눠서 인쇄 크게 인쇄 대형 인쇄 현수막 인쇄 타일 인쇄 poster print 이어 붙이기 인쇄 여백 없이 인쇄" }, // P2-73
-  { id: "stockquiz", cat: "invest", path: "/invest/soxl-tqqq-koru/", title: "SOXL·TQQQ·KORU 주가 예측", seo: "SOXL·TQQQ·KORU 주가 예측 — 날짜 가린 실제 차트, 오를까 내릴까", h1: "SOXL·TQQQ·KORU 주가 예측 — 날짜를 가린 실제 차트로 오를까 내릴까", desc: "SOXL·TQQQ·KORU의 상장 이후 실제 일봉 종가에서 날짜를 가린 1개월·3개월·1년 차트가 나와요. 다음 거래일·일주일 뒤·한 달 뒤 종가가 오를지 맞히면 실제 결과와 날짜를 공개해요. 10문제를 다 풀면 백테스팅 요약이 나와요. 교육·재미용이며 투자 권유가 아니에요.", hook: "날짜를 가린 실제 차트. 내일 종가는 오를까 내릴까?", meta: "10문제 · 3분", kw: "soxl tqqq koru 주가 예측 주식 차트 맞히기 레버리지 etf 3배 반도체 나스닥 한국 백테스팅 투자 연습 오를까 내릴까 미국 주식" }, // P2-50
-  { id: "dca", cat: "invest", path: "/invest/dca-backtest/", title: "SOXL·TQQQ·KORU 적립식 백테스트", seo: "SOXL·TQQQ·KORU 적립식 백테스트 — 매달 사면 지금 얼마? 적립식 투자 계산", h1: "SOXL·TQQQ·KORU 적립식 백테스트 — 매달 샀다면 지금 얼마일까", desc: "SOXL·TQQQ·KORU를 시작 연월부터 매달 첫 거래일 종가에 같은 금액씩 샀다면 지금 얼마인지 실제 과거 가격으로 계산해요. 수익률과 최대 낙폭(MDD)이 나오고, 같은 돈을 처음에 한꺼번에 넣은 거치식과도 비교해요. 원·달러, 3종목 비교. 투자 권유가 아니에요.", hook: "매달 30만 원씩 TQQQ를 샀다면 지금 얼마?", meta: "실제 가격 · 3종목 비교", kw: "적립식 백테스트 적립식 투자 계산 적립식 계산기 적립식 투자 수익률 tqqq 적립식 soxl 적립식 koru 적립식 레버리지 etf 적립 매달 사면 매달 투자 매월 적립 dca 정액 적립 분할 매수 백테스트 백테스팅 거치식 비교 mdd 최대 낙폭 연환산 수익률 미국 주식 3배 나스닥 반도체 한국" }, // P2-52
+  { id: "stockquiz", cat: "invest", path: "/invest/soxl-tqqq-koru/", title: "SOXL·TQQQ·KORU 주가 예측", seo: "SOXL·TQQQ·KORU 주가 예측 — 날짜 가린 실제 차트, 오를까 내릴까", h1: "SOXL·TQQQ·KORU 주가 예측 — 날짜를 가린 실제 차트로 오를까 내릴까", desc: "SOXL·TQQQ·KORU의 상장 이후 실제 일봉 종가에서 날짜를 가린 1개월·3개월·1년 차트가 나와요. 다음 거래일·일주일 뒤·한 달 뒤 종가가 오를지 맞히면 결과와 날짜를 공개해요. 10문제를 풀면 백테스팅 요약이 나와요. 교육·재미용이며 투자 권유가 아니에요.", hook: "날짜를 가린 실제 차트. 내일 종가는 오를까 내릴까?", meta: "10문제 · 3분", kw: "soxl tqqq koru 주가 예측 주식 차트 맞히기 레버리지 etf 3배 반도체 나스닥 한국 백테스팅 투자 연습 오를까 내릴까 미국 주식" }, // P2-50
+  { id: "dca", cat: "invest", path: "/invest/dca-backtest/", title: "SOXL·TQQQ·KORU 적립식 백테스트", seo: "SOXL·TQQQ·KORU 적립식 백테스트 — 매달 사면 지금 얼마? 적립식 투자 계산", h1: "SOXL·TQQQ·KORU 적립식 백테스트 — 매달 샀다면 지금 얼마일까", desc: "SOXL·TQQQ·KORU를 시작 연월부터 매달 첫 거래일 종가에 같은 금액씩 샀다면 지금 얼마인지 실제 과거 가격으로 계산해요. 수익률과 최대 낙폭(MDD)이 나오고, 같은 돈을 처음에 한꺼번에 넣은 거치식과도 비교해요. 원·달러·3종목 비교. 투자 권유가 아니에요.", hook: "매달 30만 원씩 TQQQ를 샀다면 지금 얼마?", meta: "실제 가격 · 3종목 비교", kw: "적립식 백테스트 적립식 투자 계산 적립식 계산기 적립식 투자 수익률 tqqq 적립식 soxl 적립식 koru 적립식 레버리지 etf 적립 매달 사면 매달 투자 매월 적립 dca 정액 적립 분할 매수 백테스트 백테스팅 거치식 비교 mdd 최대 낙폭 연환산 수익률 미국 주식 3배 나스닥 반도체 한국" }, // P2-52
   { id: "avgdown", cat: "invest", path: "/invest/average-down/", title: "물타기 계산기", seo: "물타기 계산기 — 평단가 계산, 평균단가·추가매수 수량 역계산", h1: "물타기 계산기 — 주식 평단가 계산과 목표 평단 역계산", desc: "지금 평단과 보유 수량에 추가 매수 가격·수량을 여러 줄 넣으면 새 평단(평균단가), 총 수량, 총 투자금과 현재가 기준 수익률을 계산해요. 「평단을 얼마로 낮추려면 몇 주를 사야 하나」 역계산도 돼요. 원화·달러, 소수점 수량을 지원해요. 투자 권유가 아니에요.", hook: "추가 매수하면 평단이 얼마? 목표 평단까지 몇 주?", meta: "원화·달러 · 역계산", kw: "물타기 계산기 물타기 평단가 계산기 평단가 계산 평균단가 계산 평균 단가 평단 낮추기 평단 계산 추가매수 계산 추가 매수 주식 평단 주식 평균단가 불타기 분할매수 소수점 주식 미국 주식 국내 주식 목표 평단 역계산" }, // P2-51
-  { id: "ostax", cat: "invest", path: "/invest/overseas-stock-tax/", title: "해외주식 양도소득세 계산기", seo: `해외주식 양도소득세 계산기 ${OST.defaultYear} — 미국주식 양도세, 250만원 공제·22% 계산`, h1: "해외주식 양도소득세 계산기 — 미국주식 양도세, 250만 원 공제 뒤 22%", desc: "해외주식을 판 종목별 매수·매도 금액(원, 또는 달러와 매수·매도 결제일 환율)을 넣으면 손익을 통산하고 기본공제 250만 원을 뺀 뒤 양도소득세 20%와 지방소득세 2%를 계산해요. 과세 연도별 신고·납부 기한(다음 해 5월)도 알려 줘요. 참고용 추정치이고 투자 권유가 아니에요.", hook: "미국주식 팔았는데 세금 얼마? 250만 원 공제 뒤 22%", meta: "손익 통산 · 환율 반영", kw: "해외주식 양도세 해외주식 양도소득세 미국주식 세금 미국주식 양도세 미국 주식 양도세 계산기 양도소득세 계산 양도세 계산기 250만원 공제 기본공제 해외주식 세금 신고 해외주식 세금 계산 해외 주식 세금 22% 손익통산 손익 통산 환차익 환율 결제일 기준환율 5월 신고 홈택스 양도세 신고 절세 서학개미 나스닥 미장 해외 etf 세금 soxl tqqq 세금" }, // P2-53
-  { id: "compound", cat: "invest", path: "/invest/compound-dividend/", title: "복리 계산기 · 배당 계산기", seo: "복리 계산기 · 배당 계산기 — 적립식 월복리·연복리, 월배당 100만원 필요 투자금, 배당세 15.4%", h1: "복리 계산기 · 배당 계산기 — 적립식 복리와 월 배당 역계산", desc: "초기 원금과 매달 적립금, 연 수익률, 기간을 넣으면 몇 년 뒤 자산이 얼마인지 월복리·연복리로 계산해요. 72의 법칙과 물가를 뺀 실질 가치도 같이 나와요. 배당 탭에서는 연·월 배당(세전·세후 15.4%)을 계산하고, 월 배당 100만 원을 받으려면 얼마가 필요한지 거꾸로 구해요. 투자 권유가 아니에요.", hook: "매달 50만 원씩 20년 모으면? 월 배당 100만 원엔 얼마?", meta: "월복리·연복리 · 배당세 15.4%", kw: "복리 계산기 복리계산기 적립식 복리 적립식 복리 계산기 월복리 연복리 월복리 계산기 연복리 계산 복리 이자 계산 복리 수익률 복리의 마법 72의 법칙 미래 가치 fv 엑셀 fv 함수 적금 복리 투자 복리 매달 적립 매월 적립 원금 수익 물가 상승률 실질 가치 배당 계산기 배당금 계산기 배당금 계산 월배당 계산 월배당 계산기 배당 수익률 배당률 시가배당률 배당으로 월 100만원 월 100만원 배당 배당 생활 배당 투자 필요 투자금 배당세 배당소득세 15.4% 배당 세금 세후 배당 미국 배당 15% 배당 재투자 고배당 etf schd 금융소득 종합과세 2천만원" }, // P2-55
-  { id: "rsibt", cat: "invest", path: "/invest/rsi-backtest/", title: "RSI 매매 백테스트", seo: "RSI 매매 백테스트 — SOXL·TQQQ·KORU RSI 30 매수·70 매도 수익률", h1: "RSI 매매 백테스트 (SOXL·TQQQ·KORU) — RSI 30에 사고 70에 팔았다면", desc: "SOXL·TQQQ·KORU를 RSI가 30 이하일 때 사고 70 이상일 때 팔았다면 수익률이 얼마였을지 실제 과거 가격으로 계산해요. RSI 기간(기본 14), 손절 %, 수수료를 바꿔 볼 수 있고, 그냥 들고 있었을 때와 비교해요. 사고판 지점은 차트에 표시돼요. 투자 권유가 아니에요.", hook: "RSI 30에 사고 70에 팔았다면 TQQQ는?", meta: "실제 가격 · 일봉·주봉", kw: "rsi 백테스트 rsi 매매 rsi 30 매수 rsi 70 매도 rsi 전략 rsi 매매법 과매도 매수 과매수 매도 과매도 과매수 tqqq rsi soxl rsi koru rsi 보조지표 백테스트 기술적 지표 백테스팅 와일더 rsi 14 상대강도지수 손절 승률 mdd 최대 낙폭 레버리지 etf 미국 주식 3배 매매 전략 수익률" }, // P2-54
-  { id: "possize", cat: "invest", path: "/invest/stop-loss-position-size/", title: "손절·익절·포지션 계산기", seo: "손절·익절·포지션 계산기 — 손절가 계산, 몇 주 사야 하나, 손익비(R:R)·포지션 사이즈", h1: "손절·익절·포지션 계산기 — 손절가와 감당할 손실로 몇 주 살지, 손익비까지", desc: "진입가와 손절가, 감당할 손실(계좌의 % 또는 금액)을 넣으면 몇 주를 사야 하는지(포지션 사이즈) 계산해요. 익절가를 넣으면 손익비(R:R)와 본전 승률도 나오고, 가격 사다리 그림으로 보여 줘요. 롱·숏, 원·달러(환율), 소수 주식, 수수료도 넣을 수 있어요. 투자 권유가 아니에요.", hook: "계좌 1%만 잃으려면 몇 주? 손익비는?", meta: "롱·숏 · R:R · 본전 승률", kw: "손절 계산기 손절가 계산기 손절가 계산 손절 몇 퍼센트 손절 기준 손절 라인 익절 계산 익절 계산기 익절가 목표가 계산 포지션 사이즈 계산기 포지션 사이즈 포지션 계산기 포지션 크기 몇 주 사야 몇 주 살까 매수 수량 계산 리스크 관리 위험 관리 자금 관리 1% 규칙 2% 규칙 손익비 손익비 계산 손익비 계산기 r:r rr 리스크 리워드 risk reward 본전 승률 손익분기 승률 기대값 롱 숏 공매도 레버리지 마진 소수 주식 미국 주식 수수료 트레이딩 단타 스윙" }, // P2-56
+  { id: "ostax", cat: "invest", path: "/invest/overseas-stock-tax/", title: "해외주식 양도소득세 계산기", seo: `해외주식 양도소득세 계산기 ${OST.defaultYear} — 미국주식 양도세, 250만원 공제·22% 계산`, h1: "해외주식 양도소득세 계산기 — 미국주식 양도세, 250만 원 공제 뒤 22%", desc: "해외주식을 판 종목별 매수·매도 금액(원, 또는 달러와 결제일 환율)을 넣으면 손익을 통산하고 기본공제 250만 원을 뺀 뒤 양도소득세 20%와 지방소득세 2%를 계산해요. 신고·납부 기한(다음 해 5월)도 알려 줘요. 참고용 추정치이고 투자 권유가 아니에요.", hook: "미국주식 팔았는데 세금 얼마? 250만 원 공제 뒤 22%", meta: "손익 통산 · 환율 반영", kw: "해외주식 양도세 해외주식 양도소득세 미국주식 세금 미국주식 양도세 미국 주식 양도세 계산기 양도소득세 계산 양도세 계산기 250만원 공제 기본공제 해외주식 세금 신고 해외주식 세금 계산 해외 주식 세금 22% 손익통산 손익 통산 환차익 환율 결제일 기준환율 5월 신고 홈택스 양도세 신고 절세 서학개미 나스닥 미장 해외 etf 세금 soxl tqqq 세금" }, // P2-53
+  { id: "compound", cat: "invest", path: "/invest/compound-dividend/", title: "복리 계산기 · 배당 계산기", seo: "복리 계산기 · 배당 계산기 — 적립식 월복리·연복리, 월배당 100만원 필요 투자금, 배당세 15.4%", h1: "복리 계산기 · 배당 계산기 — 적립식 복리와 월 배당 역계산", desc: "초기 원금과 매달 적립금, 연 수익률, 기간을 넣으면 몇 년 뒤 자산이 얼마인지 월복리·연복리로 계산해요. 배당 탭에서는 연·월 배당(세전·세후 15.4%)을 계산하고, 월 배당 100만 원을 받으려면 얼마가 필요한지 거꾸로 구해요. 투자 권유가 아니에요.", hook: "매달 50만 원씩 20년 모으면? 월 배당 100만 원엔 얼마?", meta: "월복리·연복리 · 배당세 15.4%", kw: "복리 계산기 복리계산기 적립식 복리 적립식 복리 계산기 월복리 연복리 월복리 계산기 연복리 계산 복리 이자 계산 복리 수익률 복리의 마법 72의 법칙 미래 가치 fv 엑셀 fv 함수 적금 복리 투자 복리 매달 적립 매월 적립 원금 수익 물가 상승률 실질 가치 배당 계산기 배당금 계산기 배당금 계산 월배당 계산 월배당 계산기 배당 수익률 배당률 시가배당률 배당으로 월 100만원 월 100만원 배당 배당 생활 배당 투자 필요 투자금 배당세 배당소득세 15.4% 배당 세금 세후 배당 미국 배당 15% 배당 재투자 고배당 etf schd 금융소득 종합과세 2천만원" }, // P2-55
+  { id: "rsibt", cat: "invest", path: "/invest/rsi-backtest/", title: "RSI 매매 백테스트", seo: "RSI 매매 백테스트 — SOXL·TQQQ·KORU RSI 30 매수·70 매도 수익률", h1: "RSI 매매 백테스트 (SOXL·TQQQ·KORU) — RSI 30에 사고 70에 팔았다면", desc: "SOXL·TQQQ·KORU를 RSI가 30 이하일 때 사고 70 이상일 때 팔았다면 수익률이 얼마였을지 실제 과거 가격으로 계산해요. RSI 기간(기본 14), 손절 %, 수수료를 바꿔 볼 수 있고, 그냥 들고 있었을 때와 비교해요. 투자 권유가 아니에요.", hook: "RSI 30에 사고 70에 팔았다면 TQQQ는?", meta: "실제 가격 · 일봉·주봉", kw: "rsi 백테스트 rsi 매매 rsi 30 매수 rsi 70 매도 rsi 전략 rsi 매매법 과매도 매수 과매수 매도 과매도 과매수 tqqq rsi soxl rsi koru rsi 보조지표 백테스트 기술적 지표 백테스팅 와일더 rsi 14 상대강도지수 손절 승률 mdd 최대 낙폭 레버리지 etf 미국 주식 3배 매매 전략 수익률" }, // P2-54
+  { id: "possize", cat: "invest", path: "/invest/stop-loss-position-size/", title: "손절·익절·포지션 계산기", seo: "손절·익절·포지션 계산기 — 손절가 계산, 몇 주 사야 하나, 손익비(R:R)·포지션 사이즈", h1: "손절·익절·포지션 계산기 — 손절가와 감당할 손실로 몇 주 살지, 손익비까지", desc: "진입가와 손절가, 감당할 손실(계좌의 % 또는 금액)을 넣으면 몇 주를 사야 하는지(포지션 사이즈) 계산해요. 익절가를 넣으면 손익비(R:R)와 본전 승률도 나와요. 롱·숏, 원·달러(환율), 소수 주식, 수수료도 넣을 수 있어요. 투자 권유가 아니에요.", hook: "계좌 1%만 잃으려면 몇 주? 손익비는?", meta: "롱·숏 · R:R · 본전 승률", kw: "손절 계산기 손절가 계산기 손절가 계산 손절 몇 퍼센트 손절 기준 손절 라인 익절 계산 익절 계산기 익절가 목표가 계산 포지션 사이즈 계산기 포지션 사이즈 포지션 계산기 포지션 크기 몇 주 사야 몇 주 살까 매수 수량 계산 리스크 관리 위험 관리 자금 관리 1% 규칙 2% 규칙 손익비 손익비 계산 손익비 계산기 r:r rr 리스크 리워드 risk reward 본전 승률 손익분기 승률 기대값 롱 숏 공매도 레버리지 마진 소수 주식 미국 주식 수수료 트레이딩 단타 스윙" }, // P2-56
   { id: "linebreak", cat: "text", path: "/text/line-break-remover/", title: "줄바꿈 제거 · 공백 정리", seo: "줄바꿈 제거 · 공백 정리 — PDF 복사 줄바꿈 없애기, 엔터 제거, 공백 제거", h1: "줄바꿈 제거 · 공백 정리 — PDF에서 복사한 글의 깨진 줄바꿈까지", desc: "PDF에서 복사해 문장 중간마다 끊긴 줄을 이어 붙여요. 문단 구분은 그대로 살아요. 연속 공백이나 NBSP처럼 눈에 안 보이는 문자도 정리하고, 엔터를 다 지워 한 줄로 만들 수도 있어요. 입력한 글은 저장하지 않습니다.", hook: "PDF 복사 줄바꿈 복구, 엔터·공백 한 번에 정리.", meta: "전후 글자수 비교", kw: "줄바꿈 제거 줄바꿈 없애기 줄바꿈 삭제 줄 바꿈 엔터 제거 엔터 없애기 엔터 삭제 개행 제거 개행문자 줄넘김 한 줄로 만들기 한줄로 PDF 줄바꿈 PDF 복사 줄바꿈 PDF 붙여넣기 PDF 텍스트 정리 공백 제거 공백 없애기 띄어쓰기 제거 연속 공백 스페이스 제거 빈 줄 제거 빈줄 삭제 탭 제거 전각 공백 nbsp 제로폭 공백 보이지 않는 문자 특수 공백 하이픈 텍스트 정리 글 정리 문단 정리 line break remover remove line breaks whitespace" }, // P2-57
   { id: "readtime", cat: "text", path: "/text/reading-time/", title: "읽기 시간 계산기", seo: "읽기 시간 계산기 — 읽는 시간·발표 시간, 원고지 매수 계산", h1: "읽기 시간 계산기 — 읽는 시간, 발표 시간, 원고지 매수까지", desc: "글을 붙여 넣으면 읽는 데 몇 분, 발표하면 몇 분 걸릴지 바로 나와요. 200자 원고지 매수와 60자 넘는 긴 문장도 짚어 줘요. 기준 속도는 직접 바꿀 수 있어요. 입력한 글은 저장하지 않습니다.", hook: "발표 원고가 몇 분짜리인지, 원고지 몇 매인지.", meta: "읽기·발표 · 원고지 · 긴 문장", kw: "읽기 시간 읽는 시간 읽는데 걸리는 시간 독서 시간 리딩 타임 reading time 발표 시간 발표 시간 계산 말하기 시간 스피치 시간 대본 시간 원고 시간 1분 스피치 3분 스피치 5분 발표 몇 자 원고지 원고지 매수 원고지 계산 200자 원고지 원고지 몇 장 매수 계산 문장 수 문장 길이 평균 문장 길이 긴 문장 가독성 가독성 검사 키워드 빈도 단어 빈도 빈출 단어 키워드 분석 블로그 글 분석 글 분석 단어 수 wpm 분당 글자" }, // P2-57
   { id: "emoji", cat: "text", path: "/text/emoji-special-characters/", title: "이모지 · 특수문자 복사", seo: "이모지 복사 · 특수문자 모음 — 하트 이모지, 주식·인스타 감성 특수문자, 텍스트 이모티콘", h1: "이모지 · 특수문자 복사 — 상황별 이모지, 특수문자 모음, 텍스트 이모티콘까지", desc: "업무 공지나 블로그 제목에 넣을 이모지와 특수문자를 한글로 찾아요. 누르면 바로 복사되고, 뜻도 같이 보여요. 동그라미 숫자(①)나 (╥﹏╥) 같은 텍스트 이모티콘도 있어요.", hook: "상황별 이모지·특수문자, 누르면 바로 복사.", meta: "1,800여 개 · 뜻 풀이 · 템플릿", kw: "이모지 이모지 복사 이모티콘 이모티콘 복사 특수문자 특수문자 복사 특수기호 기호 모음 특수문자 모음 특수문자표 하트 특수문자 하트 이모지 하트 기호 하트 복사 ♥ ♡ 별 특수문자 별 기호 ★ ☆ 화살표 특수문자 화살표 기호 → 당구장 표시 ※ 체크 표시 체크 이모지 ✔ ✅ 동그라미 숫자 원문자 원숫자 ① 괄호 숫자 낫표 겹낫표 「」 『』 꺾쇠 말머리 기호 글머리 기호 블로그 꾸미기 인스타 꾸미기 목록 꾸미기 번호 이모지 1\uFE0F⃣ 숫자 이모지 일괄 삽입 줄 앞에 이모지 구분선 emoji copy special characters symbols 웃는 이모지 우는 이모지 웃는 얼굴 이모지 하트 이모지 종류 불 이모지 불 이모지 의미 로켓 이모지 로켓 이모지 의미 박수 이모지 엄지척 이모지 반짝이 이모지 주식 이모지 주식 상승 이모지 상승 차트 이모지 돈 이모지 돈 이모지 복사 재테크 이모지 공모주 이모지 과녁 이모지 트로피 이모지 확성기 이모지 공지 이모지 압정 이모지 업무 이모지 인스타 특수문자 인스타 감성 특수문자 인스타 스토리 이모지 카톡 상태메시지 이모지 카톡 이모지 블로그 제목 특수문자 네이버 블로그 꾸미기 쇼츠 제목 특수문자 유튜브 설명란 이모지 다이어리 이모지 감성 다이어리 깃허브 이모지 README 이모지 github emoji shortcode 텍스트 이모티콘 카오모지 kaomoji 오마이갓 이모티콘 디스코드 이모티콘 로마 숫자 특수문자 Ⅰ Ⅱ Ⅲ 십자가 특수문자 꽃 특수문자 깃발 이모지 구분선 특수문자 이모지 의미 이모지 뜻 윈도우 이모지 단축키 윈도우 마침표 맥 이모지 단축키 아이폰 이모지 갤럭시 이모지" }, // P2-57, P2-68 상황별 탭·특수문자·텍스트 이모티콘·의미
   { id: "instafont", cat: "text", path: "/text/insta-font/", title: "인스타 폰트 변환기", seo: "인스타 폰트 변환기 — 인스타그램 글씨체 바꾸기, 굵게·필기체·이중선 영문 특수문자", h1: "인스타 폰트 변환기 — 영문·숫자를 𝐁𝐨𝐥𝐝 𝓢𝓬𝓻𝓲𝓹𝓽 Ⓒⓘⓡⓒⓛⓔ로", desc: "영문과 숫자를 굵게(𝐁𝐨𝐥𝐝)나 필기체(𝓢𝓬𝓻𝓲𝓹𝓽) 같은 24가지 모양으로 바꿔 하나씩 복사해요. 인스타그램 소개나 카톡 프로필에 붙여 넣으면 그대로 보여요. 한글에는 괄호·기호 꾸밈만 붙일 수 있어요.", hook: "인스타 소개글 영문을 𝓢𝓬𝓻𝓲𝓹𝓽·𝐁𝐨𝐥𝐝로.", meta: "24가지 글씨 · 한글 꾸밈", kw: "인스타 폰트 인스타 폰트 변환기 인스타그램 폰트 인스타그램 폰트 변환기 인스타 글씨체 인스타 글꼴 인스타 소개 폰트 인스타 바이오 인스타 닉네임 특수문자 영어 폰트 변환 영어 특수문자 영어 필기체 필기체 변환 굵은 글씨 볼드체 이탤릭 고딕체 이중선 동그라미 영어 네모 영어 취소선 밑줄 텍스트 폰트 생성기 글씨체 변환기 fancy text font generator instagram fonts 카톡 프로필 꾸미기 감성 닉네임" }, // P2-68
-  { id: "aptmap", cat: "house", path: "/apt-map/", title: "역세권 아파트 지도", seo: "역세권 아파트 지도 — 사회초년생 20평대 실거래가, 가격대별 2억대·3억대·4억대", h1: "역세권 아파트 지도", desc: "역에서 직선 1km 안에 있는 300세대 이상, 전용 40~60㎡(20평대) 아파트를 지도에 띄워요. 가격은 국토교통부 실거래가 중위값이고, 2억 미만부터 8억대까지 가격대별로 나눠 봐요. 「도보 10분 이내만」(직선 500m)을 켜면 더 가까운 단지만 남아요. 거래 완료 기록이라 지금 호가와 다를 수 있고, 투자 권유가 아니에요.", hook: "20평대 역세권 아파트, 가격대별로 지도에서.", meta: "실거래 중위값 · 역 1km · 매달 갱신", kw: "아파트 지도 역세권 아파트 역세권 아파트 지도 역세권 20평대 20평대 아파트 24평 전용 59 전용 49 소형 아파트 싼 아파트 제일 싼 아파트 저렴한 아파트 2억 아파트 3억 아파트 4억 아파트 5억 아파트 2억대 3억대 4억대 아파트 실거래가 실거래가 조회 아파트 시세 아파트 가격 지하철역 근처 아파트 역 근처 아파트 도보 10분 사회초년생 내 집 마련 첫 집 신혼부부 아파트 서울 경기 인천 부산 대구 수도권 아파트 아파트 매매 국토부 실거래" }, // P2-63b
+  { id: "aptmap", cat: "house", path: "/apt-map/", title: "역세권 아파트 지도", seo: "역세권 아파트 지도 — 사회초년생 20평대 실거래가, 가격대별 2억대·3억대·4억대", h1: "역세권 아파트 지도", desc: "역에서 직선 1km 안에 있는 300세대 이상, 전용 40~60㎡(20평대) 아파트를 지도에 띄워요. 가격은 국토교통부 실거래가 중위값이고, 2억 미만부터 8억대까지 가격대별로 나눠 봐요. 거래 완료 기록이라 지금 호가와 다를 수 있고, 투자 권유가 아니에요.", hook: "20평대 역세권 아파트, 가격대별로 지도에서.", meta: "실거래 중위값 · 역 1km · 매달 갱신", kw: "아파트 지도 역세권 아파트 역세권 아파트 지도 역세권 20평대 20평대 아파트 24평 전용 59 전용 49 소형 아파트 싼 아파트 제일 싼 아파트 저렴한 아파트 2억 아파트 3억 아파트 4억 아파트 5억 아파트 2억대 3억대 4억대 아파트 실거래가 실거래가 조회 아파트 시세 아파트 가격 지하철역 근처 아파트 역 근처 아파트 도보 10분 사회초년생 내 집 마련 첫 집 신혼부부 아파트 서울 경기 인천 부산 대구 수도권 아파트 아파트 매매 국토부 실거래" }, // P2-63b
 ];
 const UTIL_RANK = ["pdfmerge", "img2pdf", "pdf2img", "charcount", "imgcompress", "removebg", "imgmerge", "heic", "qr", "timer", "pdfsplit", "salary", "juhyu", "severance", "unemp", "age", "pyeong", "stopwatch", "docx2pdf", "hwpview", "dday", "stockquiz", "avgdown", "dca", "ostax", "rsibt", "compound", "possize", "linebreak", "readtime", "emoji", "instafont", "aptmap", "splitprint"]; // P2-73 splitprint // P2-68 instafont // P2-63b aptmap // P2-57 linebreak·readtime·emoji // P2-56 possize // P2-55 compound // P2-50 stockquiz(투자) // P2-51 avgdown // P2-52 dca // P2-53 ostax // P2-54 rsibt // P2-45 돈 계산기 4종, P2-46 imgmerge, P2-47 heic, P2-48 qr
 const NEXT = {
@@ -321,6 +326,7 @@ for (const x of [...TOOLS, ...UTILS]) {
   x.seo = x.seo || longH1; // 옛 h1(검색어가 든 긴 제목)을 <title>로
   x.kw = [...new Set([x.title, longH1.split(" — ")[0], ...(x.kw || "").split(" ")].filter(Boolean))].join(" "); // 옛 이름으로 찾아도 나오게
   x.longH1 = longH1;
+  x.oldTitle = x.title; // P2-86 본문 속 「옛 이름」도 내부 링크로 잇기 위해 남김
   x.title = n; x.h1 = n;
   const P = PAGE_OBJ[x.id];
   if (P) { P.longH1 = P.h1; P.title = n; P.h1 = n; }
@@ -497,17 +503,32 @@ function insertAfterHead(body, html) {
 // 구조화 데이터(FAQPage 등)는 <head>에 그대로. 광고 칸은 접힌 상자 안에 두지 않고 상자 바로 뒤로 꺼냄. 시험 기록(tool-meta)은 상자 안 맨 끝
 const MORE = "<!--pt-more-->";
 const AD_RE = /<div class="ad[^"]*" aria-label="광고">[\s\S]*?<\/script><\/div>/g;
-function foldMore(body, tmeta = "") {
+function foldMore(body, tmeta = "", label = "자세히 보기") {
   const i = body.indexOf(MORE);
   let end = body.lastIndexOf("</article>");
   if (end < i) end = body.length;
   const ads = [];
   const inner = body.slice(i + MORE.length, end).replace(AD_RE, (m) => (ads.push(m), ""));
-  return `${body.slice(0, i)}<details class="more"><summary>자세히 보기</summary><div class="more-body">${inner}${tmeta}</div></details>${ads.join("")}${body.slice(end)}`;
+  return `${body.slice(0, i)}<details class="more"><summary>${esc(label)}</summary><div class="more-body">${inner}${tmeta}</div></details>${ads.join("")}${body.slice(end)}`;
+}
+// P2-86 접기 제목: 「자세히 보기」 대신 쪽 주제가 드러나는 말(툴 → 「○○ 사용법과 주의사항」). layout({ more })로 따로 줄 수도 있음
+const MORE_FUN = { draw: "쓰는 법과 활용", tarot: "보는 법과 카드 해석", saju: "보는 법과 풀이 기준", personality: "검사 방법과 유형 해석" };
+function moreLabel(p, body, site) {
+  if (p === "/" ) return site === "play-home" ? `${cfg.playName} 소개와 게임 고르는 법` : `${cfg.siteName} 소개와 툴마다 하는 일`;
+  const ut = UTILS.find((x) => x.path === p);
+  if (ut) return `${ut.title} 사용법과 주의사항`;
+  const tl = TOOLS.find((x) => x.path === p);
+  if (tl) return `${tl.title} ${MORE_FUN[tl.id] || (tl.cat === "fun" ? "보는 법과 결과 해석" : "하는 법과 결과 해석")}`;
+  const ck = Object.keys(UCATS).find((k) => p === `/${k}/`);
+  if (ck) return `${UCATS[ck].name} 툴, 상황별로 고르는 법`;
+  if (p === PLAY.path) return `${PLAY.name} 게임 고르는 법`;
+  if (p === "/guide/") return "가이드 읽는 법과 글마다 다루는 내용";
+  if (p.startsWith("/guide/")) { const h = (body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1]; if (h) return `${h.replace(/<[^>]+>/g, "").split(" — ")[0].trim()} 본문 읽기`; }
+  return "자세히 보기";
 }
 
 // P2-77 play: 오락실 쪽 화면(메뉴·푸터·로고)인지. 경로로 정하고, 오락실 첫 화면처럼 경로가 겹치는 쪽은 site로 지정
-function layout({ title: title0, desc: desc0, path: p, body, scripts = [], jsonld = [], noindex = false, ogType = "website", fullTitle = false, wide = false, csp = false, vendor = [], site = "" }) {
+function layout({ title: title0, desc: desc0, path: p, body, scripts = [], jsonld = [], noindex = false, ogType = "website", fullTitle = false, wide = false, csp = false, vendor = [], site = "", more = "" }) {
   const play = site ? site.startsWith("play") : isPlayPath(p);
   const own = play && SPLIT; // 오락실이 자기 주소(play.)로 따로 서 있는지
   const siteNm = own ? cfg.playName : cfg.siteName;
@@ -517,7 +538,7 @@ function layout({ title: title0, desc: desc0, path: p, body, scripts = [], jsonl
   const pageTitle = fullTitle || `${title} | ${siteNm}`.length > 40 ? title : `${title} | ${siteNm}`;
   if (!noindex && site !== "play-home") sitemap.push(p);
   const tmeta = toolMetaHtml(p); // P2-75 툴 페이지 머리 아래 「마지막 업데이트 · 시험한 방법」
-  if (body.includes(MORE)) body = foldMore(body, tmeta); // P2-83 툴·게임·운세 아래 긴 글은 「자세히 보기」 한 줄로 접음(시험 기록도 그 안 맨 끝)
+  if (body.includes(MORE)) body = foldMore(body, tmeta, more || moreLabel(p, body, site)); // P2-83 툴·게임·운세 아래 긴 글은 「자세히 보기」 한 줄로 접음(시험 기록도 그 안 맨 끝)
   else if (tmeta) body = body.includes("</article>") ? body.replace(/<\/article>(?![\s\S]*<\/article>)/, tmeta + "</article>") : insertAfterHead(body, tmeta); // 12/4 홈·툴 정리: 툴이 제목 바로 아래 오게 맨 끝으로
   const ld = [...siteLd(own), ...cleanLd(jsonld)];
   const canon = site === "play-home" ? cfg.playUrl + "/" : abs(p);
@@ -666,7 +687,7 @@ const POP_NAME = { hwpview: "한글 파일 열기", salary: "연봉 실수령액
 const HOME_H1 = "PDF 합치기부터 연봉 계산까지 설치 없이 브라우저에서 바로 끝내는 툴"; // P2-83 대표님 3줄 제목(COO 문안)
 const HOME_H1_LINES = ["PDF 합치기부터 연봉 계산까지", "설치 없이 브라우저에서", "바로 끝내는 툴"]; // 줄마다 안 꺾이게(.h1-line nowrap)
 const HOME_SUB = cfg.tagline; // 「직장인을 위한 문서·사진·계산 툴 모음」
-const HOME_DESC = `${cfg.tagline}. 서류 작업(PDF 합치기·나누기, JPG PDF 변환, HWP·DOCX 문서 열기), 이미지 작업(용량 줄이기, HEIC JPG 변환, 배경 지우기), 글쓰기(글자수 세기), 계산기(연봉 실수령액·퇴직금·실업급여), 날짜·시간, 부동산(평수 계산)까지 설치·가입 없이 브라우저에서 바로 써 보세요.`;
+const HOME_DESC = `${cfg.tagline}. PDF 합치기·나누기, HWP·DOCX 문서 열기, 사진 용량 줄이기, 글자수 세기, 연봉 실수령액·퇴직금 계산까지 설치·가입 없이 브라우저에서 바로 써 보세요.`; // P2-86 150자 안쪽으로
 const HOME_CAT_ORDER = ["pdf", "image", "text", "calc", "time", "house"]; // P2-78 추가 G 6묶음(⑥ 내 집 마련) // P2-78 상황별 5묶음 순서: 서류 낼 때 → 사진 올릴 때 → 글 쓸 때 → 월급·퇴사 계산 → 날짜·시간·생활 (P2-77 6분류 → 5묶음, 주소 그대로)
 const searchForm = (ph, label) => `<form class="search" role="search" action="${u("/")}">
     <label for="tool-q">${label}</label>
@@ -694,7 +715,7 @@ const tcatHtml = (k, tools, o = {}) => { const name = o.name || UCATS[k].name, h
   <div class="tgrid">${cats.map((k) => tcatHtml(k, utilsIn(k))).join("")}</div>
 </section>
 ${adSlotFixed("home")}
-${MORE}<section class="prose home-about-text"><h2>${esc(cfg.siteName)}는 이런 곳이에요</h2>${fill(pages.home.intro).split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}<p>자주 여는 툴은 툴 화면에서 제목 옆 ☆를 눌러 두세요. 다음에 오면 검색창 아래에 바로 떠요. 결과가 이상하거나 이런 툴이 있었으면 싶을 때는 <a href="${u("/contact/")}">문의</a>로 메일 주시면 돼요. 고친 내용은 <a href="${u("/updates/")}">업데이트 기록</a>에 남겨요.</p><h2>툴마다 하는 일</h2><ul>${MAIN_UTILS.map((x) => `<li><a href="${u(x.path)}">${esc(x.title)}</a>: ${esc(x.hook)}</li>`).join("")}</ul></section>`; // P2-83 툴 이름 아래 설명 줄을 빼서 줄어든 본문은 소개 글을 「자세히 보기」로 접어 둠(색인 1,000자)
+${MORE}<section class="prose home-about-text"><h2>${esc(cfg.siteName)}는 이런 곳이에요</h2>${introHtml(pages.home.intro)}<p>자주 여는 툴은 툴 화면에서 제목 옆 ☆를 눌러 두세요. 다음에 오면 검색창 아래에 바로 떠요. 결과가 이상하거나 이런 툴이 있었으면 싶을 때는 <a href="${u("/contact/")}">문의</a>로 메일 주시면 돼요. 고친 내용은 <a href="${u("/updates/")}">업데이트 기록</a>에 남겨요.</p><h2>툴마다 하는 일</h2><ul>${MAIN_UTILS.map((x) => `<li><a href="${u(x.path)}">${esc(x.title)}</a>: ${esc(x.hook)}</li>`).join("")}</ul></section>`; // P2-83 툴 이름 아래 설명 줄을 빼서 줄어든 본문은 소개 글을 「자세히 보기」로 접어 둠(색인 1,000자)
   write("/", layout({ title: `${cfg.siteName} — ${HOME_H1}`, fullTitle: true, wide: true, scripts: ["home.js"], desc: HOME_DESC, path: "/", body }));
 }
 
@@ -704,11 +725,7 @@ ${MORE}<section class="prose home-about-text"><h2>${esc(cfg.siteName)}는 이런
 //   P2-83 미니멀: 히어로(두 줄 제목 + 한 줄 설명 | 검색·즐겨찾기) → 오래 즐기는 게임 큰 카드 3장 → 서랍 3칸 → 펭귄 툴즈로 가는 한 줄 → 「자세히 보기」(소개 글)
 //   (작은 제목·가장 많이 하는 8개 줄·NEW 띠·서랍 바로 가기 칩·소개 상자 삭제)
 const LONG_GAMES = ["rpg", "hellchosun", "life"]; // 맨 위 큰 카드(플레이 시간이 긴 게임) // P2-77b P2-37처럼 3장
-const PLAY_ABOUT = [
-  `${cfg.playName}는 ${cfg.siteName}를 운영하는 ${cfg.operator}가 만든 놀이 공간이에요. 일할 때 쓰는 툴은 펭귄 툴즈에 두고, 쉬어 갈 때 하는 게임·운세·투자 연습은 여기로 따로 뺐어요. 설치나 가입 없이 주소만 열면 바로 시작해요. 입력한 생년월일·이름·답은 지금 쓰는 브라우저 안에서만 계산하고요.`,
-  "커닝냥이나 블록 쌓기 같은 짧은 게임은 한 판 3분이면 끝나요. 길게 하고 싶다면 펭귄 RPG(약 1시간)나 헬조선에서 살아남기(한 판 15~30분)가 있죠. RPG는 자동 저장돼서 며칠에 나눠 해도 돼요. 기록은 이 기기의 브라우저에만 남고, 순위표에 이름을 올릴 때만 닉네임과 점수가 저장돼요.",
-  "띠별 운세·타로·사주·성격 테스트는 재미로 보는 콘텐츠예요. 의학·심리·재정·법률 판단의 근거로 쓰지는 마세요. 투자 연습 툴도 레버리지 ETF의 실제 과거 가격으로 하는 교육·재미용 계산이고, 투자 권유가 아니에요.",
-];
+const PLAY_ABOUT = pages.playHome.intro; // P2-86 05팀이 고칠 수 있게 content/pages.mjs로 옮김(글은 그대로)
 const playHomeHtml = () => {
   const featCard = (id) => { const x = toolById[id]; return `<li class="has-fav">${favBtn(x, "fav-tile")}<a class="arc-feat t-${x.cat}" href="${u(x.path)}"><span class="fun-art">${ART[x.id]}</span><span class="ff-body"><b>${esc(x.title)}</b></span><span class="ff-go">플레이 ›</span></a></li>`; }; // P2-83 그림 + 이름만
   const cabs = [
@@ -728,7 +745,7 @@ const playHomeHtml = () => {
   <h2 id="toolbox-h" class="sr">모두 보기</h2>
   <div class="cabinet">${cabs.map((c) => `<div class="cab cab-big" id="cab-${c.k}">${drawerHtml({ tone: c.k, name: c.name, href: c.href, tools: c.tools, tag: "h3" })}</div>`).join("")}</div>
 </section>
-${MORE}<section class="prose home-about-text"><h2>${esc(cfg.playName)}은 이런 곳이에요</h2>${PLAY_ABOUT.map((p) => `<p>${esc(p)}</p>`).join("")}<h2>하나씩 보면</h2><ul>${PLAY_ITEMS.map((x) => `<li><a href="${u(x.path)}">${esc(x.title)}</a>: ${esc(x.hook)}</li>`).join("")}</ul><h2>한 판 길이로 고르기</h2><ul>${Object.entries(PLAY_TIME).map(([id, tm]) => `<li><a href="${u(toolById[id].path)}">${esc(toolById[id].title)}</a>: ${esc(tm)}</li>`).join("")}</ul><p>점심시간에는 ${esc(toolById.examcat.title)}처럼 짧은 게임이 맞고, 퇴근 뒤에 길게 하고 싶으면 펭귄 RPG를 골라 보세요.</p></section>
+${MORE}<section class="prose home-about-text"><h2>${esc(cfg.playName)}은 이런 곳이에요</h2>${introHtml(PLAY_ABOUT)}<h2>하나씩 보면</h2><ul>${PLAY_ITEMS.map((x) => `<li><a href="${u(x.path)}">${esc(x.title)}</a>: ${esc(x.hook)}</li>`).join("")}</ul><h2>한 판 길이로 고르기</h2><ul>${Object.entries(PLAY_TIME).map(([id, tm]) => `<li><a href="${u(toolById[id].path)}">${esc(toolById[id].title)}</a>: ${esc(tm)}</li>`).join("")}</ul><p>점심시간에는 ${esc(toolById.examcat.title)}처럼 짧은 게임이 맞고, 퇴근 뒤에 길게 하고 싶으면 펭귄 RPG를 골라 보세요.</p></section>
 ${adSlot("play-home")}`;
 };
 
@@ -1046,7 +1063,7 @@ ZODIAC_KEYS.forEach((k, i) => {
     <div class="mn-scroll" id="mn-scroll"><div class="mn-board" id="mn-board" role="application" tabindex="0" aria-label="지뢰찾기 판"></div></div>
   </div>
   <p class="hint mn-help">PC: 왼쪽 클릭 열기, 오른쪽 클릭 깃발<br>휴대폰: 탭 열기, 길게 누르면 깃발</p>
-  <section class="mn-best" aria-labelledby="mn-best-h"><h3 id="mn-best-h">내 최고 기록 <small>이 기기에만 저장</small></h3>
+  <section class="mn-best" aria-labelledby="mn-best-h"><h2 id="mn-best-h">내 최고 기록 <small>이 기기에만 저장</small></h2>
     <table><thead><tr><th scope="col">난이도</th><th scope="col">최고 기록</th><th scope="col">성공 / 판</th></tr></thead><tbody id="mn-best"></tbody></table>
     <button class="mn-reset" type="button" data-act="reset-best">기록 지우기</button>
   </section>
@@ -1266,6 +1283,12 @@ ${(h.sections || []).map((x) => `<h2>${t(x.h)}</h2>${x.p ? `<p>${t(x.p)}</p>` : 
 </section>`,
   };
 }
+// P2-86 meta description을 150자 안쪽으로: 앞부분(head) 뒤에 rest의 문장을 들어가는 만큼만 붙임(문장 중간에서 자르지 않음)
+function fitDesc(head, rest, max = 150) {
+  let out = head;
+  for (const sen of fill(rest).split(/(?<=\.)\s+/)) { if ([...`${out} ${sen}`].length > max) break; out = `${out} ${sen}`; }
+  return out;
+}
 // 실용 툴 카테고리 페이지 (/pdf/ /image/ /text/ /calc/)
 for (const [k, c] of Object.entries(UCATS)) {
   const list = c.ids ? c.ids.map((id) => utilById[id]) : utilsIn(k); // P2-49 운세·재미 포함 // P2-78 주제 쪽(house)은 정해 둔 툴만
@@ -1281,7 +1304,7 @@ ${(() => { const g = hubGuideHtml(k); const others = [...Object.entries(UCATS).f
 ${MORE}<section class="prose"><p>${esc(c.desc)}</p>${inv ? `<p>${esc(STOCK_WARN)}</p>` : ""}</section>${g.pick}
 ${fun ? FUN_EXTRA() : ""}
 ${g.prose}`; })() /* P2-83 허브: 제목·첫 문장 → 툴 목록(그림+이름) → 다른 묶음 한 줄 → 「자세히 보기」(상황별 고르기·바로가기 칩·안내 글). 다른 묶음 카드 격자는 한 줄 링크로 */}`;
-  write(`/${k}/`, layout({ title: c.seo || `${c.name} 툴 — 무료` /* P2-49 seo */, desc: `${hubH1} 모음: ${list.map((x) => x.title).join(", ")}. ${c.desc}`, path: `/${k}/`, body, wide: true /* P2-77b 홈과 같은 넓이 */, jsonld: [crumbs(items)] }));
+  write(`/${k}/`, layout({ title: c.seo || `${c.name} 툴 — 무료` /* P2-49 seo */, desc: fitDesc(`${hubH1} 모음: ${list.map((x) => x.title).join(", ")}.`, c.desc) /* P2-86 150자 안쪽: 뒤 문장부터 뺌 */, path: `/${k}/`, body, wide: true /* P2-77b 홈과 같은 넓이 */, jsonld: [crumbs(items)] }));
 }
 
 // 파일 넣는 칸(공통). input이 칸 전체를 덮어서 누르거나 끌어다 놓으면 파일이 들어감
@@ -1371,6 +1394,26 @@ function toolGuideHtml(tool) {
   return `<section class="reco rel-guides"><h2>${same.length ? `「${esc(UCATS[tool.cat].name)}」 가이드` : "툴 사용 가이드"}</h2>${same.length ? `<ul class="gb-list">${same.map((g) => `<li><a href="${u(g.path)}"><b>${esc(fill(g.title).split(" — ")[0])}</b></a></li>`).join("")}</ul>` : ""}<p class="gb-more"><a href="${u("/guide/")}">가이드 전체 보기 ›</a></p></section>`;
 }
 
+// ---------- P2-86 접기 글 속 툴 이름 → 내부 링크 ----------
+// 원고에 「이미지 용량 줄이기」처럼 툴 이름을 낫표로 적은 곳의 첫 번째만 그 툴로 잇는다(같은 사이트 툴만, 자기 자신·제목·이미 링크 안은 건너뜀, 쪽마다 최대 max개).
+// 글은 그대로 두고 <a>만 씌움 → 글자 수·문장 변화 없음
+const LINK_NAME = (() => { const m = new Map(); for (const x of UTILS) for (const n of [x.title, x.oldTitle, x.longH1 && x.longH1.split(" — ")[0]]) if (n && !m.has(n)) m.set(n, x); return m; })();
+function linkTools(html, self, max = 3) {
+  const used = new Set([self.id]); let n = 0;
+  const pass = (src, re, pick) => { let inA = 0, inH = 0; return src.split(/(<[^>]+>)/).map((seg) => {
+    if (seg.startsWith("<")) { if (/^<a[\s>]/.test(seg)) inA++; else if (seg === "</a>") inA--; else if (/^<(h[1-6]|figure|figcaption|script|style|textarea|button|summary|label|select|option|th|code)[\s>]/.test(seg)) inH++; else if (/^<\/(h[1-6]|figure|figcaption|script|style|textarea|button|summary|label|select|option|th|code)>/.test(seg)) inH--; return seg; }
+    if (inA || inH || n >= max) return seg;
+    return seg.replace(re, (all, name) => { const x = pick(name); if (!x || used.has(x.id) || n >= max || !sameSide(x.path, self.path)) return all; used.add(x.id); n++; LINKED[self.id] = (LINKED[self.id] || 0) + 1; return all.replace(name, `<a href="${u(x.path)}">${name}</a>`); });
+  }).join(""); };
+  // ① 「툴 이름」 ② 링크가 2개 미만이면 낫표 없이 적힌 긴 이름(4자 이상, 예: 이미지 용량 줄이기)도 첫 번째만
+  let out = pass(html, /「([^」<]{2,30})」/g, (name) => LINK_NAME.get(name.replace(/&#39;/g, "'")));
+  if (n < 2) out = pass(out, plainRe(), (name) => LINK_NAME.get(name));
+  return out;
+}
+let _plainRe = null; // 툴 이름에는 정규식 특수문자가 없지만(·, 공백, 괄호 없음) 혹시 몰라 이스케이프
+const plainRe = () => _plainRe || (_plainRe = new RegExp("(" + [...LINK_NAME.keys()].filter((k) => k.length >= 4).sort((a, b) => b.length - a.length).map((k) => k.replace(/[.*+?^$()|[\]\\{}]/g, "\\$&")).join("|") + ")", "g"));
+const LINKED = {}; // 툴 id → 접기 글에 넣은 툴 링크 수(빌드 보고용)
+
 // 실용 툴 페이지 공통 본문: 제목 → [툴 상자: 넣기 → 처리 → 내려받기 → 다음 툴] → 광고(높이 확보) → 사용법·예시·한계 → FAQ → 추천
 // fileTool: 파일 툴이면 결과가 나온 뒤에 「다음 툴」을 보이고, 입력형 툴(글자수·D-day)은 처음부터 보임
 function utilPage(tool, toolHtml, { scripts = [], vendor = [], after = "", fileTool = true, csp = true } = {}) { // P2-73 csp: 툴별 CSP 문자열(기본은 공통 CSP)
@@ -1393,21 +1436,20 @@ ${crumbHtml(items)}
   ${recoRows(recoIds(tool), "이어서 쓰기 좋은 툴", "reco-short")}
   ${adSlotFixed("below-tool")}
   ${MORE}
-  <section class="prose">
+  ${linkTools(`<section class="prose">
     <h2>${esc(tool.longH1)}</h2>
-    <p>${t(tool.desc)}</p>
     <p>${t(g.intro)}</p>
-    <h2>사용법</h2>
+    <h2>${esc(tool.title)} 사용법</h2>
     <ol>${g.howto.map((x) => `<li>${t(x)}</li>`).join("")}</ol>
     <h2>예시</h2>
     <p>${t(g.example)}</p>
-    <h2>알아 두세요 (한계)</h2>
+    <h2>주의사항과 한계</h2>
     <p>${t(g.limits)}</p>${(g.sections || []).map((x) => `
     <h2>${t(x.h)}</h2>${x.p ? `<p>${t(x.p)}</p>` : ""}${x.img ? `<figure class="g-fig"><img src="${u(x.img.src)}" alt="${t(x.img.alt)}" width="${x.img.w}" height="${x.img.h}" loading="lazy" decoding="async">${x.img.cap ? `<figcaption>${t(x.img.cap)}</figcaption>` : ""}</figure>` : ""}${x.list ? `<ul>${x.list.map((y) => `<li>${t(y)}</li>`).join("")}</ul>` : ""}${x.steps ? `<ol>${x.steps.map((y) => `<li>${t(y)}</li>`).join("")}</ol>` : ""}`).join("")}
   </section>
   ${after}
   ${toolCommonHtml(tool)}
-  ${faqHtml(g.faq)}
+  ${faqHtml(g.faq)}`, tool) /* P2-86 접기 글·기준표·FAQ 답 속 툴 이름 → 내부 링크 */}
   ${toolGuideHtml(tool)}
 </article>`;
   write(tool.path, layout({ title: tool.seo, desc: tool.desc, path: tool.path, body, csp, vendor, scripts: ["tool-kit.js", ...scripts], noindex: len < 300 || g.noindex === true, jsonld: [faqLd(g.faq), crumbs(items), { "@context": "https://schema.org", "@type": "WebApplication", name: tool.title, url: abs(tool.path), applicationCategory: "UtilitiesApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" } }] }));
@@ -2651,16 +2693,16 @@ utilPage(utilById.charcount, `<label for="cc-text" class="sr">글자수를 셀 �
   <div class="lb-presets" role="group" aria-label="발표 속도 빠르게 고르기"><button type="button" class="chip" data-speed="250,150">발표 천천히</button><button type="button" class="chip" data-speed="${D.koSpeak},${D.enSpeak}">발표 보통</button><button type="button" class="chip" data-speed="350,210">발표 빠르게</button><button type="button" class="chip" data-reset>처음 값으로</button></div>
   <p class="hint">한글은 한글·한자 글자(음절) 수, 영어는 단어 수(숫자 포함)로 나눠 더해요. 기준값의 출처와 가정은 아래 「기준값과 출처」에 적어 두었어요. 1분 동안 소리 내어 읽은 글자 수를 넣으면 내 속도로 계산돼요.</p>
 </div></details>
-<h3 class="rdt-h">200자 원고지 매수</h3>
+<h2 class="rdt-h">200자 원고지 매수</h2>
 <div class="table-wrap"><table class="dd-table rdt-ms"><thead><tr><th scope="col">방식</th><th scope="col">매수</th><th scope="col">가정</th></tr></thead><tbody>
   <tr><th scope="row">공백 포함 ÷ 200</th><td data-out="msA">0매</td><td>띄어쓰기도 1칸, 줄바꿈은 세지 않음. 흔히 쓰는 단순 계산</td></tr>
   <tr><th scope="row">공백 제외 ÷ 200</th><td data-out="msB">0매</td><td>띄어쓰기·줄바꿈을 빼고 글자만</td></tr>
   <tr><th scope="row">칸 채우기 (근사)</th><td data-out="msC">0매</td><td>20칸 × 10줄. 줄(문단)마다 첫 칸 들여쓰기, 문단이 끝나면 남은 칸은 비움. 문장부호·영문·숫자도 1칸</td></tr>
 </tbody></table></div>
-<h3 class="rdt-h">긴 문장 (<span data-long-n>${D.longLen}</span>자 이상)</h3>
+<h2 class="rdt-h">긴 문장 (<span data-long-n>${D.longLen}</span>자 이상)</h2>
 <label class="rdt-inline">긴 문장 기준 <input name="longLen" type="number" inputmode="numeric" min="20" max="300" value="${D.longLen}"> 자 이상</label>
 <ol class="rdt-long"></ol>
-<h3 class="rdt-h">자주 나온 낱말</h3>
+<h2 class="rdt-h">자주 나온 낱말</h2>
 <label class="rdt-inline">보여 줄 개수 <select name="topN"><option value="5">5개</option><option value="10" selected>10개</option><option value="20">20개</option></select></label>
 <ol class="rdt-kw"></ol>
 <p class="hint">두 번 이상 나온 낱말만 보여 줘요. 을·를·에서·으로 같은 조사는 떼고, 은·는·이·가·도·의처럼 낱말 끝 글자나 꾸미는 말(작은·걸리는)과 헷갈리는 조사는 같은 말이 글 안에 다른 꼴로도 나올 때만 떼요(「고양이」를 「고양」으로 자르지 않게). 「그리고·것·수」 같은 흔한 말과 「합니다·했어요」 같은 서술어는 뺐어요.</p>
@@ -2754,7 +2796,7 @@ utilPage(utilById.charcount, `<label for="cc-text" class="sr">글자수를 셀 �
 <p class="emj-mean" aria-live="polite" hidden></p>
 <fieldset class="seg emj-pick"><legend>문자를 누르면</legend><label><input type="radio" name="pick" value="copy" checked><span>바로 복사</span></label><label><input type="radio" name="pick" value="front"><span>줄 앞 기호로</span></label><label><input type="radio" name="pick" value="back"><span>줄 뒤 기호로</span></label></fieldset>
 <div class="emj-bagrow"><label for="emj-bag" class="sr">모음 칸</label><input id="emj-bag" class="emj-bag" type="text" placeholder="누른 문자가 여기에 차례로 모여요" autocomplete="off"><button type="button" class="btn" data-bag-copy>모음 복사</button><button type="button" class="btn ghost" data-bag-clear>비우기</button></div>
-<h3 class="emj-h">일괄 삽입 · 목록 꾸미기</h3>
+<h2 class="emj-h">일괄 삽입 · 목록 꾸미기</h2>
 <p class="hint">글을 넣으면 줄마다 앞이나 뒤에 기호를 붙이고, 1️⃣ 2️⃣ 3️⃣ 같은 번호를 자동으로 매겨요. 공지사항 목록을 정리할 때 쓰기 좋아요.</p>
 <label for="emj-src" class="sr">꾸밀 글</label>
 <textarea id="emj-src" class="cc-text emj-text" rows="6" placeholder="한 줄에 하나씩 적어 주세요.&#10;예: 아침 7시 기상&#10;물 한 잔 마시기" autocomplete="off" spellcheck="false"></textarea>
@@ -2817,9 +2859,9 @@ utilPage(utilById.charcount, `<label for="cc-text" class="sr">글자수를 셀 �
 <textarea id="if-src" class="cc-text if-src" rows="3" placeholder="예: Good Vibes Only (비워 두면 Penguin Tools 2026으로 보여 줘요)" autocomplete="off" spellcheck="false"></textarea>
 <div class="tk-acts"><button type="button" class="btn ghost" data-if-example>예시 넣기</button><button type="button" class="btn ghost" data-if-clear>지우기</button></div>
 <p class="if-note hint" hidden>한글은 유니코드에 이런 모양의 글자가 따로 없어서 그대로 남아요. 취소선·밑줄과 아래 「한글 꾸미기」는 한글에도 붙어요.</p>
-<h3 class="emj-h">글씨 모양 ${IF.STYLES.length}가지 <small class="hint">누르면 복사</small></h3>
+<h2 class="emj-h">글씨 모양 ${IF.STYLES.length}가지 <small class="hint">누르면 복사</small></h2>
 <div class="if-list"></div>
-<h3 class="emj-h">한글 꾸미기 · 괄호와 기호 <small class="hint">누르면 복사</small></h3>
+<h2 class="emj-h">한글 꾸미기 · 괄호와 기호 <small class="hint">누르면 복사</small></h2>
 <div class="if-deco"></div>
 <p class="safe">입력한 글은 서버로 보내지 않고 저장하지 않아요.</p>
 <p class="hint">유니코드 표준 문자만 써요(Mathematical Alphanumeric Symbols 등) · 변환표 ${fmtKB(ifBytes)}. 휴대폰·앱에 따라 일부 모양이 네모(□)로 보일 수 있어요.</p>
@@ -3090,7 +3132,8 @@ const GUIDE_REPORT = GUIDE_MOD.buildGuides({ more: MORE, list: GUIDES, root: ROO
   const p = "/updates/";
   const KIND = { new: "새로 나옴", better: "개선", fix: "고침", voice: "의견 반영", info: "안내" };
   for (let i = 1; i < UPDATES.length; i++) if (!(UPDATES[i - 1].d > UPDATES[i].d)) throw new Error(`updates.mjs 날짜 순서(최신이 위): ${UPDATES[i - 1].d} → ${UPDATES[i].d}`);
-  for (const g of UPDATES) for (const x of g.items) if (!KIND[x.kind]) throw new Error(`updates.mjs ${g.d}: kind 「${x.kind}」 없음`);
+  for (const to of INTRO_LINKS) if (!pageHtml.has(to)) warnings.push(`pages.mjs 소개 글: 없는 주소 ${to}`); // P2-86
+for (const g of UPDATES) for (const x of g.items) if (!KIND[x.kind]) throw new Error(`updates.mjs ${g.d}: kind 「${x.kind}」 없음`);
   const items = [["홈", "/"], ["업데이트 기록", p]];
   const nVoice = UPDATES.reduce((n, g) => n + g.items.filter((x) => x.kind === "voice").length, 0);
   const body = `${crumbHtml(items)}
@@ -3247,6 +3290,34 @@ console.log(`✔ P2-75: 허브 안내 ${Object.entries(HUB_LEN).map(([k, n]) => 
 const MIN_TEXT = 1000;
 const mainText = (html) => { const m = /<main[^>]*>([\s\S]*?)<\/main>/.exec(html); return (m ? m[1] : "").replace(/<(script|style|svg|template)\b[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&[a-z#0-9]+;/g, "x").replace(/\s+/g, " ").trim(); };
 const AUDIT = { short: [], adOnNoindex: 0, noindexPages: 0, indexPages: 0, playLinks: [] };
+// P2-86 점검(색인 쪽마다): ① title·meta description 겹침 0(사이트별) ② h1 정확히 1개 ③ 제목 단계 건너뜀 0(h1 → h3처럼) ④ canonical = og:url
+// ⑤ 「자세히 보기」 접기가 있는 쪽은 접기 안 글자(공백 빼고) FOLD_MIN자 이상, 접기 제목이 쪽 주제를 말함(「자세히 보기」 그대로 아님)
+// title 60자 안팎·description 80~150자는 원고(05팀 가이드 포함)에 따라 달라서 경고 대신 벗어난 쪽 수만 알림
+const FOLD_MIN = 800;
+const SEO = { title: new Map(), desc: new Map(), h1: [], skip: [], canon: [], fold: [], label: [], len: [] };
+function seoAudit(html, side, rel) {
+  const key = `${side === "play" ? "play" : ""}${rel}`;
+  const get = (re) => ((html.match(re) || [])[1] || "");
+  const title = get(/<title>([^<]*)<\/title>/), desc = get(/<meta name="description" content="([^"]*)"/);
+  for (const [m, v] of [[SEO.title, `${side}|${title}`], [SEO.desc, `${side}|${desc}`]]) m.set(v, [...(m.get(v) || []), key]);
+  const h1 = (html.match(/<h1[\s>]/g) || []).length;
+  if (h1 !== 1) SEO.h1.push(`${key} h1 ${h1}개`);
+  const main = (/<main[^>]*>([\s\S]*?)<\/main>/.exec(html) || [, ""])[1].replace(/<(script|style|svg|template)[\s\S]*?<\/>/g, " ");
+  let prev = 1; for (const m of main.matchAll(/<h([1-6])[\s>]/g)) { const h = +m[1]; if (h > prev + 1) { SEO.skip.push(`${key} h${prev}→h${h}`); break; } prev = h; }
+  const canon = get(/<link rel="canonical" href="([^"]*)"/), og = get(/<meta property="og:url" content="([^"]*)"/);
+  if (!canon || canon !== og) SEO.canon.push(key);
+  const i = main.indexOf('<details class="more">');
+  if (i >= 0) {
+    const re = /<details[\s>]|<\/details>/g; re.lastIndex = i; let d = 0, m, end = main.length;
+    while ((m = re.exec(main))) { if (m[0][1] === "/") { if (!--d) { end = m.index; break; } } else d++; }
+    const fold = main.slice(i, end), label = ((/<summary>([^<]*)<\/summary>/.exec(fold) || [])[1] || "");
+    const n = fold.replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/g, "x").replace(/\s/g, "").length;
+    if (n < FOLD_MIN) SEO.fold.push(`${key} ${n}자`);
+    if (!label || label === "자세히 보기") SEO.label.push(key);
+  }
+  const tl = [...title].length, dl = [...desc].length;
+  if (tl > 65 || dl < 80 || dl > 150) SEO.len.push(`${key}(title ${tl}·desc ${dl})`);
+}
 for (const [root, side] of [[DIST, "main"], ...(SPLIT ? [[DIST_PLAY, "play"]] : [])]) {
   for (const f of walk(root)) {
     if (!f.endsWith(".html")) continue;
@@ -3254,6 +3325,7 @@ for (const [root, side] of [[DIST, "main"], ...(SPLIT ? [[DIST_PLAY, "play"]] : 
     const noidx = /<meta name="robots" content="noindex/.test(html);
     if (noidx) { AUDIT.noindexPages++; if (html.includes("adsbygoogle.js")) AUDIT.adOnNoindex++; continue; }
     AUDIT.indexPages++;
+    seoAudit(html, side, rel); // P2-86
     const n = mainText(html).length;
     if (n < MIN_TEXT) AUDIT.short.push(`${side === "play" ? "play" : ""}${rel} ${n}자`);
     if (side === "main" && SPLIT) {
@@ -3272,6 +3344,19 @@ for (const [root, side] of [[DIST, "main"], ...(SPLIT ? [[DIST_PLAY, "play"]] : 
   }
 }
 if (AUDIT.short.length) warnings.push(`색인 쪽 본문 ${MIN_TEXT}자 미만: ${AUDIT.short.join(", ")}`);
+{ // P2-86
+  const dup = (m) => [...m].filter(([, v]) => v.length > 1).map(([k, v]) => `「${k.split("|").slice(1).join("|").slice(0, 30)}」 ${v.join("·")}`);
+  const dT = dup(SEO.title), dD = dup(SEO.desc);
+  if (dT.length) warnings.push(`P2-86 title 겹침: ${dT.join(", ")}`);
+  if (dD.length) warnings.push(`P2-86 meta description 겹침: ${dD.join(", ")}`);
+  if (SEO.h1.length) warnings.push(`P2-86 h1이 1개가 아님: ${SEO.h1.join(", ")}`);
+  if (SEO.skip.length) warnings.push(`P2-86 제목 단계 건너뜀: ${SEO.skip.join(", ")}`);
+  if (SEO.canon.length) warnings.push(`P2-86 canonical과 og:url 다름: ${SEO.canon.join(", ")}`);
+  if (SEO.fold.length) warnings.push(`P2-86 접기 안 글 ${FOLD_MIN}자 미만: ${SEO.fold.join(", ")}`);
+  if (SEO.label.length) warnings.push(`P2-86 접기 제목이 「자세히 보기」 그대로: ${SEO.label.join(", ")}`);
+  console.log(`✔ P2-86 점검: 색인 ${AUDIT.indexPages}쪽 title·description 겹침 ${dT.length}·${dD.length} · h1≠1 ${SEO.h1.length} · 제목 건너뜀 ${SEO.skip.length} · canonical≠og:url ${SEO.canon.length} · 접기 ${FOLD_MIN}자 미만 ${SEO.fold.length} · 접기 제목 일반어 ${SEO.label.length} · 툴 접기 글 속 툴 링크 ${Object.values(LINKED).reduce((a, b) => a + b, 0)}개(${Object.keys(LINKED).length}개 툴)`);
+  if (SEO.len.length) console.log(`  (참고) title 65자 초과·description 80~150자 밖 ${SEO.len.length}쪽: ${SEO.len.join(", ")}`);
+}
 if (AUDIT.adOnNoindex) warnings.push(`noindex 쪽에 광고 스크립트 ${AUDIT.adOnNoindex}쪽`);
 if (AUDIT.playLinks.length) warnings.push(`본 사이트 색인 쪽에 오락실·랜덤채팅 링크: ${AUDIT.playLinks.join(", ")}`);
 console.log(`✔ P2-77 점검: 색인 ${AUDIT.indexPages}쪽(1,000자 미만 ${AUDIT.short.length}) · noindex ${AUDIT.noindexPages}쪽(광고 스크립트 ${AUDIT.adOnNoindex}) · 본 사이트 오락 링크(머리글 알약·홈 운세 카드 줄 외) 어긋난 쪽 ${AUDIT.playLinks.length}`);

@@ -337,7 +337,8 @@ ${crumbHtml(items)}
   </section>
 </article>`;
     const noindex = total < REGION_MIN_INDEX;
-    write(p, layout({ title, desc, path: p, body, csp: true, noindex, jsonld: [crumbs(items)] }));
+    const metaDesc = `${tname} 역 1km 안 300세대 이상 20평대(전용 40~60㎡) 아파트 ${num(total)}곳의 실거래 중위값(${ym} 거래분까지)을 가격대별로 정리했어요. 최저가 TOP10도 있어요. 투자 권유가 아니에요.`; // P2-86 검색 결과용은 150자 안쪽(화면 첫 문장 lead는 그대로)
+    write(p, layout({ title, desc: metaDesc, path: p, body, csp: true, noindex, jsonld: [crumbs(items)] }));
     pages.push({ path: p, name, n: total, w10, noindex });
 
     // ── 빌드 대조: 원본(aptmap.json)을 따로 세어 방금 만든 HTML의 숫자·TOP10·링크와 비교 ──

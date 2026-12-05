@@ -1664,7 +1664,7 @@ li.has-fav{position:relative}
 .rdt-stats b{font-size:22px}
 @media(min-width:620px){.rdt-stats .main{grid-column:span 1}.rdt-stats{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:900px){.rdt-stats{grid-template-columns:repeat(4,1fr)}.rdt-stats .main b{font-size:26px}}
-.rdt-h{margin:6px 0 0;font-size:17px}
+.rdt-h{margin:6px 0 0;font-size:17px;font-weight:700;letter-spacing:normal;line-height:normal} /* P2-86 h3 → h2(제목 단계 건너뜀 없앰), 모양은 그대로 */
 .rdt-nums{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .rdt-nums label{display:grid;gap:4px;font-size:13.5px;font-weight:800}
 .rdt-num{display:flex;align-items:center;gap:6px;font-weight:600}
@@ -1697,7 +1697,7 @@ li.has-fav{position:relative}
 .emj-b:active{transform:scale(.92)}
 .emj-bagrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .emj-bag{flex:1 1 180px;min-width:0;font-size:20px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
-.emj-h{margin:10px 0 0;font-size:17px;padding-top:12px;border-top:1.5px dashed var(--line-2)}
+.emj-h{margin:10px 0 0;font-size:17px;font-weight:700;letter-spacing:normal;line-height:normal;padding-top:12px;border-top:1.5px dashed var(--line-2)}
 .emj-text{min-height:140px}
 .emj-deco{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:760px){.emj-deco{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -1895,8 +1895,8 @@ li.has-fav{position:relative}
 .mn-toast{pointer-events:none;position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:6px 12px;border-radius:8px;font-size:13px;z-index:3;margin:0;white-space:nowrap}
 .mn-toast[hidden]{display:none}
 .mn-help{margin:0;line-height:1.6}
-.mn-best h3{font-size:16px;margin:0 0 6px}
-.mn-best h3 small{font-weight:600;color:var(--ink-3);font-size:12px}
+.mn-best h2{font-size:16px;margin:0 0 6px;letter-spacing:normal;line-height:normal}
+.mn-best h2 small{font-weight:600;color:var(--ink-3);font-size:12px}
 .mn-best table{width:100%;border-collapse:collapse;font-size:14px}
 .mn-best th,.mn-best td{border-bottom:1px solid #ddd;padding:6px 4px;text-align:left}
 .mn-best td{font-variant-numeric:tabular-nums}
