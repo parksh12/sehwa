@@ -3029,3 +3029,18 @@ h2,.prose h2,.reco h2,.home-h,.arc-h,.tcat-h h2,.tcat-h h3,.drawer-name{font-siz
 .f27-lucky{margin-top:18px}
 .f27-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:24px 0 12px;font-weight:700}
 .f27-others{margin-top:8px}
+
+/* 12/6 대표님: 홈 히어로 왼쪽 글과 오른쪽(카드·검색창) 위아래 끝 맞춤 — 왼쪽 글 높이에 맞춰 오른쪽 카드가 늘어남 */
+@media(min-width:880px){
+  .hero-main,.hero-play{align-items:stretch}
+  .hero-main .hero-text,.hero-play .hero-text{display:flex;flex-direction:column;justify-content:space-between}
+  .hero-main .hero-text h1,.hero-play .hero-text h1{margin:0}
+  .hero-play .hero-text h1{font-size:40px;line-height:1.22;letter-spacing:-.02em}
+  .hero-main .hero-text .lead,.hero-play .hero-text .lead{margin:10px 0 0}
+  .hero-main .hero-side,.hero-play .hero-side{display:grid;grid-template-rows:1fr auto;gap:12px}
+  .hero-side .luck3{height:100%}
+  .hero-side .luck3 li{display:flex}
+  .hero-side .luck3 a{flex:1;gap:8px}
+  .hero-side .l3-art{width:32px;height:32px}
+  .hero-side .search,.hero-side .search .search-row{margin:0}
+}

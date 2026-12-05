@@ -741,6 +741,7 @@ const playHomeHtml = () => {
 <section class="hero hero-tools hero-play">
   <div class="hero-text">
     <h1>심심할 때, <br>설치 없이 한 판</h1>
+    <p class="lead">게임, 운세, 투자 연습까지 가입 없이 바로 해요.</p>
   </div>
   <div class="hero-side">${PLAY_BANNER()}${searchForm("", "무엇을 할까요?")}</div>
 </section>
